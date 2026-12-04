@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" role="img" aria-label="Agentic RL Gym Atlas mark">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2ee6b8"/>
+      <stop offset="100%" stop-color="#58b4ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="80" height="80" rx="18" fill="#0c1822" stroke="#243b4e" stroke-width="2"/>
+  <polygon points="40,12 64,26 64,54 40,68 16,54 16,26" fill="none" stroke="url(#g1)" stroke-width="2.6"/>
+  <polygon points="40,24 54,32 54,48 40,56 26,48 26,32" fill="#132938" stroke="#f5b041" stroke-width="2"/>
+  <line x1="40" y1="24" x2="40" y2="40" stroke="#f5b041" stroke-width="1.8"/>
+  <line x1="40" y1="40" x2="54" y2="48" stroke="#f5b041" stroke-width="1.8"/>
+  <line x1="40" y1="40" x2="26" y2="48" stroke="#f5b041" stroke-width="1.8"/>
+  <circle cx="40" cy="12" r="3.5" fill="#2ee6b8"/>
+  <circle cx="64" cy="54" r="3.5" fill="#58b4ff"/>
+  <circle cx="16" cy="54" r="3.5" fill="#f5b041"/>
+  <circle cx="40" cy="40" r="3.2" fill="#ffffff"/>
+</svg>

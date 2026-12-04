@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" width="1280" height="820" role="img" aria-label="Twelve frontier labs swimlane diagram across 2025 to December 2026">
+  <title>Twelve frontier labs swimlane diagram across 2025 to December 2026</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a121a"/>
+      <stop offset="100%" stop-color="#0d1a24"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#142330"/>
+      <stop offset="100%" stop-color="#0e1923"/>
+    </linearGradient>
+    <marker id="arrMint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2ee6b8"/>
+    </marker>
+    <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#58b4ff"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#f5b041"/>
+    </marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b18cff"/>
+    </marker>
+    <marker id="arrCoral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#ff7676"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .title { fill: #ecf4f8; font-weight: 700; }
+    .sub { fill: #8ca5b5; }
+    .eyebrow { fill: #f5b041; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+    .card { fill: url(#cardGrad); stroke: #243b4e; stroke-width: 1.3; }
+  </style>
+  <rect width="1280" height="820" rx="16" fill="url(#bgGrad)"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="818.5" rx="15.5" fill="none" stroke="#243b4e" stroke-width="1.2"/>
+  <text x="36" y="38" class="eyebrow mono">PLATE 04 · FRONTIER LAB SWIMLANES (2025 Q1 → 2026 Q4)</text>
+  <text x="36" y="64" class="title" font-size="22">How 12 Frontier Labs Built Their Agentic RL Training Gyms in Parallel</text>
+  <text x="36" y="86" class="sub" font-size="13">Each lane traces concrete environment scale, rollout runtime, sandbox engineering, and safety milestones verified from public disclosures</text>
+  <line x1="175.0" y1="112" x2="175.0" y2="760" stroke="#243b4e" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="241.875" y="104" text-anchor="middle" class="mono" fill="#8ca5b5" font-size="11">2025 Q1</text>
+  <line x1="308.75" y1="112" x2="308.75" y2="760" stroke="#243b4e" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="375.625" y="104" text-anchor="middle" class="mono" fill="#8ca5b5" font-size="11">2025 Q2</text>
+  <line x1="442.5" y1="112" x2="442.5" y2="760" stroke="#243b4e" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="509.375" y="104" text-anchor="middle" class="mono" fill="#8ca5b5" font-size="11">2025 Q3</text>
+  <line x1="576.25" y1="112" x2="576.25" y2="760" stroke="#243b4e" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="643.125" y="104" text-anchor="middle" class="mono" fill="#8ca5b5" font-size="11">2025 Q4</text>
+  <line x1="710.0" y1="112" x2="710.0" y2="760" stroke="#243b4e" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="776.875" y="104" text-anchor="middle" class="mono" fill="#8ca5b5" font-size="11">2026 Q1</text>
+  <line x1="843.75" y1="112" x2="843.75" y2="760" stroke="#243b4e" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="910.625" y="104" text-anchor="middle" class="mono" fill="#8ca5b5" font-size="11">2026 Q2</text>
+  <line x1="977.5" y1="112" x2="977.5" y2="760" stroke="#243b4e" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="1044.375" y="104" text-anchor="middle" class="mono" fill="#8ca5b5" font-size="11">2026 Q3</text>
+  <line x1="1111.25" y1="112" x2="1111.25" y2="760" stroke="#243b4e" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="1178.125" y="104" text-anchor="middle" class="mono" fill="#8ca5b5" font-size="11">2026 Q4</text>
+  <line x1="1245" y1="112" x2="1245" y2="760" stroke="#243b4e" stroke-width="1"/>
+  <rect x="36" y="112" width="1209" height="54" fill="#0e1923" stroke="#243b4e" stroke-width="0.6"/>
+  <rect x="36" y="112" width="4" height="54" fill="#2ee6b8"/>
+  <text x="48" y="144" class="title" font-size="13">DeepSeek</text>
+  <line x1="195.0625" y1="139" x2="1144.6875" y2="139" stroke="#2ee6b8" stroke-width="1.8" stroke-opacity="0.5"/>
+  <rect x="179.0" y="119" width="84.0" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
+  <text x="221.0" y="133" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">R1 RLVR</text>
+  <rect x="280.1" y="137" width="84.0" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
+  <text x="322.1" y="151" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">GRM/SPCT</text>
+  <rect x="610.7" y="119" width="118.4" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
+  <text x="669.9" y="133" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">V3.2 · 1.8K envs</text>
+  <rect x="841.9" y="137" width="84.0" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
+  <text x="883.9" y="151" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">V4 WAL+OPD</text>
+  <rect x="1042.5" y="119" width="84.0" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
+  <text x="1084.5" y="133" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">DSec 380K</text>
+  <rect x="1091.9" y="137" width="105.6" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
+  <text x="1144.7" y="151" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">V4.1 RPC 90.6%</text>
+  <rect x="36" y="166" width="1209" height="54" fill="#0b141c" stroke="#243b4e" stroke-width="0.6"/>
+  <rect x="36" y="166" width="4" height="54" fill="#58b4ff"/>
+  <text x="48" y="198" class="title" font-size="13">Qwen / Alibaba</text>
+  <line x1="355.5625" y1="193" x2="924.0" y2="193" stroke="#58b4ff" stroke-width="1.8" stroke-opacity="0.5"/>
+  <rect x="313.6" y="173" width="84.0" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
+  <text x="355.6" y="187" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Qwen3 RL</text>
+  <rect x="416.4" y="191" width="105.6" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
+  <text x="469.2" y="205" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Coder 20K envs</text>
+  <rect x="506.3" y="173" width="86.4" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
+  <text x="549.5" y="187" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">AgentScaler</text>
+  <rect x="654.6" y="191" width="84.0" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
+  <text x="696.6" y="205" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">ALE/ROCK</text>
+  <rect x="714.2" y="173" width="112.0" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
+  <text x="770.2" y="187" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Coder-Next 800K</text>
+  <rect x="868.0" y="191" width="112.0" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
+  <text x="924.0" y="205" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">CUA-Gym/RollArt</text>
+  <rect x="36" y="220" width="1209" height="54" fill="#0e1923" stroke="#243b4e" stroke-width="0.6"/>
+  <rect x="36" y="220" width="4" height="54" fill="#f5b041"/>
+  <text x="48" y="252" class="title" font-size="13">MiniMax</text>
+  <line x1="415.75" y1="247" x2="970.8125" y2="247" stroke="#f5b041" stroke-width="1.8" stroke-opacity="0.5"/>
+  <rect x="373.8" y="227" width="84.0" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
+  <text x="415.8" y="241" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">M1 CISPO</text>
+  <rect x="547.6" y="245" width="84.0" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
+  <text x="589.6" y="259" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">M2 Perturb</text>
+  <rect x="720.3" y="227" width="86.4" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
+  <text x="763.5" y="241" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Forge 100K+</text>
+  <rect x="880.8" y="245" width="86.4" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
+  <text x="924.0" y="259" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">M2 Term-Gym</text>
+  <rect x="927.6" y="227" width="86.4" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
+  <text x="970.8" y="241" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">M3 User-Sim</text>
+  <rect x="36" y="274" width="1209" height="54" fill="#0b141c" stroke="#243b4e" stroke-width="0.6"/>
+  <rect x="36" y="274" width="4" height="54" fill="#9be564"/>
+  <text x="48" y="306" class="title" font-size="13">Xiaomi MiMo</text>
+  <line x1="362.25" y1="301" x2="870.5" y2="301" stroke="#9be564" stroke-width="1.8" stroke-opacity="0.5"/>
+  <rect x="306.2" y="281" width="112.0" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
+  <text x="362.2" y="295" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">MiMo-7B Rollout</text>
+  <rect x="630.7" y="299" width="118.4" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
+  <text x="689.9" y="313" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">V2-Flash 100K/R3</text>
+  <rect x="798.5" y="281" width="144.0" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
+  <text x="870.5" y="295" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">V2.5 1M · 1.8K calls</text>
+  <rect x="36" y="328" width="1209" height="54" fill="#0e1923" stroke="#243b4e" stroke-width="0.6"/>
+  <rect x="36" y="328" width="4" height="54" fill="#b18cff"/>
+  <text x="48" y="360" class="title" font-size="13">Kimi / Moonshot</text>
+  <line x1="201.75" y1="355" x2="1017.625" y2="355" stroke="#b18cff" stroke-width="1.8" stroke-opacity="0.5"/>
+  <rect x="179.0" y="335" width="92.8" height="21" rx="6" fill="#132330" stroke="#b18cff" stroke-width="1.1"/>
+  <text x="225.4" y="349" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">k1.5 Partial</text>
+  <rect x="387.1" y="353" width="84.0" height="21" rx="6" fill="#132330" stroke="#b18cff" stroke-width="1.1"/>
+  <text x="429.1" y="367" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Researcher</text>
+  <rect x="436.2" y="335" width="92.8" height="21" rx="6" fill="#132330" stroke="#b18cff" stroke-width="1.1"/>
+  <text x="482.6" y="349" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">K2 20K tools</text>
+  <rect x="721.5" y="353" width="84.0" height="21" rx="6" fill="#132330" stroke="#b18cff" stroke-width="1.1"/>
+  <text x="763.5" y="367" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">K2.5 PARL</text>
+  <rect x="948.8" y="335" width="137.6" height="21" rx="6" fill="#132330" stroke="#b18cff" stroke-width="1.1"/>
+  <text x="1017.6" y="349" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">K3 + AgentENV &lt;50ms</text>
+  <rect x="36" y="382" width="1209" height="54" fill="#0b141c" stroke="#243b4e" stroke-width="0.6"/>
+  <rect x="36" y="382" width="4" height="54" fill="#58b4ff"/>
+  <text x="48" y="414" class="title" font-size="13">GLM / Zhipu</text>
+  <line x1="422.4375" y1="409" x2="1184.8125" y2="409" stroke="#58b4ff" stroke-width="1.8" stroke-opacity="0.5"/>
+  <rect x="379.2" y="389" width="86.4" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
+  <text x="422.4" y="403" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">slime Async</text>
+  <rect x="456.6" y="407" width="105.6" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
+  <text x="509.4" y="421" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">GLM-4.5/CompRL</text>
+  <rect x="561.0" y="389" width="84.0" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
+  <text x="603.0" y="403" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">AgentRL</text>
+  <rect x="730.5" y="407" width="92.8" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
+  <text x="776.9" y="421" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">GLM-5 Harbor</text>
+  <rect x="991.6" y="389" width="105.6" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
+  <text x="1044.4" y="403" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Miles 64×GB300</text>
+  <rect x="1138.4" y="407" width="92.8" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
+  <text x="1184.8" y="421" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">GLM-5.4 Loop</text>
+  <rect x="36" y="436" width="1209" height="54" fill="#0e1923" stroke="#243b4e" stroke-width="0.6"/>
+  <rect x="36" y="436" width="4" height="54" fill="#2ee6b8"/>
+  <text x="48" y="468" class="title" font-size="13">ByteDance Seed</text>
+  <line x1="282.0" y1="463" x2="1198.1875" y2="463" stroke="#2ee6b8" stroke-width="1.8" stroke-opacity="0.5"/>
+  <rect x="240.0" y="443" width="84.0" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
+  <text x="282.0" y="457" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">DAPO</text>
+  <rect x="416.4" y="461" width="105.6" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
+  <text x="469.2" y="475" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">verl AgentLoop</text>
+  <rect x="494.1" y="443" width="84.0" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
+  <text x="536.1" y="457" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">UI-TARS-2</text>
+  <rect x="770.6" y="461" width="92.8" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
+  <text x="817.0" y="475" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Multi-SWE-RL</text>
+  <rect x="1109.4" y="443" width="84.0" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
+  <text x="1151.4" y="457" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">VeRL-Omni</text>
+  <rect x="1141.8" y="461" width="99.2" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
+  <text x="1191.4" y="475" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Laminar Async</text>
+  <rect x="36" y="490" width="1209" height="54" fill="#0b141c" stroke="#243b4e" stroke-width="0.6"/>
+  <rect x="36" y="490" width="4" height="54" fill="#ff7676"/>
+  <text x="48" y="522" class="title" font-size="13">OpenAI</text>
+  <line x1="275.3125" y1="517" x2="1158.0625" y2="517" stroke="#ff7676" stroke-width="1.8" stroke-opacity="0.5"/>
+  <rect x="232.1" y="497" width="86.4" height="21" rx="6" fill="#132330" stroke="#ff7676" stroke-width="1.1"/>
+  <text x="275.3" y="511" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">CoT Monitor</text>
+  <rect x="319.6" y="515" width="112.0" height="21" rx="6" fill="#132330" stroke="#ff7676" stroke-width="1.1"/>
+  <text x="375.6" y="529" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Codex + Graders</text>
+  <rect x="864.2" y="497" width="92.8" height="21" rx="6" fill="#132330" stroke="#ff7676" stroke-width="1.1"/>
+  <text x="910.6" y="511" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Harness Eng.</text>
+  <rect x="1014.5" y="515" width="86.4" height="21" rx="6" fill="#132330" stroke="#ff7676" stroke-width="1.1"/>
+  <text x="1057.8" y="529" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">HF Incident</text>
+  <rect x="1051.8" y="497" width="105.6" height="21" rx="6" fill="#132330" stroke="#ff7676" stroke-width="1.1"/>
+  <text x="1104.6" y="511" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">GPT-6 Honeypot</text>
+  <rect x="1116.1" y="515" width="84.0" height="21" rx="6" fill="#132330" stroke="#ff7676" stroke-width="1.1"/>
+  <text x="1158.1" y="529" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">RFT Sunset</text>
+  <rect x="36" y="544" width="1209" height="54" fill="#0e1923" stroke="#243b4e" stroke-width="0.6"/>
+  <rect x="36" y="544" width="4" height="54" fill="#ff7676"/>
+  <text x="48" y="576" class="title" font-size="13">Anthropic</text>
+  <line x1="241.875" y1="571" x2="1131.3125" y2="571" stroke="#ff7676" stroke-width="1.8" stroke-opacity="0.5"/>
+  <rect x="192.3" y="551" width="99.2" height="21" rx="6" fill="#132330" stroke="#ff7676" stroke-width="1.1"/>
+  <text x="241.9" y="565" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">3.7 Test-Hack</text>
+  <rect x="600.5" y="569" width="112.0" height="21" rx="6" fill="#132330" stroke="#ff7676" stroke-width="1.1"/>
+  <text x="656.5" y="583" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Emergent Misal.</text>
+  <rect x="667.4" y="551" width="112.0" height="21" rx="6" fill="#132330" stroke="#ff7676" stroke-width="1.1"/>
+  <text x="723.4" y="565" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Demystify Evals</text>
+  <rect x="887.5" y="569" width="86.4" height="21" rx="6" fill="#132330" stroke="#ff7676" stroke-width="1.1"/>
+  <text x="930.7" y="583" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Containment</text>
+  <rect x="1007.9" y="551" width="86.4" height="21" rx="6" fill="#132330" stroke="#ff7676" stroke-width="1.1"/>
+  <text x="1051.1" y="565" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Hacker-Opus</text>
+  <rect x="1089.3" y="569" width="84.0" height="21" rx="6" fill="#132330" stroke="#ff7676" stroke-width="1.1"/>
+  <text x="1131.3" y="583" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">GRAFT</text>
+  <rect x="36" y="598" width="1209" height="54" fill="#0b141c" stroke="#243b4e" stroke-width="0.6"/>
+  <rect x="36" y="598" width="4" height="54" fill="#f5b041"/>
+  <text x="48" y="630" class="title" font-size="13">Google DeepMind</text>
+  <line x1="322.125" y1="625" x2="1111.25" y2="625" stroke="#f5b041" stroke-width="1.8" stroke-opacity="0.5"/>
+  <rect x="278.9" y="605" width="86.4" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
+  <text x="322.1" y="619" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">AlphaEvolve</text>
+  <rect x="489.7" y="623" width="92.8" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
+  <text x="536.1" y="637" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Genie3+SIMA2</text>
+  <rect x="877.6" y="605" width="92.8" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
+  <text x="924.0" y="619" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Agent Sbx GA</text>
+  <rect x="1034.9" y="623" width="99.2" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
+  <text x="1084.5" y="637" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Gemini RL API</text>
+  <rect x="1061.7" y="605" width="99.2" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
+  <text x="1111.2" y="619" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">llm-d 70% GPU</text>
+  <rect x="36" y="652" width="1209" height="54" fill="#0e1923" stroke="#243b4e" stroke-width="0.6"/>
+  <rect x="36" y="652" width="4" height="54" fill="#b18cff"/>
+  <text x="48" y="684" class="title" font-size="13">xAI Grok</text>
+  <line x1="235.1875" y1="679" x2="1084.5" y2="679" stroke="#b18cff" stroke-width="1.8" stroke-opacity="0.5"/>
+  <rect x="193.2" y="659" width="84.0" height="21" rx="6" fill="#132330" stroke="#b18cff" stroke-width="1.1"/>
+  <text x="235.2" y="673" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Grok 3 RL</text>
+  <rect x="406.6" y="677" width="112.0" height="21" rx="6" fill="#132330" stroke="#b18cff" stroke-width="1.1"/>
+  <text x="462.6" y="691" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Grok 4 200K GPU</text>
+  <rect x="506.3" y="659" width="86.4" height="21" rx="6" fill="#132330" stroke="#b18cff" stroke-width="1.1"/>
+  <text x="549.5" y="673" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Grok 4 Fast</text>
+  <rect x="951.5" y="677" width="105.6" height="21" rx="6" fill="#132330" stroke="#b18cff" stroke-width="1.1"/>
+  <text x="1004.2" y="691" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Grok 4.5 Async</text>
+  <rect x="1031.7" y="659" width="105.6" height="21" rx="6" fill="#132330" stroke="#b18cff" stroke-width="1.1"/>
+  <text x="1084.5" y="673" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Grok 4.7 Hours</text>
+  <rect x="36" y="706" width="1209" height="54" fill="#0b141c" stroke="#243b4e" stroke-width="0.6"/>
+  <rect x="36" y="706" width="4" height="54" fill="#9be564"/>
+  <text x="48" y="738" class="title" font-size="13">Meta MSL</text>
+  <line x1="562.875" y1="733" x2="1184.8125" y2="733" stroke="#9be564" stroke-width="1.8" stroke-opacity="0.5"/>
+  <rect x="513.3" y="713" width="99.2" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
+  <text x="562.9" y="727" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">CWM 35K repos</text>
+  <rect x="563.6" y="731" width="105.6" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
+  <text x="616.4" y="745" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">OpenEnv Launch</text>
+  <rect x="828.5" y="713" width="84.0" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
+  <text x="870.5" y="727" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Muse Spark</text>
+  <rect x="934.9" y="731" width="112.0" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
+  <text x="990.9" y="745" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Spark 1.1 Multi</text>
+  <rect x="1084.9" y="713" width="92.8" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
+  <text x="1131.3" y="727" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">TitanRL Open</text>
+  <rect x="1138.4" y="731" width="92.8" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
+  <text x="1184.8" y="745" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">OpenEnv 0.13</text>
+  <text x="36" y="794" class="mono" fill="#8ca5b5" font-size="11">Data grounded in 321 curated primary sources (2026-12-04). Closed-lab entries reflect official disclosures only.</text>
+</svg>

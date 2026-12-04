@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-label="Dual-track agentic RL interface flowchart and sandbox lifecycle state machine">
+  <title>Dual-track agentic RL interface flowchart and sandbox lifecycle state machine</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a121a"/>
+      <stop offset="100%" stop-color="#0d1a24"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#142330"/>
+      <stop offset="100%" stop-color="#0e1923"/>
+    </linearGradient>
+    <marker id="arrMint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2ee6b8"/>
+    </marker>
+    <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#58b4ff"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#f5b041"/>
+    </marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b18cff"/>
+    </marker>
+    <marker id="arrCoral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#ff7676"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .title { fill: #ecf4f8; font-weight: 700; }
+    .sub { fill: #8ca5b5; }
+    .eyebrow { fill: #f5b041; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+    .card { fill: url(#cardGrad); stroke: #243b4e; stroke-width: 1.3; }
+  </style>
+  <rect width="1200" height="660" rx="16" fill="url(#bgGrad)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="658.5" rx="15.5" fill="none" stroke="#243b4e" stroke-width="1.2"/>
+  <text x="36" y="38" class="eyebrow mono">PLATE 02 · INTERFACE FLOWCHART &amp; SANDBOX LIFECYCLE</text>
+  <text x="36" y="64" class="title" font-size="22">Who Owns the Loop? Dual-Track Execution &amp; Snapshot-Fork Lifecycle</text>
+  <rect x="36" y="88" width="545" height="225" rx="12" fill="#0e1924" stroke="#58b4ff" stroke-width="1.2"/>
+  <text x="54" y="114" class="mono" fill="#58b4ff" font-size="11.5" font-weight="700">PARADIGM A · TRAINER-OWNED LOOP (WHITE-BOX)</text>
+  <text x="54" y="134" class="sub" font-size="12">verl AgentLoop · OpenRLHF · GEM · SkyRL-Gym · Tinker Env · TRL+OpenEnv</text>
+  <rect x="54" y="154" width="150" height="74" rx="9" class="card"/>
+  <text x="66" y="178" class="title" font-size="13">RL Trainer Loop</text>
+  <text x="66" y="198" class="sub" font-size="11">Owns turn loop &amp;</text>
+  <text x="66" y="214" class="sub" font-size="11">chat template</text>
+  <rect x="234" y="154" width="150" height="74" rx="9" class="card"/>
+  <text x="246" y="178" class="title" font-size="13">Env Server API</text>
+  <text x="246" y="198" class="sub" font-size="11">reset() / step(a)</text>
+  <text x="246" y="214" class="sub" font-size="11">obs + reward + done</text>
+  <rect x="414" y="154" width="150" height="74" rx="9" class="card"/>
+  <text x="426" y="178" class="title" font-size="13">Inference Engine</text>
+  <text x="426" y="198" class="sub" font-size="11">Returns token IDs</text>
+  <text x="426" y="214" class="sub" font-size="11">+ logprobs directly</text>
+  <line x1="204" y1="191" x2="234" y2="191" stroke="#58b4ff" stroke-width="2" marker-end="url(#arrSky)"/>
+  <line x1="384" y1="191" x2="414" y2="191" stroke="#58b4ff" stroke-width="2" marker-end="url(#arrSky)"/>
+  <rect x="54" y="246" width="510" height="48" rx="8" fill="#0a131b" stroke="#243b4e"/>
+  <text x="68" y="266" class="mono" fill="#2ee6b8" font-size="11">PRO: Zero retokenization drift, easy ablations.</text>
+  <text x="68" y="284" class="mono" fill="#f5b041" font-size="11">CON: Must rewrite real harnesses; train != deploy behavior.</text>
+  <rect x="612" y="88" width="552" height="225" rx="12" fill="#0f1c1d" stroke="#2ee6b8" stroke-width="1.4"/>
+  <text x="630" y="114" class="mono" fill="#2ee6b8" font-size="11.5" font-weight="700">PARADIGM B · HARNESS-OWNED LOOP + TITO GATEWAY (2026 CONSENSUS)</text>
+  <text x="630" y="134" class="sub" font-size="12">Forge · rLLM · Agent Lightning v1 · AReaL · Miles · NeMo Gym v0.6+ · OpenEnv-Harbor</text>
+  <rect x="630" y="154" width="155" height="74" rx="9" class="card"/>
+  <text x="642" y="178" class="title" font-size="13">Real Harness</text>
+  <text x="642" y="198" class="sub" font-size="11">Claude Code / Codex</text>
+  <text x="642" y="214" class="sub" font-size="11">OpenHands / ModHarness</text>
+  <rect x="815" y="154" width="155" height="74" rx="9" class="card"/>
+  <text x="827" y="178" class="title" font-size="13">TITO Gateway</text>
+  <text x="827" y="198" class="sub" font-size="11">OpenAI-compat proxy</text>
+  <text x="827" y="214" class="sub" font-size="11">captures token + logp</text>
+  <rect x="1000" y="154" width="148" height="74" rx="9" class="card"/>
+  <text x="1012" y="178" class="title" font-size="13">Trace Store</text>
+  <text x="1012" y="198" class="sub" font-size="11">Longest-prefix merge</text>
+  <text x="1012" y="214" class="sub" font-size="11">policy_version tag</text>
+  <line x1="785" y1="191" x2="815" y2="191" stroke="#2ee6b8" stroke-width="2" marker-end="url(#arrMint)"/>
+  <line x1="970" y1="191" x2="1000" y2="191" stroke="#2ee6b8" stroke-width="2" marker-end="url(#arrMint)"/>
+  <rect x="630" y="246" width="518" height="48" rx="8" fill="#0a131b" stroke="#243b4e"/>
+  <text x="644" y="266" class="mono" fill="#2ee6b8" font-size="11">PRO: Train harness == Deploy harness (100× less infra-hack risk).</text>
+  <text x="644" y="284" class="mono" fill="#58b4ff" font-size="11">KEY: Gateway captures exact token IDs so retokenization never breaks PPO.</text>
+  <rect x="36" y="336" width="1128" height="296" rx="12" fill="#0d1720" stroke="#243b4e" stroke-width="1.3"/>
+  <text x="54" y="364" class="mono" fill="#f5b041" font-size="11.5" font-weight="700">SANDBOX &amp; ROLLOUT LIFECYCLE STATE MACHINE (FIRECRACKER MICROVM + SNAPSHOT/FORK + PREEMPTION)</text>
+  <rect x="60" y="405" width="165" height="86" rx="10" class="card"/>
+  <rect x="60" y="405" width="165" height="4" rx="2" fill="#2ee6b8"/>
+  <text x="72" y="430" class="title" font-size="13.5">1. WarmPool</text>
+  <text x="72" y="449" class="sub" font-size="11">Pre-booted template</text>
+  <text x="72" y="464" class="sub" font-size="11">EROFS / overlaybd</text>
+  <text x="72" y="483" class="mono" fill="#2ee6b8" font-size="10">alloc &lt;1s</text>
+  <rect x="275" y="405" width="185" height="86" rx="10" class="card"/>
+  <rect x="275" y="405" width="185" height="4" rx="2" fill="#58b4ff"/>
+  <text x="287" y="430" class="title" font-size="13.5">2. Base Snapshot</text>
+  <text x="287" y="449" class="sub" font-size="11">Deps installed &amp; DB</text>
+  <text x="287" y="464" class="sub" font-size="11">seeded once per task</text>
+  <text x="287" y="483" class="mono" fill="#58b4ff" font-size="10">snap &lt;100ms</text>
+  <rect x="510" y="405" width="185" height="86" rx="10" class="card"/>
+  <rect x="510" y="405" width="185" height="4" rx="2" fill="#f5b041"/>
+  <text x="522" y="430" class="title" font-size="13.5">3. Fork Group (G)</text>
+  <text x="522" y="449" class="sub" font-size="11">Copy-on-Write fork</text>
+  <text x="522" y="464" class="sub" font-size="11">G parallel rollouts</text>
+  <text x="522" y="483" class="mono" fill="#f5b041" font-size="10">resume &lt;50ms</text>
+  <rect x="745" y="405" width="185" height="86" rx="10" class="card"/>
+  <rect x="745" y="405" width="185" height="4" rx="2" fill="#b18cff"/>
+  <text x="757" y="430" class="title" font-size="13.5">4. Isolated Grading</text>
+  <text x="757" y="449" class="sub" font-size="11">Apply diff in clean</text>
+  <text x="757" y="464" class="sub" font-size="11">no-net sandbox copy</text>
+  <text x="757" y="483" class="mono" fill="#b18cff" font-size="10">test.sh -&gt; reward</text>
+  <rect x="980" y="405" width="162" height="86" rx="10" class="card"/>
+  <rect x="980" y="405" width="162" height="4" rx="2" fill="#ff7676"/>
+  <text x="992" y="430" class="title" font-size="13.5">5. Destroy / Reap</text>
+  <text x="992" y="449" class="sub" font-size="11">Release ublk + RAM</text>
+  <text x="992" y="464" class="sub" font-size="11">archive write-once log</text>
+  <text x="992" y="483" class="mono" fill="#ff7676" font-size="10">zero leak</text>
+  <line x1="225" y1="448" x2="275" y2="448" stroke="#2ee6b8" stroke-width="2.2" marker-end="url(#arrMint)"/>
+  <line x1="460" y1="448" x2="510" y2="448" stroke="#2ee6b8" stroke-width="2.2" marker-end="url(#arrSky)"/>
+  <line x1="695" y1="448" x2="745" y2="448" stroke="#2ee6b8" stroke-width="2.2" marker-end="url(#arrAmber)"/>
+  <line x1="930" y1="448" x2="980" y2="448" stroke="#2ee6b8" stroke-width="2.2" marker-end="url(#arrViolet)"/>
+  <rect x="330" y="528" width="540" height="82" rx="10" fill="#131e28" stroke="#58b4ff" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="348" y="551" class="mono" fill="#58b4ff" font-size="11" font-weight="700">GPU WAIT / PREEMPTION LOOP (LONG-HORIZON SAVER)</text>
+  <text x="348" y="572" class="title" font-size="13">Pause &amp; Balloon Reclaim → Fast-Forward Replay or Zero-Replay Async RPC</text>
+  <text x="348" y="593" class="sub" font-size="11.5">DSec V4.1 keeps worker + sandbox alive on CPU fleet during GPU preemption; AgentENV frees idle CPU/RAM in &lt;100ms (9.6× overcommit).</text>
+  <path d="M565,491 L565,528" fill="none" stroke="#58b4ff" stroke-width="2" marker-end="url(#arrSky)"/>
+  <path d="M640,528 L640,491" fill="none" stroke="#2ee6b8" stroke-width="2" marker-end="url(#arrMint)"/>
+</svg>

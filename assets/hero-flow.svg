@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 470" width="1160" height="470" role="img" aria-label="Animated 5-layer asynchronous Agentic RL Gym architecture loop">
+  <title>Animated 5-layer asynchronous Agentic RL Gym architecture loop</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a121a"/>
+      <stop offset="100%" stop-color="#0d1a24"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#142330"/>
+      <stop offset="100%" stop-color="#0e1923"/>
+    </linearGradient>
+    <marker id="arrMint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2ee6b8"/>
+    </marker>
+    <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#58b4ff"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#f5b041"/>
+    </marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b18cff"/>
+    </marker>
+    <marker id="arrCoral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#ff7676"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .title { fill: #ecf4f8; font-weight: 700; }
+    .sub { fill: #8ca5b5; }
+    .eyebrow { fill: #f5b041; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+    .card { fill: url(#cardGrad); stroke: #243b4e; stroke-width: 1.3; }
+  </style>
+  <rect width="1160" height="470" rx="16" fill="url(#bgGrad)"/>
+  <rect x="0.75" y="0.75" width="1158.5" height="468.5" rx="15.5" fill="none" stroke="#243b4e" stroke-width="1.2"/>
+  <text x="42" y="42" class="eyebrow mono">LIVE ASYNC AGENTIC RL GYM LOOP · INTERACTIVE TELEMETRY SCHEMATIC</text>
+  <text x="42" y="68" class="title" font-size="22">From Stateless Graders to Decoupled Million-Sandbox Training Worlds</text>
+  <rect x="42" y="92" width="185" height="118" rx="12" class="card"/>
+  <rect x="42" y="92" width="185" height="4" rx="2" fill="#2ee6b8"/>
+  <text x="56" y="118" class="mono" fill="#2ee6b8" font-size="10.5" font-weight="700">01 · TASK SUPPLY</text>
+  <text x="56" y="144" class="title" font-size="15.5">Harbor / Env Hub</text>
+  <text x="56" y="167" class="sub" font-size="12">SWE · CLI · GUI · MCP</text>
+  <rect x="54" y="180" width="161" height="20" rx="5" fill="#0b151e" stroke="#243b4e" stroke-width="0.9"/>
+  <text x="62" y="194" class="mono" fill="#ecf4f8" font-size="10.5">env &gt; task &gt; traj</text>
+  <rect x="272" y="92" width="195" height="118" rx="12" class="card"/>
+  <rect x="272" y="92" width="195" height="4" rx="2" fill="#58b4ff"/>
+  <text x="286" y="118" class="mono" fill="#58b4ff" font-size="10.5" font-weight="700">02 · SANDBOX FORK</text>
+  <text x="286" y="144" class="title" font-size="15.5">microVM / WarmPool</text>
+  <text x="286" y="167" class="sub" font-size="12">DSec · AgentENV · E2B</text>
+  <rect x="284" y="180" width="171" height="20" rx="5" fill="#0b151e" stroke="#243b4e" stroke-width="0.9"/>
+  <text x="292" y="194" class="mono" fill="#ecf4f8" font-size="10.5">&lt;50ms snapshot fork</text>
+  <rect x="512" y="92" width="200" height="118" rx="12" class="card"/>
+  <rect x="512" y="92" width="200" height="4" rx="2" fill="#f5b041"/>
+  <text x="526" y="118" class="mono" fill="#f5b041" font-size="10.5" font-weight="700">03 · HARNESS + TITO</text>
+  <text x="526" y="144" class="title" font-size="15.5">OpenAI-Compat Gateway</text>
+  <text x="526" y="167" class="sub" font-size="12">Claude Code · Codex · CLI</text>
+  <rect x="524" y="180" width="176" height="20" rx="5" fill="#0b151e" stroke="#243b4e" stroke-width="0.9"/>
+  <text x="532" y="194" class="mono" fill="#ecf4f8" font-size="10.5">Exact token IDs + logp</text>
+  <rect x="757" y="92" width="175" height="118" rx="12" class="card"/>
+  <rect x="757" y="92" width="175" height="4" rx="2" fill="#b18cff"/>
+  <text x="771" y="118" class="mono" fill="#b18cff" font-size="10.5" font-weight="700">04 · VERIFIER</text>
+  <text x="771" y="144" class="title" font-size="15.5">Isolated Runtime</text>
+  <text x="771" y="167" class="sub" font-size="12">test.sh · Lean · Cert</text>
+  <rect x="769" y="180" width="151" height="20" rx="5" fill="#0b151e" stroke="#243b4e" stroke-width="0.9"/>
+  <text x="777" y="194" class="mono" fill="#ecf4f8" font-size="10.5">gold=1 · no-op=0</text>
+  <rect x="972" y="92" width="148" height="118" rx="12" class="card"/>
+  <rect x="972" y="92" width="148" height="4" rx="2" fill="#ff7676"/>
+  <text x="986" y="118" class="mono" fill="#ff7676" font-size="10.5" font-weight="700">05 · TRAINER</text>
+  <text x="986" y="144" class="title" font-size="15.5">Async RL + R3</text>
+  <text x="986" y="167" class="sub" font-size="12">CISPO · Laminar · OPD</text>
+  <rect x="984" y="180" width="124" height="20" rx="5" fill="#0b151e" stroke="#243b4e" stroke-width="0.9"/>
+  <text x="992" y="194" class="mono" fill="#ecf4f8" font-size="10.5">Staleness ≤ η</text>
+  <path d="M227,151 L272,151" fill="none" stroke="#2ee6b8" stroke-width="2.4" marker-end="url(#arrMint)"/>
+  <circle r="4.2" fill="#2ee6b8"><animateMotion dur="1.8s" begin="0s" repeatCount="indefinite" path="M227,151 L272,151"/></circle>
+  <path d="M467,151 L512,151" fill="none" stroke="#58b4ff" stroke-width="2.4" marker-end="url(#arrSky)"/>
+  <circle r="4.2" fill="#58b4ff"><animateMotion dur="1.8s" begin="0.4s" repeatCount="indefinite" path="M467,151 L512,151"/></circle>
+  <path d="M712,151 L757,151" fill="none" stroke="#f5b041" stroke-width="2.4" marker-end="url(#arrAmber)"/>
+  <circle r="4.2" fill="#f5b041"><animateMotion dur="1.8s" begin="0.8s" repeatCount="indefinite" path="M712,151 L757,151"/></circle>
+  <path d="M932,151 L972,151" fill="none" stroke="#b18cff" stroke-width="2.4" marker-end="url(#arrViolet)"/>
+  <circle r="4.2" fill="#b18cff"><animateMotion dur="1.8s" begin="1.2s" repeatCount="indefinite" path="M932,151 L972,151"/></circle>
+  <rect x="272" y="268" width="290" height="96" rx="12" class="card"/>
+  <rect x="272" y="268" width="290" height="4" rx="2" fill="#58b4ff"/>
+  <text x="288" y="293" class="mono" fill="#58b4ff" font-size="10.5" font-weight="700">INFERENCE POOL (PD-DISAGGREGATED)</text>
+  <text x="288" y="317" class="title" font-size="14.5">vLLM / SGLang + Sticky Prefix Cache</text>
+  <text x="288" y="340" class="sub" font-size="12">Version-consistent replicas · MoE R3 router replay</text>
+  <rect x="605" y="268" width="250" height="96" rx="12" class="card"/>
+  <rect x="605" y="268" width="250" height="4" rx="2" fill="#f5b041"/>
+  <text x="621" y="293" class="mono" fill="#f5b041" font-size="10.5" font-weight="700">EXPERIENCE BUFFER</text>
+  <text x="621" y="317" class="title" font-size="14.5">Windowed FIFO / Staleness η</text>
+  <text x="621" y="340" class="sub" font-size="12">Loss mask=0 on env tokens · IS clip</text>
+  <rect x="892" y="268" width="228" height="96" rx="12" class="card"/>
+  <rect x="892" y="268" width="228" height="4" rx="2" fill="#9be564"/>
+  <text x="908" y="293" class="mono" fill="#9be564" font-size="10.5" font-weight="700">GOVERNANCE &amp; SAFETY</text>
+  <text x="908" y="317" class="title" font-size="14.5">CoT Monitor + Honeypots</text>
+  <text x="908" y="340" class="sub" font-size="12">Network deny · GRAFT · reverify</text>
+  <path d="M612,210 L612,240 L417,240 L417,268" fill="none" stroke="#58b4ff" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrSky)"/>
+  <circle r="3.6" fill="#58b4ff"><animateMotion dur="2.2s" repeatCount="indefinite" path="M612,210 L612,240 L417,240 L417,268"/></circle>
+  <path d="M844,210 L844,240 L730,240 L730,268" fill="none" stroke="#b18cff" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrViolet)"/>
+  <circle r="3.6" fill="#b18cff"><animateMotion dur="2.4s" repeatCount="indefinite" path="M844,210 L844,240 L730,240 L730,268"/></circle>
+  <path d="M855,316 L892,316" fill="none" stroke="#9be564" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrMint)"/>
+  <circle r="3.6" fill="#9be564"><animateMotion dur="2.6s" repeatCount="indefinite" path="M855,316 L892,316"/></circle>
+  <path d="M1046,210 L1046,238 L1085,238 L1085,395 L160,395 L160,316 L272,316" fill="none" stroke="#ff7676" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#arrCoral)"/>
+  <circle r="4.8" fill="#ff7676"><animateMotion dur="3.6s" repeatCount="indefinite" path="M1046,210 L1046,238 L1085,238 L1085,395 L160,395 L160,316 L272,316"/></circle>
+  <rect x="42" y="280" width="185" height="72" rx="10" fill="#1b1520" stroke="#ff7676" stroke-width="1.2"/>
+  <text x="56" y="303" class="mono" fill="#ff7676" font-size="10.5" font-weight="700">WEIGHT SYNC (RDMA)</text>
+  <text x="56" y="324" class="title" font-size="13">P2P / Broadcast / Delta</text>
+  <text x="56" y="342" class="sub" font-size="11">1T model in ~20s · Magistral &lt;5s</text>
+  <rect x="42" y="410" width="260" height="44" rx="8" fill="#0d1822" stroke="#243b4e" stroke-width="1"/>
+  <text x="54" y="429" class="mono" fill="#2ee6b8" font-size="13.5" font-weight="700">380K+</text>
+  <text x="54" y="445" class="sub" font-size="10.5">Peak Live Sandboxes (DSec)</text>
+  <rect x="318" y="410" width="260" height="44" rx="8" fill="#0d1822" stroke="#243b4e" stroke-width="1"/>
+  <text x="330" y="429" class="mono" fill="#58b4ff" font-size="13.5" font-weight="700">&lt;50 ms</text>
+  <text x="330" y="445" class="sub" font-size="10.5">Snapshot Fork / Resume (AgentENV)</text>
+  <rect x="594" y="410" width="260" height="44" rx="8" fill="#0d1822" stroke="#243b4e" stroke-width="1"/>
+  <text x="606" y="429" class="mono" fill="#f5b041" font-size="13.5" font-weight="700">env &gt; task &gt; traj</text>
+  <text x="606" y="445" class="sub" font-size="10.5">Empirical Scaling Law (2610.23946)</text>
+  <rect x="870" y="410" width="260" height="44" rx="8" fill="#0d1822" stroke="#243b4e" stroke-width="1"/>
+  <text x="882" y="429" class="mono" fill="#b18cff" font-size="13.5" font-weight="700">321</text>
+  <text x="882" y="445" class="sub" font-size="10.5">Curated Primary Sources (to 2026-12)</text>
+</svg>

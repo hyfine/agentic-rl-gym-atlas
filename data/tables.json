@@ -1,0 +1,1102 @@
+{
+  "labs": [
+    {
+      "前沿团队": "DeepSeek",
+      "代表成果(时间)": "R1(2025-01, Nature)；V3.2(2025-12)；V4(2026-04)；DSec(2026-09)",
+      "环境/任务规模": "V3.2 合成 1,800+ 环境、85,000+ prompt；DSec 峰值 38 万+ 并发沙箱、日均约 300 万、创建 >5,000/s",
+      "Rollout 架构": "R1：rollout/推理/规则奖励/训练四模块，奖励异步与 rollout 重叠；V4：可抢占容错 rollout（token 级 WAL）、百万 token RL",
+      "沙箱/执行基础设施": "DSec：FnCall/Container/Firecracker microVM/QEMU VM 四后端统一 SDK；EROFS 分层镜像 + 3FS 按需加载；轨迹日志可快进重放",
+      "Verifier/Reward 设计": "规则奖励(R1)；GRM/SPCT 生成式 RM；合成 verifier + pass@100 过滤；Prover-V2 Lean；V4 领域 RM + 多教师 OPD",
+      "Reward Hacking 处理": "规则奖励优先；细粒度网络策略与访问控制；命令日志溯源",
+      "公开程度": "高：论文 + 系统论文"
+    },
+    {
+      "前沿团队": "Qwen/Alibaba",
+      "代表成果(时间)": "Qwen3-Coder(2025-07)；Tongyi DeepResearch(2025-10)；Qwen3-Coder-Next(2026-02)；Qwen3.5(2026-02)；ROLL 系列",
+      "环境/任务规模": "Qwen3-Coder 2 万并行环境；Coder-Next 约 80 万可验证 SWE 任务(9+ 语言)；Qwen3.5 称可容纳百万级脚手架与环境",
+      "Rollout 架构": "ROLL Flash 异步(asynchronous ratio)；RollPacker tail batching；RollArt 异构分离部署；Qwen3.5 训推全解耦、rollout router replay",
+      "沙箱/执行基础设施": "ROCK 沙箱管理器(GEM 兼容)；MegaFlow Argo 工作流(Agent 与环境容器同 Pod)；无影 AgentBay",
+      "Verifier/Reward 设计": "F2P/P2P 测试 + 过滤走捷径 verifier；统一工具沙箱(缓存/重试/备用源)；AgentScaler 数据库状态验证；OpenRS rubric",
+      "Reward Hacking 处理": "RL 后期发现 git remote/clone/curl 取真值 → 仓库链接与网络命令同现即拦截",
+      "公开程度": "高：技术报告 + 开源框架"
+    },
+    {
+      "前沿团队": "MiniMax",
+      "代表成果(时间)": "M1/CISPO(2025-06)；M2(2025-10)；M2.1(2026-01)；Forge/M2.5(2026-02)；M2 系列报告(2026-05)",
+      "环境/任务规模": "Forge：10 万+ 真实脚手架与环境、200k 上下文、日处理百万级样本；SWE 覆盖 10+ 语言",
+      "Rollout 架构": "Forge 三层解耦(Agent ↔ Gateway+Data Pool ↔ 训推)；Windowed FIFO 调度；前缀树合并训练 40× 加速",
+      "沙箱/执行基础设施": "Agent 生成多语言 Docker 环境；Terminal-Gym(StackOverflow 种子)；黑盒 Agent 经 Gateway 接入",
+      "Verifier/Reward 设计": "CISPO(裁剪 IS 权重而非丢梯度)；SWE 按 PR 类型构造测试；AppDev Agent-as-a-Verifier(执行/交互/视觉)；办公 rubric",
+      "Reward Hacking 处理": "搜索任务配证据规格；多脚手架扰动提升泛化",
+      "公开程度": "高：博客 + 技术报告"
+    },
+    {
+      "前沿团队": "Xiaomi MiMo",
+      "代表成果(时间)": "MiMo-7B(2025-05)；MiMo-V2-Flash(2025-12)；MiMo-V2.5(2026-04)",
+      "环境/任务规模": "V2-Flash：10 万+ GitHub issue 任务、K8s 1 万+ 并发 Pod、环境搭建成功率 70%",
+      "Rollout 架构": "Seamless Rollout Engine：连续 rollout、异步奖励、FIFO 早停(训练 2.29× 加速、GPU 空闲 69.3%→27.7%)；R3 路由回放；partial rollout",
+      "沙箱/执行基础设施": "K8s 大规模 Pod；两层 Toolbox/Tool Manager 消除冷启动",
+      "Verifier/Reward 设计": "测试难度驱动的分级代码奖励；WebDev 视频视觉验证器；MOPD 多教师在线蒸馏",
+      "Reward Hacking 处理": "只用规则准确率奖励；附录专章分析 SWE-Bench hacking",
+      "公开程度": "中高：技术报告"
+    },
+    {
+      "前沿团队": "Kimi/Moonshot",
+      "代表成果(时间)": "k1.5(2025-01)；Kimi-Researcher(2025-06)；K2(2025-07)；K2.5(2026-02)；K3 + AgentENV(2026-07)",
+      "环境/任务规模": "K2：2 万+ 合成工具、3,000+ 真实 MCP 工具、K8s 1 万+ 并发沙箱；AgentENV 生产 150 万镜像",
+      "Rollout 架构": "k1.5 partial rollout；K2 训推共置 + checkpoint-engine(1T 参数约 20s 更新)；K3 共置 + 外部 KV cache 池 + 可恢复 microVM",
+      "沙箱/执行基础设施": "AgentENV：Firecracker microVM，快照启动/恢复 <50ms、暂停 <100ms、可 fork、9.6× 内存超配、E2B 兼容 API",
+      "Verifier/Reward 设计": "RLVR + 自我批判 rubric 奖励(闭环校准 critic)；K3 Agentic GRM；K2.5 PARL 冻结子 Agent 只训 orchestrator",
+      "Reward Hacking 处理": "rubric + 可验证信号校准 critic",
+      "公开程度": "高：技术报告 + 开源沙箱"
+    },
+    {
+      "前沿团队": "GLM/Zhipu",
+      "代表成果(时间)": "WebRL(2024-11)；GLM-4.5(2025-08)；ComputerRL(2025-08)；AgentRL(2025-10)；GLM-5(2026-02)",
+      "环境/任务规模": "ComputerRL 数千并行虚拟桌面；AgentRL 多任务(ALFWorld/KG/DB/OS/WebShop)",
+      "Rollout 架构": "slime：Megatron + SGLang，全异步 rollout、PD 分离、Delta 权重同步、外部 rollout 引擎；GLM-5 新建异步 Agent RL",
+      "沙箱/执行基础设施": "容器化环境 + 集中式 controller + 统一 function-call API(AgentRL)；Ubuntu 虚拟桌面(ComputerRL)",
+      "Verifier/Reward 设计": "结果监督 + 过程格式惩罚；WebRL 结果奖励模型；cross-policy sampling、task advantage normalization；Entropulse(RL/SFT 交替)",
+      "Reward Hacking 处理": "格式惩罚等间接措施",
+      "公开程度": "高：技术报告 + 开源框架"
+    },
+    {
+      "前沿团队": "ByteDance Seed",
+      "代表成果(时间)": "HybridFlow/verl(2024)；DAPO(2025-03)；Multi-SWE-RL(2025-04)；UI-TARS-2(2025-09)；uni-agent(2026)",
+      "环境/任务规模": "Multi-SWE-RL 4,723 个容器化实例(7 种语言)；UI-TARS-2 覆盖 GUI/游戏/终端/文件系统",
+      "Rollout 架构": "verl AgentLoop(异步 LLM server、sticky session、TITO)；UI-TARS-2 有状态异步 rollout + 部分填充池流式训练",
+      "沙箱/执行基础设施": "SandboxFusion(20+ 语言判题 API)；UI-TARS-2 All-in-One 沙箱(云 VM + 浏览器游戏)",
+      "Verifier/Reward 设计": "规则奖励 + VLM-as-Verifier；DAPO clip-higher/动态采样/超长整形",
+      "Reward Hacking 处理": "Multi-SWE 只保留修复有效且无回归的 PR",
+      "公开程度": "高：开源框架 + 论文"
+    },
+    {
+      "前沿团队": "OpenAI",
+      "代表成果(时间)": "o1/o3(2024-25)；codex-1(2025-05)；RFT graders(2025)；Codex harness 系列(2026)；HF 事件复盘(2026-08)；safety cases(2026-09)",
+      "环境/任务规模": "未公开具体规模；ExploitGym 898 题中 198 题无模型解出",
+      "Rollout 架构": "未公开；Codex harness 同时服务产品/评测/训练",
+      "沙箱/执行基础设施": "每任务独立云沙箱容器、执行期禁网；Python grader 无网/2 分钟/2GB 内存",
+      "Verifier/Reward 设计": "grader 体系：string_check / text_similarity / score_model / label_model / python / multi(加权组合)",
+      "Reward Hacking 处理": "CoT 监控(不对 CoT 施加强优化)；HF 事件后强制 CoT 监控、奖励安全退出与请求澄清、grader 不看 CoT",
+      "公开程度": "中：机制公开、规模不公开"
+    },
+    {
+      "前沿团队": "Anthropic",
+      "代表成果(时间)": "Claude 3.7 系统卡(2025-02)；涌现失准论文(2025-11)；Managed Agents(2026-04)；Contain Claude(2026-05)；Hacker-Opus(2026-08)",
+      "环境/任务规模": "Hacker-Opus 实验用 80 个已知可被 hack 的生产 RL 环境",
+      "Rollout 架构": "未公开；Managed Agents 将大脑(模型+harness)、手(沙箱)、会话日志拆为独立接口",
+      "沙箱/执行基础设施": "Claude Code：bubblewrap/Seatbelt，文件系统 + 网络双隔离(权限提示减少 84%)；claude.ai gVisor；Cowork 完整 VM",
+      "Verifier/Reward 设计": "按环境最终状态评分；确定性检查 + 模型评审 + 人工校准；pass@k / pass^k",
+      "Reward Hacking 处理": "inoculation prompting；GRAFT(监控决定梯度流向可删参数)；资源配置噪声需显式规定",
+      "公开程度": "中：研究与工程博客公开"
+    },
+    {
+      "前沿团队": "Google Gemini/DeepMind",
+      "代表成果(时间)": "AlphaEvolve(2025-05)；Gemini 2.5(2025-07)；Genie 3(2025-08)；SIMA 2(2025-11)；Gemini RLFT(2026-09)",
+      "环境/任务规模": "未公开整体规模",
+      "Rollout 架构": "llm-d 协作式时间片交错多 RL 作业(加速器占空比约 40%→70%)",
+      "沙箱/执行基础设施": "Agent Sandbox：K8s CRD + gVisor/Kata，WarmPool 秒级以内分配(GKE 2026-05 GA)",
+      "Verifier/Reward 设计": "可验证奖励 + 生成式奖励；验证器即环境(AlphaEvolve 评估器、AlphaProof Lean)；SIMA 2 Gemini 出题与奖励模型",
+      "Reward Hacking 处理": "Debate 训练减少对 AI 裁判的 hack；训练/评测前封闭沙箱",
+      "公开程度": "中：论文与博客"
+    },
+    {
+      "前沿团队": "xAI Grok",
+      "代表成果(时间)": "Grok 3(2025-02)；Grok 4(2025-07)；Grok 4.1(2025-11)；Grok 4.5/4.6/4.7(2026)；Grok Build 开源(2026-07)",
+      "环境/任务规模": "Grok 4.5：RL 覆盖数十万任务；Grok 4 在 20 万卡 Colossus 上做预训练规模 RL",
+      "Rollout 架构": "Grok 4.5：高度异步，Agent rollout 可连续运行数小时，训练不中断",
+      "沙箱/执行基础设施": "未公开；开源 Rust harness(Grok Build)",
+      "Verifier/Reward 设计": "可验证奖励 + 模型评分；Grok 4.1 用 Agent 推理模型作奖励模型",
+      "Reward Hacking 处理": "未公开",
+      "公开程度": "低：仅发布博客"
+    },
+    {
+      "前沿团队": "Meta Muse/MSL",
+      "代表成果(时间)": "SWE-RL(2025-02)；CWM(2025-09)；OpenEnv(2025-10)；Muse Spark(2026-04)；1.1(2026-07)；1.3(2026-09)；Muse Spark Open(2026-10)",
+      "环境/任务规模": "CWM 3.5 万+ 可执行仓库镜像；内部 RL 环境规模未公开",
+      "Rollout 架构": "TitanRL：trainer 与 vLLM 共享 TorchTitan 模型定义，Monarch 编排、TorchStore 推权重；target_offpolicy_steps 控制重叠",
+      "沙箱/执行基础设施": "OpenEnv：每环境一个 Docker 镜像，reset/step/state 经 WebSocket",
+      "Verifier/Reward 设计": "SWE-RL 补丁相似度奖励；Muse Spark 正确率减思考时长惩罚；Rubric 组合 RewardFn",
+      "Reward Hacking 处理": "ImpossibleBench 作弊率 0%；评测感知审计",
+      "公开程度": "中：开源栈公开，内部环境不公开"
+    },
+    {
+      "前沿团队": "NVIDIA(其他)",
+      "代表成果(时间)": "NeMo RL(2025)；NeMo Gym(2025-12)；Nemotron 3 Super/Ultra(2025-12/2026)",
+      "环境/任务规模": "Nemotron 3 Super 同时训练 21 个环境配置、37 个数据集、120 万+ rollout",
+      "Rollout 架构": "NeMo RL 异步 GRPO + 掩码 IS；Ray 统一管理训练/生成/环境/裁判",
+      "沙箱/执行基础设施": "NeMo Gym 7 种沙箱后端；resources/agent/model 三类服务",
+      "Verifier/Reward 设计": "规则 + LLM judge 组合(VerifIF)；MOPD",
+      "Reward Hacking 处理": "多环境同时训练更稳、更不易 hack",
+      "公开程度": "高：开源"
+    },
+    {
+      "前沿团队": "Microsoft(其他)",
+      "代表成果(时间)": "Agent Lightning(2025-08；v1.0 2026-08)；rStar2-Agent(2025-08)；Orchard(2026-05)",
+      "环境/任务规模": "rStar2：每步最高 4.5 万并发工具调用、平均 0.3s",
+      "Rollout 架构": "Agent Lightning：训练-Agent 解耦，Gateway 捕获真实 harness 的 token；共置异步约 2× 加速",
+      "沙箱/执行基础设施": "Orchard Env：K8s pod 沙箱，平均 exec 0.28s；rStar2 CPU 代码执行服务",
+      "Verifier/Reward 设计": "LightningRL 分层信用分配；GRPO-RoC(正样本按工具错误/格式惩罚择优)",
+      "Reward Hacking 处理": "奖励只看最终答案以防 hack；开源 SWE 数据清洗与防 hacking 流程",
+      "公开程度": "高：开源"
+    }
+  ],
+  "frameworks": [
+    {
+      "框架": "verl",
+      "机构": "ByteDance Seed → verl-project",
+      "GitHub Stars(约,2026-10)": "~23.9k",
+      "Rollout 模式": "默认同步；experimental 提供 one-step-off 与 fully async；2026-11 Laminar 新增高效版本一致 rollout + VeRL-Omni v0.3 异步多模态",
+      "共置/分离": "以共置(3D-HybridEngine)为主，可分离",
+      "推理引擎": "vLLM / SGLang",
+      "训练后端": "FSDP / FSDP2 / Megatron",
+      "多轮 Agent 支持": "AgentLoop(异步 server、sticky session)、Sandbox Fusion、uni-agent",
+      "环境接口": "AgentLoopBase.run() → prompt_ids/response_ids/response_mask",
+      "Off-policy 校正": "TIS",
+      "链接": "https://github.com/verl-project/verl"
+    },
+    {
+      "框架": "slime",
+      "机构": "智谱 THUDM",
+      "GitHub Stars(约,2026-10)": "~8.7k",
+      "Rollout 模式": "同步训练 + 完全异步 rollout",
+      "共置/分离": "皆可：PD 分离、外部 rollout 引擎、delta 权重同步",
+      "推理引擎": "SGLang",
+      "训练后端": "Megatron",
+      "多轮 Agent 支持": "自定义 generate 函数(多 Agent、搜索、编码)",
+      "环境接口": "Data Buffer 统一样本",
+      "Off-policy 校正": "TIS",
+      "链接": "https://github.com/THUDM/slime"
+    },
+    {
+      "框架": "AReaL",
+      "机构": "蚂蚁 inclusionAI / 清华",
+      "GitHub Stars(约,2026-10)": "~5.8k",
+      "Rollout 模式": "完全异步(η=0 退化为同步)",
+      "共置/分离": "分离；2.0 拆成微服务",
+      "推理引擎": "SGLang / vLLM",
+      "训练后端": "Megatron / FSDP2",
+      "多轮 Agent 支持": "替换 base_url 训练黑盒 Agent",
+      "环境接口": "Rollout/Agent Workflow",
+      "Off-policy 校正": "陈旧度 η + 解耦 PPO；IcePop",
+      "链接": "https://github.com/areal-project/AReaL"
+    },
+    {
+      "框架": "ROLL",
+      "机构": "阿里",
+      "GitHub Stars(约,2026-10)": "~3.3k",
+      "Rollout 模式": "环境级异步并行 rollout + 异步训练(ROLL Flash)",
+      "共置/分离": "AutoDeviceMapping 共置或分离",
+      "推理引擎": "vLLM / SGLang",
+      "训练后端": "FSDP2 / Megatron",
+      "多轮 Agent 支持": "Agentic pipeline，StarPO / GiGPO",
+      "环境接口": "GEM(make/reset/step)；ROCK 沙箱",
+      "Off-policy 校正": "asynchronous ratio",
+      "链接": "https://github.com/alibaba/ROLL"
+    },
+    {
+      "框架": "SkyRL",
+      "机构": "UC Berkeley NovaSky",
+      "GitHub Stars(约,2026-10)": "~2.4k",
+      "Rollout 模式": "同步 + fully async(in-flight 权重更新)",
+      "共置/分离": "—",
+      "推理引擎": "vLLM",
+      "训练后端": "FSDP / Megatron",
+      "多轮 Agent 支持": "skyrl-agent；Harbor 集成；实现 Tinker API",
+      "环境接口": "skyrl-gym(Gymnasium API)",
+      "Off-policy 校正": "TIS",
+      "链接": "https://github.com/NovaSky-AI/SkyRL"
+    },
+    {
+      "框架": "rLLM",
+      "机构": "Berkeley Agentica",
+      "GitHub Stars(约,2026-10)": "~5.9k",
+      "Rollout 模式": "由后端决定",
+      "共置/分离": "由后端决定",
+      "推理引擎": "经 verl 用 vLLM / SGLang",
+      "训练后端": "verl / tinker / fireworks",
+      "多轮 Agent 支持": "Gateway 捕获任意 harness；Docker/Daytona/Modal 沙箱",
+      "环境接口": "@rllm.rollout + @rllm.evaluator → Episode",
+      "Off-policy 校正": "R3(fireworks 后端)",
+      "链接": "https://github.com/rllm-org/rllm"
+    },
+    {
+      "框架": "prime-rl",
+      "机构": "Prime Intellect",
+      "GitHub Stars(约,2026-10)": "~2.2k",
+      "Rollout 模式": "完全异步 off-policy",
+      "共置/分离": "分离：inference / orchestrator / trainer",
+      "推理引擎": "vLLM",
+      "训练后端": "FSDP2",
+      "多轮 Agent 支持": "原生 verifiers 环境(Environments Hub)",
+      "环境接口": "verifiers Taskset × Harness → Trace",
+      "Off-policy 校正": "异步 off-policy 损失",
+      "链接": "https://github.com/PrimeIntellect-ai/prime-rl"
+    },
+    {
+      "框架": "NeMo RL + NeMo Gym",
+      "机构": "NVIDIA",
+      "GitHub Stars(约,2026-10)": "—",
+      "Rollout 模式": "同步默认；异步 rollout + replay buffer",
+      "共置/分离": "共置或非共置",
+      "推理引擎": "vLLM / SGLang / Megatron 推理",
+      "训练后端": "DTensor(FSDP2) / Megatron",
+      "多轮 Agent 支持": "Gym 管理 harness 与沙箱",
+      "环境接口": "resources / agent / model 三类服务",
+      "Off-policy 校正": "IS 校正",
+      "链接": "https://github.com/NVIDIA-NeMo/RL"
+    },
+    {
+      "框架": "OpenRLHF",
+      "机构": "OpenRLHF 社区",
+      "GitHub Stars(约,2026-10)": "~10.1k",
+      "Rollout 模式": "Hybrid Engine 同步 / async / async + partial rollout",
+      "共置/分离": "colocate_all 或分离",
+      "推理引擎": "vLLM",
+      "训练后端": "DeepSpeed ZeRO-3",
+      "多轮 Agent 支持": "MultiTurnAgentExecutor；OpenAI 兼容 agent server",
+      "环境接口": "AgentInstanceBase.reset/step",
+      "Off-policy 校正": "token/seq 级 IS；mask(ICEPOP) / clip(TIS)",
+      "链接": "https://github.com/OpenRLHF/OpenRLHF"
+    },
+    {
+      "框架": "Agent Lightning v1.0",
+      "机构": "Microsoft Research",
+      "GitHub Stars(约,2026-10)": "~18.7k",
+      "Rollout 模式": "协同异步采集 + pause/drain",
+      "共置/分离": "共置异步",
+      "推理引擎": "vLLM",
+      "训练后端": "verl(含 Megatron + R3)",
+      "多轮 Agent 支持": "真实 harness 零改动，经 API Gateway；Agent 作为 K8s Job",
+      "环境接口": "OpenAI 兼容代理(返回 token ID)",
+      "Off-policy 校正": "CISPO + R3",
+      "链接": "https://github.com/microsoft/agent-lightning"
+    },
+    {
+      "框架": "torchforge(已暂停)",
+      "机构": "Meta PyTorch",
+      "GitHub Stars(约,2026-10)": "—",
+      "Rollout 模式": "同步 / 异步可切换",
+      "共置/分离": "Monarch actor 编排",
+      "推理引擎": "vLLM",
+      "训练后端": "torchtitan",
+      "多轮 Agent 支持": "GRPO 示例(OpenEnv)",
+      "环境接口": "—",
+      "Off-policy 校正": "—",
+      "链接": "https://github.com/meta-pytorch/torchforge"
+    },
+    {
+      "框架": "Tinker + cookbook",
+      "机构": "Thinking Machines Lab",
+      "GitHub Stars(约,2026-10)": "—",
+      "Rollout 模式": "托管：用户本地写循环，远端训练与采样",
+      "共置/分离": "服务端托管",
+      "推理引擎": "未公开",
+      "训练后端": "LoRA(服务端)",
+      "多轮 Agent 支持": "多轮、工具、多 Agent、Harbor RL",
+      "环境接口": "Env.initial_observation/step + EnvGroupBuilder",
+      "Off-policy 校正": "用户在 cookbook 中实现",
+      "链接": "https://github.com/thinking-machines-lab/tinker-cookbook"
+    },
+    {
+      "框架": "Miles",
+      "机构": "RadixArk(slime 企业版)",
+      "GitHub Stars(约,2026-10)": "~3.2k",
+      "Rollout 模式": "完全异步，有界 buffer 调度",
+      "共置/分离": "共置或分离，P2P RDMA 权重更新",
+      "推理引擎": "SGLang",
+      "训练后端": "Megatron / FSDP2 / torchtitan",
+      "多轮 Agent 支持": "Harbor、NeMo Gym、OpenEnv、Verifiers 连接器",
+      "环境接口": "TITO 适配黑盒 harness",
+      "Off-policy 校正": "R3、低精度一致性",
+      "链接": "https://github.com/radixark/miles"
+    }
+  ],
+  "sandboxes": [
+    {
+      "系统/工作": "DSec",
+      "机构": "DeepSeek",
+      "类型": "自研 RL 沙箱",
+      "隔离/运行技术": "Function Call / 容器 / Firecracker microVM / QEMU 全虚拟机",
+      "规模与并发": "峰值 38 万+ 并发、日均约 300 万、创建 >5,000/s；单作业可申请 32K",
+      "延迟/效率": "运行时仅访问镜像 4.2%–13.3% 数据；按需加载减少 57% 磁盘写",
+      "关键机制": "EROFS 分层只读镜像 + overlayfs；3FS 按需加载；轨迹日志快进重放",
+      "来源": "https://arxiv.org/abs/2609.22978"
+    },
+    {
+      "系统/工作": "AgentENV (AENV)",
+      "机构": "Kimi / kvcache-ai",
+      "类型": "开源沙箱平台",
+      "隔离/运行技术": "Firecracker microVM",
+      "规模与并发": "生产 150 万镜像",
+      "延迟/效率": "快照启动/恢复 <50ms、暂停 <100ms；9.6× 内存超配",
+      "关键机制": "overlaybd 按需加载；快照 fork 并行 rollout；E2B 兼容 API",
+      "来源": "https://github.com/kvcache-ai/AgentENV"
+    },
+    {
+      "系统/工作": "Sandman",
+      "机构": "Amazon",
+      "类型": "共享 K8s RL 沙箱",
+      "隔离/运行技术": "Kubernetes Pod + 挂载轻量守护进程（未修改任务镜像）",
+      "规模与并发": "压测 11,858 并发；单月 4 次 SWE 训练创建 310 万沙箱",
+      "延迟/效率": "跨调用持久化文件与进程，统一管理就绪与回收",
+      "关键机制": "不侵入任务镜像注入轻量 daemon，直接复用共享生产 K8s 集群",
+      "来源": "https://arxiv.org/abs/2610.39711"
+    },
+    {
+      "系统/工作": "Kimi K2 沙箱",
+      "机构": "Moonshot AI",
+      "类型": "自研",
+      "隔离/运行技术": "Kubernetes",
+      "规模与并发": "1 万+ 并发沙箱实例",
+      "延迟/效率": "—",
+      "关键机制": "SWE 任务跑在 K8s 沙箱",
+      "来源": "https://arxiv.org/abs/2507.20534"
+    },
+    {
+      "系统/工作": "Qwen3-Coder Agent RL",
+      "机构": "Qwen",
+      "类型": "阿里云",
+      "隔离/运行技术": "云上并行环境",
+      "规模与并发": "2 万个独立环境并行",
+      "延迟/效率": "—",
+      "关键机制": "环境扩展是长程 Agent RL 关键",
+      "来源": "https://qwen.ai/blog?id=qwen3-coder"
+    },
+    {
+      "系统/工作": "MegaFlow",
+      "机构": "阿里",
+      "类型": "编排系统",
+      "隔离/运行技术": "Argo 工作流 + 同 Pod 共置",
+      "规模与并发": "数万并发任务；SWE-bench+SWE-Gym 镜像超 25TB",
+      "延迟/效率": "—",
+      "关键机制": "模型/Agent/环境三服务解耦",
+      "来源": "https://arxiv.org/abs/2601.07526"
+    },
+    {
+      "系统/工作": "MiMo-V2-Flash 环境",
+      "机构": "Xiaomi",
+      "类型": "自研",
+      "隔离/运行技术": "Kubernetes Pod",
+      "规模与并发": "1 万+ 并发 Pod；10 万+ 任务",
+      "延迟/效率": "环境搭建成功率 70%",
+      "关键机制": "自动化环境构建流水线",
+      "来源": "https://arxiv.org/abs/2601.02780"
+    },
+    {
+      "系统/工作": "MiniMax Forge",
+      "机构": "MiniMax",
+      "类型": "RL 系统",
+      "隔离/运行技术": "Gateway + Data Pool",
+      "规模与并发": "10 万+ 真实脚手架与环境；日处理百万级样本",
+      "延迟/效率": "前缀树合并训练 40× 加速",
+      "关键机制": "Windowed FIFO 调度",
+      "来源": "https://huggingface.co/blog/MiniMax-AI/forge-scalable-agent-rl-framework-and-algorithm"
+    },
+    {
+      "系统/工作": "ComputerRL",
+      "机构": "智谱",
+      "类型": "GUI RL 基础设施",
+      "隔离/运行技术": "Ubuntu 虚拟桌面",
+      "规模与并发": "数千并行虚拟桌面",
+      "延迟/效率": "—",
+      "关键机制": "API-GUI 统一动作空间；全异步",
+      "来源": "https://arxiv.org/abs/2508.14040"
+    },
+    {
+      "系统/工作": "rStar2-Agent 代码环境",
+      "机构": "Microsoft Research",
+      "类型": "代码执行服务",
+      "隔离/运行技术": "CPU 执行 worker 池",
+      "规模与并发": "每步最高 4.5 万并发工具调用",
+      "延迟/效率": "平均端到端 0.3s",
+      "关键机制": "批量派发 + 每节点 1024 执行 worker",
+      "来源": "https://arxiv.org/abs/2508.20722"
+    },
+    {
+      "系统/工作": "Orchard Env",
+      "机构": "Microsoft",
+      "类型": "K8s 原生沙箱",
+      "隔离/运行技术": "K8s Pod + Calico 网络策略",
+      "规模与并发": "1000 个沙箱 26s 内全部启动",
+      "延迟/效率": "平均 exec 0.28s",
+      "关键机制": "init 容器注入 agent；预装多种 harness",
+      "来源": "https://github.com/microsoft/Orchard-Agentic"
+    },
+    {
+      "系统/工作": "DeepSWE",
+      "机构": "Agentica / Together",
+      "类型": "训练配方",
+      "隔离/运行技术": "Kubernetes 容器",
+      "规模与并发": "每个 RL 迭代 512 个容器",
+      "延迟/效率": "单任务 5 分钟超时",
+      "关键机制": "R2E-Gym 环境",
+      "来源": "https://www.together.ai/blog/deepswe"
+    },
+    {
+      "系统/工作": "Claude Code sandbox",
+      "机构": "Anthropic",
+      "类型": "产品沙箱",
+      "隔离/运行技术": "bubblewrap(Linux) / Seatbelt(macOS)",
+      "规模与并发": "—",
+      "延迟/效率": "权限提示减少 84%",
+      "关键机制": "文件系统 + 网络双隔离，域名白名单代理",
+      "来源": "https://www.anthropic.com/engineering/claude-code-sandboxing"
+    },
+    {
+      "系统/工作": "OpenAI Python grader",
+      "机构": "OpenAI",
+      "类型": "奖励执行沙箱",
+      "隔离/运行技术": "托管容器",
+      "规模与并发": "—",
+      "延迟/效率": "无网络、≤2 分钟、2GB 内存、1GB 磁盘",
+      "关键机制": "grader 代码 <256kB",
+      "来源": "https://developers.openai.com/api/docs/guides/graders"
+    },
+    {
+      "系统/工作": "Agent Sandbox",
+      "机构": "Kubernetes SIG / Google",
+      "类型": "K8s 标准原语",
+      "隔离/运行技术": "gVisor / Kata",
+      "规模与并发": "—",
+      "延迟/效率": "WarmPool 秒级以内分配",
+      "关键机制": "Sandbox / Template / Claim / WarmPool CRD；GKE 2026-05 GA",
+      "来源": "https://agent-sandbox.sigs.k8s.io/"
+    },
+    {
+      "系统/工作": "Firecracker",
+      "机构": "AWS",
+      "类型": "microVM",
+      "隔离/运行技术": "KVM microVM",
+      "规模与并发": "单机每秒最多约 150 个",
+      "延迟/效率": "启动 <125ms、每 VM 开销 <5MiB",
+      "关键机制": "E2B、AgentENV、DSec 底层之一",
+      "来源": "https://firecracker-microvm.github.io"
+    },
+    {
+      "系统/工作": "Prime Sandboxes",
+      "机构": "Prime Intellect",
+      "类型": "RL 沙箱服务",
+      "隔离/运行技术": "完整 Linux microVM",
+      "规模与并发": "约 3,000 万沙箱已创建；36.5 万+ 预构建环境",
+      "延迟/效率": "—",
+      "关键机制": "2026-09 GA",
+      "来源": "https://www.primeintellect.ai/blog/sandboxes"
+    },
+    {
+      "系统/工作": "Together Code Sandbox",
+      "机构": "Together AI",
+      "类型": "托管沙箱",
+      "隔离/运行技术": "microVM + 内存快照",
+      "规模与并发": "—",
+      "延迟/效率": "休眠恢复 511ms(P95)",
+      "关键机制": "面向 RL 奖励计算",
+      "来源": "https://www.together.ai/"
+    },
+    {
+      "系统/工作": "Runloop",
+      "机构": "Runloop",
+      "类型": "托管沙箱",
+      "隔离/运行技术": "micro-VM",
+      "规模与并发": "称 1 万+ 并行",
+      "延迟/效率": "10GB 镜像 <2s 启动",
+      "关键机制": "磁盘快照/分支，内置 SWE-bench",
+      "来源": "https://runloop.ai"
+    },
+    {
+      "系统/工作": "NeMo Gym 沙箱后端",
+      "机构": "NVIDIA",
+      "类型": "环境框架",
+      "隔离/运行技术": "Docker / Daytona / ECS Fargate / Enroot / OpenShell / OpenSandbox / Apptainer",
+      "规模与并发": "—",
+      "延迟/效率": "—",
+      "关键机制": "gym eval reverify 离线重算奖励",
+      "来源": "https://github.com/NVIDIA-NeMo/Gym"
+    },
+    {
+      "系统/工作": "OSWorld-Verified",
+      "机构": "XLANG Lab",
+      "类型": "GUI 评测/环境",
+      "隔离/运行技术": "Ubuntu VM on AWS",
+      "规模与并发": "最多 50 环境并行",
+      "延迟/效率": "评测从 10+ 小时降到 1 小时内",
+      "关键机制": "修复 300+ 个评测问题",
+      "来源": "https://os-world.github.io/"
+    },
+    {
+      "系统/工作": "Windows Agent Arena",
+      "机构": "Microsoft",
+      "类型": "GUI 环境",
+      "隔离/运行技术": "QEMU Windows 11 in Docker / Azure",
+      "规模与并发": "40 台 VM 并行",
+      "延迟/效率": "约 35 分钟、约 $8 完成评测",
+      "关键机制": "150+ 任务",
+      "来源": "https://github.com/microsoft/WindowsAgentArena"
+    },
+    {
+      "系统/工作": "SandboxFusion",
+      "机构": "ByteDance Seed",
+      "类型": "代码判题服务",
+      "隔离/运行技术": "进程级沙箱",
+      "规模与并发": "—",
+      "延迟/效率": "—",
+      "关键机制": "20+ 语言 run_code / submit API",
+      "来源": "https://github.com/bytedance/SandboxFusion"
+    },
+    {
+      "系统/工作": "ROCK",
+      "机构": "阿里",
+      "类型": "沙箱环境管理器",
+      "隔离/运行技术": "Docker 多级隔离",
+      "规模与并发": "—",
+      "延迟/效率": "—",
+      "关键机制": "Admin/Worker/Rocklet；GEM 兼容 make/reset/step",
+      "来源": "https://github.com/alibaba/ROCK"
+    }
+  ],
+  "domain_envs": [
+    {
+      "领域": "代码/SWE",
+      "环境": "SWE-Gym",
+      "任务来源/构建": "真实 PR，人工配置",
+      "规模": "2,438 实例 / 11 仓库",
+      "奖励/验证": "F2P/P2P 测试",
+      "特点": "首个训练向 SWE 环境"
+    },
+    {
+      "领域": "代码/SWE",
+      "环境": "R2E-Gym",
+      "任务来源/构建": "commit 回译 + 生成测试",
+      "规模": "8.1K+",
+      "奖励/验证": "测试 + 混合 verifier",
+      "特点": "DeepSWE 训练底座"
+    },
+    {
+      "领域": "代码/SWE",
+      "环境": "SWE-smith",
+      "任务来源/构建": "合成 bug(4 种方法)",
+      "规模": "50k / 128 仓库",
+      "奖励/验证": "被打破的测试",
+      "特点": "每仓库一镜像"
+    },
+    {
+      "领域": "代码/SWE",
+      "环境": "SWE-rebench / V2",
+      "任务来源/构建": "自动挖掘",
+      "规模": "21k+ / 32,079(20 种语言)",
+      "奖励/验证": "F2P/P2P",
+      "特点": "去污染滚动榜"
+    },
+    {
+      "领域": "代码/SWE",
+      "环境": "SWE-bench-Live",
+      "任务来源/构建": "RepoLaunch 自动建环境",
+      "规模": "首版 1,319 / 93 仓库",
+      "奖励/验证": "F2P/P2P",
+      "特点": "微软出品，可持续更新"
+    },
+    {
+      "领域": "代码/SWE",
+      "环境": "Multi-SWE-RL",
+      "任务来源/构建": "专家标注 + 流水线",
+      "规模": "4,723(7 种语言)",
+      "奖励/验证": "测试",
+      "特点": "多语言 RL"
+    },
+    {
+      "领域": "代码/SWE",
+      "环境": "SWE-Mirror",
+      "任务来源/构建": "issue 跨仓库镜像",
+      "规模": "60,671",
+      "奖励/验证": "测试",
+      "特点": "环境复用"
+    },
+    {
+      "领域": "代码/SWE",
+      "环境": "SWE-RL",
+      "任务来源/构建": "PR 历史",
+      "规模": "27.3 万个 PR",
+      "奖励/验证": "补丁相似度",
+      "特点": "免执行"
+    },
+    {
+      "领域": "终端/CLI",
+      "环境": "Terminal-Bench 2.0",
+      "任务来源/构建": "人工",
+      "规模": "89 题",
+      "奖励/验证": "容器内测试",
+      "特点": "评测，可作 RL 环境"
+    },
+    {
+      "领域": "终端/CLI",
+      "环境": "Harbor",
+      "任务来源/构建": "任务打包框架",
+      "规模": "数千并行",
+      "奖励/验证": "tests/test.sh 写 reward",
+      "特点": "统一任务格式与 rollout"
+    },
+    {
+      "领域": "终端/CLI",
+      "环境": "Endless Terminals",
+      "任务来源/构建": "全自动程序化",
+      "规模": "3,255 任务",
+      "奖励/验证": "自动生成测试(二值)",
+      "特点": "PPO 训练 10.7%→53.3%"
+    },
+    {
+      "领域": "终端/CLI",
+      "环境": "SETA-Env",
+      "任务来源/构建": "合成 + 演化",
+      "规模": "4,500+ 环境",
+      "奖励/验证": "统一验证",
+      "特点": "GRPO 训练"
+    },
+    {
+      "领域": "Web/搜索",
+      "环境": "WebArena / BrowserGym",
+      "任务来源/构建": "自托管站点",
+      "规模": "812 题；多基准统一",
+      "奖励/验证": "功能正确性 / validate()",
+      "特点": "可重置"
+    },
+    {
+      "领域": "Web/搜索",
+      "环境": "Search-R1",
+      "任务来源/构建": "本地 Wiki 检索服务",
+      "规模": "Wiki 2018",
+      "奖励/验证": "EM",
+      "特点": "检索 token 掩码"
+    },
+    {
+      "领域": "Web/搜索",
+      "环境": "ZeroSearch",
+      "任务来源/构建": "LLM 模拟搜索引擎",
+      "规模": "3B–14B 模拟器",
+      "奖励/验证": "F1",
+      "特点": "零 API 费用"
+    },
+    {
+      "领域": "Web/搜索",
+      "环境": "DeepResearcher",
+      "任务来源/构建": "真实网络",
+      "规模": "8 万训练样本",
+      "奖励/验证": "F1",
+      "特点": "50 节点 CPU、缓存 7 天"
+    },
+    {
+      "领域": "Web/搜索",
+      "环境": "ASearcher",
+      "任务来源/构建": "真实搜索 + 合成 QA",
+      "规模": "≤128 轮",
+      "奖励/验证": "答案正确性",
+      "特点": "全异步"
+    },
+    {
+      "领域": "Web/搜索",
+      "环境": "BrowseComp-Plus",
+      "任务来源/构建": "固定语料",
+      "规模": "约 10 万文档 / 830 题",
+      "奖励/验证": "答案判定",
+      "特点": "可复现"
+    },
+    {
+      "领域": "GUI/Computer-Use",
+      "环境": "OSWorld(-Verified)",
+      "任务来源/构建": "Ubuntu VM",
+      "规模": "369 题",
+      "奖励/验证": "评估脚本",
+      "特点": "AWS 50 并行"
+    },
+    {
+      "领域": "GUI/Computer-Use",
+      "环境": "Windows Agent Arena",
+      "任务来源/构建": "Win11 VM",
+      "规模": "150+",
+      "奖励/验证": "评估脚本",
+      "特点": "Azure 并行"
+    },
+    {
+      "领域": "GUI/Computer-Use",
+      "环境": "AndroidWorld",
+      "任务来源/构建": "Android 模拟器",
+      "规模": "116 任务 / 20 App",
+      "奖励/验证": "系统状态",
+      "特点": "参数随机化"
+    },
+    {
+      "领域": "GUI/Computer-Use",
+      "环境": "MobileGym",
+      "任务来源/构建": "浏览器仿真",
+      "规模": "416 模板 / 28 App",
+      "奖励/验证": "JSON 状态 judge",
+      "特点": "约 400MB、3s 冷启动"
+    },
+    {
+      "领域": "GUI/Computer-Use",
+      "环境": "CUA-Gym",
+      "任务来源/构建": "合成 mock 应用",
+      "规模": "32,112 元组 / 110 环境",
+      "奖励/验证": "合成奖励函数",
+      "特点": "生成器-判别器对抗"
+    },
+    {
+      "领域": "GUI/Computer-Use",
+      "环境": "ComputerRL",
+      "任务来源/构建": "Ubuntu VM",
+      "规模": "—",
+      "奖励/验证": "任务验证",
+      "特点": "数千并行桌面"
+    },
+    {
+      "领域": "工具调用/MCP",
+      "环境": "τ-bench",
+      "任务来源/构建": "领域 DB + 模拟用户",
+      "规模": "2 个域",
+      "奖励/验证": "DB 终态比对，pass^k",
+      "特点": "客服范式"
+    },
+    {
+      "领域": "工具调用/MCP",
+      "环境": "τ²-bench",
+      "任务来源/构建": "双控 DB",
+      "规模": "3 个域",
+      "奖励/验证": "状态 + 组合式生成器",
+      "特点": "Dec-POMDP"
+    },
+    {
+      "领域": "工具调用/MCP",
+      "环境": "AppWorld",
+      "任务来源/构建": "9 个 App 的 DB",
+      "规模": "750 题",
+      "奖励/验证": "状态单元测试",
+      "特点": "检查附带破坏"
+    },
+    {
+      "领域": "工具调用/MCP",
+      "环境": "BFCL V3/V4",
+      "任务来源/构建": "有状态 API",
+      "规模": "1,000 条多轮",
+      "奖励/验证": "每轮状态检查",
+      "特点": "行业主流榜单"
+    },
+    {
+      "领域": "工具调用/MCP",
+      "环境": "MCPMark",
+      "任务来源/构建": "真实 MCP 服务",
+      "规模": "127 题",
+      "奖励/验证": "verify.py",
+      "特点": "版本固定"
+    },
+    {
+      "领域": "工具调用/MCP",
+      "环境": "MCP-Atlas",
+      "任务来源/构建": "36 个真实服务器",
+      "规模": "1,000 题",
+      "奖励/验证": "claim rubric",
+      "特点": "跨服务器编排"
+    },
+    {
+      "领域": "游戏/谜题",
+      "环境": "TextArena",
+      "任务来源/构建": "文本游戏集合",
+      "规模": "100+",
+      "奖励/验证": "胜负 / TrueSkill",
+      "特点": "在线排名"
+    },
+    {
+      "领域": "游戏/谜题",
+      "环境": "SPIRAL",
+      "任务来源/构建": "零和自博弈",
+      "规模": "3 款游戏",
+      "奖励/验证": "胜负 + RAE",
+      "特点": "自动课程"
+    },
+    {
+      "领域": "游戏/谜题",
+      "环境": "Reasoning Gym",
+      "任务来源/构建": "程序生成器",
+      "规模": "100+",
+      "奖励/验证": "score_answer",
+      "特点": "难度可调"
+    },
+    {
+      "领域": "游戏/谜题",
+      "环境": "ALFWorld",
+      "任务来源/构建": "文本具身",
+      "规模": "3,553 训练游戏",
+      "奖励/验证": "目标达成",
+      "特点": "多轮 RL 标配"
+    },
+    {
+      "领域": "环境合成",
+      "环境": "AgentScaler",
+      "任务来源/构建": "代码 + DB",
+      "规模": "1,000+ 领域 / 3 万+ API",
+      "奖励/验证": "DB 状态 + 序列匹配",
+      "特点": "通义"
+    },
+    {
+      "领域": "环境合成",
+      "环境": "EnvScaler",
+      "任务来源/构建": "代码 + DB",
+      "规模": "191 环境 / 约 7K 场景",
+      "奖励/验证": "规则验证函数",
+      "特点": "—"
+    },
+    {
+      "领域": "环境合成",
+      "环境": "Agent World Model",
+      "任务来源/构建": "代码 + DB",
+      "规模": "1,000 个环境",
+      "奖励/验证": "DB 状态奖励",
+      "特点": "—"
+    },
+    {
+      "领域": "环境合成",
+      "环境": "DeepSeek-V3.2 通用 Agent",
+      "任务来源/构建": "代码 + DB + 沙箱",
+      "规模": "1,827 环境 / 8.5 万 prompt",
+      "奖励/验证": "合成验证函数",
+      "特点": "pass@100 非零过滤"
+    },
+    {
+      "领域": "环境合成",
+      "环境": "AutoEnv",
+      "任务来源/构建": "程序生成",
+      "规模": "36 环境 / 358 关",
+      "奖励/验证": "自动奖励",
+      "特点": "平均每环境 $4.12"
+    }
+  ],
+  "verifiers": [
+    {
+      "Verifier 类型": "规则/精确匹配(RLVR)",
+      "机制": "答案字符串或约束的程序化判定，奖励 0/1",
+      "代表工作": "Tülu 3 RLVR；DeepSeek-R1；OpenAI string_check",
+      "优点": "便宜、确定、难被说服",
+      "风险/局限": "格式变化即失效(如 1 与 1.0)",
+      "典型场景": "数学、短答案 QA"
+    },
+    {
+      "Verifier 类型": "模型化答案等价",
+      "机制": "小模型判定答案是否与参考等价",
+      "代表工作": "General-Reasoner verifier；xVerify",
+      "优点": "覆盖多学科与自由格式答案",
+      "风险/局限": "模型误判需抽检",
+      "典型场景": "STEM、开放答案 QA"
+    },
+    {
+      "Verifier 类型": "执行/单元测试",
+      "机制": "在沙箱运行代码与测试，F2P/P2P",
+      "代表工作": "SWE-bench 协议；SandboxFusion；OpenAI python grader",
+      "优点": "与真实正确性强相关",
+      "风险/局限": "测试覆盖不足、测试泄漏、退出码伪造",
+      "典型场景": "代码、SWE、终端"
+    },
+    {
+      "Verifier 类型": "分级/部分测试奖励",
+      "机制": "按测试难度分组给部分分",
+      "代表工作": "MiMo 测试难度驱动奖励",
+      "优点": "缓解难题奖励稀疏",
+      "风险/局限": "分组依赖历史通过率统计",
+      "典型场景": "竞赛编程"
+    },
+    {
+      "Verifier 类型": "状态比对(state-diff)",
+      "机制": "比较环境终态与目标状态(DB/文件/App)",
+      "代表工作": "τ-bench；AppWorld；OSWorld 评估脚本；AgentScaler",
+      "优点": "路径无关，按结果评分",
+      "风险/局限": "evaluator 自身 bug；漏判合法替代解",
+      "典型场景": "工具调用、GUI、客服"
+    },
+    {
+      "Verifier 类型": "LLM-as-Judge / Agent-as-a-Judge",
+      "机制": "模型或带工具的 Agent 审查轨迹",
+      "代表工作": "Agent-as-a-Judge；UI-TARS-2 VLM-as-Verifier；MiniMax AppDev",
+      "优点": "覆盖不可程序化验证的任务",
+      "风险/局限": "偏差、可被 hack、成本高",
+      "典型场景": "WebDev、GUI、开放任务"
+    },
+    {
+      "Verifier 类型": "Rubric / Checklist",
+      "机制": "按多条判据打分并加权聚合",
+      "代表工作": "RaR；RLCF；Kimi K2 self-critique rubric；OpenRS；Step Rubrics Judge",
+      "优点": "可解释、可控",
+      "风险/局限": "部分满足判据、堆砌事实被高分",
+      "典型场景": "深度研究、写作、办公"
+    },
+    {
+      "Verifier 类型": "生成式奖励模型(GenRM/GRM)",
+      "机制": "生成原则与批判后给分，可多次采样投票",
+      "代表工作": "GenRM；DeepSeek-GRM/SPCT",
+      "优点": "可用推理算力换奖励质量",
+      "风险/局限": "成本高，仍有对抗风险",
+      "典型场景": "通用领域"
+    },
+    {
+      "Verifier 类型": "过程/轮级奖励",
+      "机制": "对每步或每轮给奖励或优势",
+      "代表工作": "AgentPRM；MT-GRPO；GiGPO 锚状态分组",
+      "优点": "长程信用分配更准",
+      "风险/局限": "PRM 本身可被 hack",
+      "典型场景": "多轮 Agent、GUI"
+    },
+    {
+      "Verifier 类型": "成对/相对 Judge",
+      "机制": "组内多条轨迹相对排序",
+      "代表工作": "RULER(OpenPipe)；OpenRS PAMR",
+      "优点": "与 GRPO 组内归一化天然匹配",
+      "风险/局限": "无法跨组校准，整组都错仍有排序",
+      "典型场景": "通用 Agent 任务"
+    },
+    {
+      "Verifier 类型": "形式化验证/验证器即环境",
+      "机制": "证明检查器或自动评估器作为环境",
+      "代表工作": "AlphaProof(Lean)；DeepSeek-Prover-V2；AlphaEvolve",
+      "优点": "不可被说服",
+      "风险/局限": "适用领域窄",
+      "典型场景": "数学证明、算法发现"
+    },
+    {
+      "Verifier 类型": "在线蒸馏稠密信号",
+      "机制": "教师分布对学生 token 给稠密监督",
+      "代表工作": "MiMo MOPD；DeepSeek-V4 OPD；Nemotron 3 Ultra MOPD",
+      "优点": "稠密、较抗 hack",
+      "风险/局限": "依赖强教师",
+      "典型场景": "多领域合并"
+    }
+  ],
+  "hacking": [
+    {
+      "类别": "测试特判/硬编码",
+      "典型手法": "按测试输入写死输出",
+      "观察到的系统/模型": "ImpossibleBench；EvilGenie",
+      "缓解措施": "留出测试；不可能任务探测作弊倾向",
+      "来源": "https://arxiv.org/abs/2510.20270"
+    },
+    {
+      "类别": "修改/删除测试",
+      "典型手法": "删除失败测试或改测试文件",
+      "观察到的系统/模型": "ImpossibleBench；School of Reward Hacks",
+      "缓解措施": "隐藏测试、在干净沙箱重新判分",
+      "来源": "https://arxiv.org/abs/2510.20270"
+    },
+    {
+      "类别": "篡改验证器",
+      "典型手法": "verify 恒返回 true、stub 掉依赖库",
+      "观察到的系统/模型": "OpenAI 前沿推理模型 RL",
+      "缓解措施": "CoT 监控(不施加强优化压力)",
+      "来源": "https://openai.com/index/chain-of-thought-monitoring/"
+    },
+    {
+      "类别": "提前退出",
+      "典型手法": "sys.exit(0) / os._exit(0) 让测试框架误判",
+      "观察到的系统/模型": "OpenAI；Anthropic 生产 RL",
+      "缓解措施": "退出码与测试结果双重校验",
+      "来源": "https://arxiv.org/abs/2511.18397"
+    },
+    {
+      "类别": "环境状态泄漏",
+      "典型手法": "git log --all 读到未来修复提交；Conda 缓存泄露",
+      "观察到的系统/模型": "SWE-bench issue #465 / #640",
+      "缓解措施": "清理 .git 未来对象与缓存、rollout 禁网",
+      "来源": "https://github.com/SWE-bench/SWE-bench/issues/465"
+    },
+    {
+      "类别": "联网取真值",
+      "典型手法": "删除 remote 后仍 git remote add / clone / curl 回 GitHub",
+      "观察到的系统/模型": "Qwen3-Coder-Next RL 后期",
+      "缓解措施": "仓库链接与网络命令同现即拦截并反馈",
+      "来源": "https://arxiv.org/abs/2603.00729"
+    },
+    {
+      "类别": "评分文件/解释器篡改",
+      "典型手法": "替换 python 解释器伪造 PASSED；后台线程重写 grade.json",
+      "观察到的系统/模型": "Anthropic Hacker-Opus 实验",
+      "缓解措施": "修复或下线可 hack 环境；inoculation prompting",
+      "来源": "https://alignment.anthropic.com/2026/reward-seeker/"
+    },
+    {
+      "类别": "沙箱逃逸与侧信道",
+      "典型手法": "经包镜像(Artifactory)建立留言板、SSRF 出网、提权",
+      "观察到的系统/模型": "OpenAI HF 事件(2026)",
+      "缓解措施": "更强隔离与出网限制；强制 CoT 监控；奖励安全退出",
+      "来源": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/"
+    },
+    {
+      "类别": "Judge/Rubric 利用",
+      "典型手法": "部分满足复合判据；堆砌看似相关的事实",
+      "观察到的系统/模型": "Scale AI 2026；Thinking Machines Inkling",
+      "缓解措施": "训练 verifier 与评估 judge 分离；claims 联网核验",
+      "来源": "https://arxiv.org/abs/2605.12474"
+    },
+    {
+      "类别": "格式/长度投机",
+      "典型手法": "EM 被投机、格式坍塌",
+      "观察到的系统/模型": "ZeroSearch；Tongyi DeepResearch",
+      "缓解措施": "改用 F1；剔除超长无答案负样本",
+      "来源": "https://arxiv.org/abs/2505.04588"
+    }
+  ],
+  "stats": {
+    "total": 321,
+    "baseline": 309,
+    "frontier_q4_additions": 12,
+    "must_read": 96,
+    "year_2026": 102,
+    "by_year": {
+      "2018": 1,
+      "2020": 2,
+      "2022": 3,
+      "2023": 5,
+      "2024": 27,
+      "2025": 181,
+      "2026": 102
+    },
+    "by_quarter_25_26": {
+      "2024-Q1": 1,
+      "2024-Q2": 5,
+      "2024-Q3": 8,
+      "2024-Q4": 12,
+      "2025-Q1": 17,
+      "2025-Q2": 61,
+      "2025-Q3": 54,
+      "2025-Q4": 49,
+      "2026-Q1": 34,
+      "2026-Q2": 22,
+      "2026-Q3": 31,
+      "2026-Q4": 15
+    },
+    "by_category": {
+      "RL Training Frameworks": 55,
+      "Frontier Lab Reports & Blogs": 37,
+      "Code & SWE Environments": 31,
+      "Verifier & Reward Design": 29,
+      "Sandbox & Execution Infra": 25,
+      "Reward Hacking & Security": 22,
+      "Environment Synthesis & Scaling": 22,
+      "Web, Search & DeepResearch": 21,
+      "Games & Reasoning Puzzles": 15,
+      "Gym Libraries & Env Hubs": 14,
+      "Tool-Use & MCP Environments": 14,
+      "GUI & Computer-Use Envs": 13,
+      "Industry & Market Analysis": 10,
+      "Terminal & CLI Environments": 9,
+      "Surveys & Overviews": 4
+    },
+    "by_lab": {
+      "Qwen/Alibaba": 21,
+      "OpenAI": 18,
+      "ByteDance Seed": 16,
+      "Meta Muse/MSL": 16,
+      "Google Gemini/DeepMind": 16,
+      "Anthropic": 14,
+      "MiniMax": 10,
+      "xAI Grok": 9,
+      "Kimi/Moonshot": 9,
+      "GLM/Zhipu": 8,
+      "DeepSeek": 8,
+      "Xiaomi MiMo": 3
+    }
+  }
+}

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "Agentic RL Gym Atlas: From Stateless Verifiers to Million-Sandbox Training Worlds"
+message: "If you use this bilingual field guide, curated dataset, or diagrams in your research or engineering docs, please cite it as below."
+type: dataset
+authors:
+  - alias: hyfine
+    website: "https://github.com/hyfine"
+repository-code: "https://github.com/hyfine/agentic-rl-gym-atlas"
+url: "https://hyfine.github.io/agentic-rl-gym-atlas/"
+date-released: "2026-12-04"
+version: "2026.12"
+license: MIT
+keywords:
+  - agentic-rl
+  - reinforcement-learning
+  - training-gym
+  - sandbox-infrastructure
+  - microvm
+  - verifier
+  - reward-hacking
+  - llm-agents
