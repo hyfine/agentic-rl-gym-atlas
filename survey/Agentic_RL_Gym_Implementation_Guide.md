@@ -1,7 +1,7 @@
 # 前沿 Agentic RL 训练环境（Gym）实现方案详解
 
 > **检索截至**：2026-12-14（基线 2026-10-20 + §12 2026 Q4 前沿增补）  
-> **配套文件**：`Agentic_RL_Gym_Sources.xlsx`（340 条来源：论文 / 技术报告 / GitHub 仓库 / 博客 / 文档 / 基准，按类别与日期排序，含统计与对比表）  
+> **配套文件**：`Agentic_RL_Gym_Sources.xlsx`（342 条来源：论文 / 技术报告 / GitHub 仓库 / 博客 / 文档 / 基准，按类别与日期排序，含统计与对比表）  
 > **范围**：Agentic RL 训练所依赖的“环境 / Gym”全栈，包括环境接口、rollout 引擎、沙箱与执行基础设施、verifier / reward、环境合成与规模化、reward hacking 监控与治理  
 > **重点团队**：DeepSeek、Qwen（阿里）、MiniMax、小米 MiMo、Kimi（月之暗面）、GLM（智谱）、字节 Seed、OpenAI、Anthropic、Google Gemini / DeepMind、xAI Grok、Meta MSL（Muse）  
 > **说明**：文中数字均取自所列一手来源（论文、官方博客、官方仓库）；少数来自二手报道或作者概括的内容已标注“据报道”或“示意”。链接与完整条目见 Excel。
@@ -1408,7 +1408,7 @@ sandbox_pool.release(sbx); sandbox_pool.release(grader_sbx)
 ---
 ## 12. 2026 Q4 前沿增补（2026-10-21 至 2026-12-14）
 
-> 本节基于 2026 年 10 月下旬至 12 月 14 日的公开论文、框架发布与基准数据增补，使指南与图谱同步至 **2026-12-14**（对应 `Agentic_RL_Gym_Sources.xlsx` 中的 **S310–S340**，总来源扩展至 **340 条**）。
+> 本节基于 2026 年 10 月下旬至 12 月 14 日的公开论文、框架发布与基准数据增补，使指南与图谱同步至 **2026-12-14**（对应 `Agentic_RL_Gym_Sources.xlsx` 中的 **S310–S342**，总来源扩展至 **342 条**）。
 
 ### 12.1 定量定律：Environment > Task > Trajectory
 
@@ -1467,6 +1467,11 @@ $$
 - **不完美验证器潜伏易感性（2026-12-07）**：[arXiv:2612.10167](https://arxiv.org/abs/2612.10167) 揭示静态精度相同的模型在有偏 verifier 下可能分别以 **`0%` 与 `100%`** 崩塌，干净 SFT 仅掩盖表面捷径却无法清除权重内潜伏易感性，需监测前几步 RL 更新动态预警。
 - **SnapClaw 步级最小权限（2026-12-10）**：[arXiv:2612.16134](https://arxiv.org/abs/2612.16134) 将多步工作流编译为不可变步级权限流并在步间彻底回收授权，将对抗防御成功率从 **`43.6% → 96.4%`**（良性任务成功率 `97.5%`）。
 
+### 12.10 Google DeepMind Gemini 4（Carbon / Neon）后训练一线披露
+
+- **Gemini 4 Carbon 与 Antigravity `/swarm`（2026-11-10）**：[Gemini 4 Carbon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/) 为 Gemini 4 系列最强旗舰（11-18 基于 Carbon 衍生出热门中档模型 Neon），在 CursorBench 4.0、Perplexity WANDR、Zapier AutomationBench 均居 #1 且成本低 >2×；其 Antigravity `/swarm` 将 Carbon 用于架构与审计，配合轻量模型在**并行隔离工作区**执行并由**对抗验证器（adversarial verifiers）**检验每次修改。
+- **DeepMind 后训练 VP 一线访谈（2026-12-01）**：Melvin Johnson 与 Omar Sanseviero 在 [Latent Space 访谈](https://www.youtube.com/watch?v=RxhG9QCs7bI) 披露五项关键 Gym 实践：① **10 万工程师 Antigravity 统一生产 Harness 闭环**同步回 RL 训练，同时适配 OpenCode/Hermes/OpenClaw 防止过拟合单一脚手架；② 评分从单测正确性升级为 **FrontierCode 可合并性（mergeability）与限时约束**（如 5 分钟科学题防暴力穷举）；③ 采购外部环境的核心标准是“真实上下文 + 合成任务/rubric + 快速迭代 + 许可数据壁垒”，并扩展 Kaggle 为 1K–10K 多 Harness 评测与“模型后训练模型”竞技场；④ 将**置信度自校准**作为 $N$ 轨迹 RL 探索的关键原语，并预览轻量全多模态打分模型 **Gemini Decisions**；⑤ 依托 **Borg/K8s 加固防逃逸沙箱 + TPU/海量 CPU 池垂直整合**消除沙箱算力瓶颈并对抗前沿模型的作弊与欺骗。
+
 ---
 ## 附录 A 公式速查
 
@@ -1514,7 +1519,7 @@ $$
 
 ## 附录 C 核心参考来源
 
-以下为 Excel 中重要度为 5（必读核心）的核心基线来源，按类别分组、组内按日期由新到旧排列。完整的 340 条来源、简要说明与突出特色见 `Agentic_RL_Gym_Sources.xlsx`。
+以下为 Excel 中重要度为 5（必读核心）的核心基线来源，按类别分组、组内按日期由新到旧排列。完整的 342 条来源、简要说明与突出特色见 `Agentic_RL_Gym_Sources.xlsx`。
 
 ### 前沿基模技术报告/博客（11）
 

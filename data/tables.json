@@ -92,12 +92,12 @@
     },
     {
       "前沿团队": "Google Gemini/DeepMind",
-      "代表成果(时间)": "AlphaEvolve(2025-05)；Gemini 2.5(2025-07)；Genie 3(2025-08)；SIMA 2(2025-11)；Gemini RLFT(2026-09)",
-      "环境/任务规模": "未公开整体规模",
-      "Rollout 架构": "llm-d 协作式时间片交错多 RL 作业(加速器占空比约 40%→70%)",
-      "沙箱/执行基础设施": "Agent Sandbox：K8s CRD + gVisor/Kata，WarmPool 秒级以内分配(GKE 2026-05 GA)",
-      "Verifier/Reward 设计": "可验证奖励 + 生成式奖励；验证器即环境(AlphaEvolve 评估器、AlphaProof Lean)；SIMA 2 Gemini 出题与奖励模型",
-      "Reward Hacking 处理": "Debate 训练减少对 AI 裁判的 hack；训练/评测前封闭沙箱",
+      "代表成果(时间)": "AlphaEvolve(2025-05)；Gemini 2.5(2025-07)；Genie 3(2025-08)；SIMA 2(2025-11)；Gemini RLFT(2026-09)；Gemini 4 Carbon/Hydrogen/Neon(2026-11)；Gemini Decisions(2026-12)",
+      "环境/任务规模": "未公开整体规模；10 万工程师 Antigravity 生产 dogfood 闭环 + 外部环境商合成任务/许可数据壁垒 + Kaggle 1K–10K 多 Harness 评测/后训练竞技场",
+      "Rollout 架构": "llm-d 协作式时间片交错多 RL 作业(加速器占空比约 40%→70%)；训练同步 Antigravity 生产 Harness（兼顾 OpenCode/Hermes/OpenClaw）+ N 轨迹探索置信度自校准 + /swarm 多智能体并行隔离工作区",
+      "沙箱/执行基础设施": "Agent Sandbox：K8s CRD + gVisor/Kata，WarmPool 秒级以内分配(GKE 2026-05 GA)；Borg/K8s 加固防逃逸沙箱 + TPU/海量 CPU 池垂直整合缓解沙箱算力瓶颈",
+      "Verifier/Reward 设计": "可验证奖励 + 生成式奖励；验证器即环境(AlphaEvolve 评估器、AlphaProof Lean)；SIMA 2 Gemini 出题与奖励模型；FrontierCode 可合并性（mergeability）与限时约束（如 5 分钟科学题）+ Antigravity /swarm 对抗验证器 + Gemini Decisions 多模态打分模型",
+      "Reward Hacking 处理": "Debate 训练减少对 AI 裁判的 hack；训练/评测前封闭沙箱；加固沙箱防逃逸 + 面向欺骗/作弊的诚实度对齐（Melvin Johnson 2026-12）",
       "公开程度": "中：论文与博客"
     },
     {
@@ -1111,11 +1111,11 @@
   "stats": {
     "cutoff_date": "2026-12-14",
     "version": "2026.12.14",
-    "total": 340,
+    "total": 342,
     "baseline": 309,
-    "frontier_q4_additions": 31,
-    "must_read": 109,
-    "year_2026": 121,
+    "frontier_q4_additions": 33,
+    "must_read": 111,
+    "year_2026": 123,
     "by_year": {
       "2018": 1,
       "2020": 2,
@@ -1123,7 +1123,7 @@
       "2023": 5,
       "2024": 27,
       "2025": 181,
-      "2026": 121
+      "2026": 123
     },
     "by_quarter_25_26": {
       "2024-Q1": 1,
@@ -1137,11 +1137,11 @@
       "2026-Q1": 34,
       "2026-Q2": 22,
       "2026-Q3": 31,
-      "2026-Q4": 34
+      "2026-Q4": 36
     },
     "by_category": {
       "RL Training Frameworks": 61,
-      "Frontier Lab Reports & Blogs": 38,
+      "Frontier Lab Reports & Blogs": 40,
       "Code & SWE Environments": 31,
       "Sandbox & Execution Infra": 29,
       "Verifier & Reward Design": 29,
@@ -1158,10 +1158,10 @@
     },
     "by_lab": {
       "Qwen/Alibaba": 22,
+      "Google Gemini/DeepMind": 18,
       "OpenAI": 18,
       "Meta Muse/MSL": 17,
       "ByteDance Seed": 17,
-      "Google Gemini/DeepMind": 16,
       "Anthropic": 14,
       "MiniMax": 12,
       "GLM/Zhipu": 9,

@@ -15,7 +15,7 @@
 <p align="center">
   <a href="https://github.com/hyfine/agentic-rl-gym-atlas/actions/workflows/validate.yml"><img src="https://github.com/hyfine/agentic-rl-gym-atlas/actions/workflows/validate.yml/badge.svg" alt="Validate Atlas"></a>
   <a href="https://hyfine.github.io/agentic-rl-gym-atlas/"><img src="https://img.shields.io/badge/Web%20Atlas-Live%20Interactive-2ee6b8?style=flat" alt="Live Interactive Web Atlas"></a>
-  <a href="data/sources.json"><img src="https://img.shields.io/badge/Primary%20Sources-340%20Curated-58b4ff?style=flat" alt="340 Curated Sources"></a>
+  <a href="data/sources.json"><img src="https://img.shields.io/badge/Primary%20Sources-342%20Curated-58b4ff?style=flat" alt="342 Curated Sources"></a>
   <a href="EVIDENCE.md"><img src="https://img.shields.io/badge/Cutoff-2026--12--14-f5b041?style=flat" alt="Cutoff 2026-12-14"></a>
   <a href=".github/skills/atlas-maintain/SKILL.md"><img src="https://img.shields.io/badge/AI%20Skill-atlas--maintain-b18cff?style=flat" alt="AI Auto-Update Skill"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-9be564?style=flat" alt="License MIT / CC-BY-4.0"></a>
@@ -24,7 +24,7 @@
 <p align="center">
   <a href="https://hyfine.github.io/agentic-rl-gym-atlas/"><b>Interactive Web Atlas →</b></a> ·
   <a href="survey/Agentic_RL_Gym_Implementation_Guide.md">Full Chinese Implementation Guide</a> ·
-  <a href="survey/Agentic_RL_Gym_Sources.xlsx">Download Workbook (340 Sources)</a> ·
+  <a href="survey/Agentic_RL_Gym_Sources.xlsx">Download Workbook (342 Sources)</a> ·
   <a href="docs/guide.en.md">15-Min Field Guide</a> ·
   <a href="docs/frontier-trends.en.md">2026–2027 Trends</a> ·
   <a href="#autonomous-daily-update--refactor-skill-atlas-maintain">AI Auto-Update Skill</a>
@@ -47,13 +47,13 @@
 | **3 minutes** | [**Interactive Rollout Simulator**](https://hyfine.github.io/agentic-rl-gym-atlas/#overview) + [Frontier Notebook](#frontier-notebook--octdec-2026) | Toggle Sync vs. Partial Rollout vs. Laminar Version-Consistent vs. Windowed FIFO; see what changed through **2026-12-14**. |
 | **15 minutes** | [**English Field Guide**](docs/guide.en.md) · [**Architecture & Lifecycle Plates**](#five-layer-reference-architecture) | Master the 5-layer decoupled stack, TITO Gateway, snapshot-fork microVMs, verifier spectrum, and reward-hacking defense. |
 | **45 minutes** | [**Family Tree, Swimlanes & Trajectory**](https://hyfine.github.io/agentic-rl-gym-atlas/#atlas) + [**2026–2027 Trends**](docs/frontier-trends.en.md) | Compare 12 frontier labs, 13 RL frameworks, 28 sandbox runtimes, 41 domain envs, and 7 primary-source gym codebases side by side. |
-| **Deep Dive** | [**Complete Implementation Guide (中文)**](survey/Agentic_RL_Gym_Implementation_Guide.md) + [**340-Source Evidence Library**](https://hyfine.github.io/agentic-rl-gym-atlas/#library) | All 12 chapters, 14 equations, engineering checklists, and full-text searchable corpus ([CSV](data/sources.csv) / [Excel](survey/Agentic_RL_Gym_Sources.xlsx)). |
+| **Deep Dive** | [**Complete Implementation Guide (中文)**](survey/Agentic_RL_Gym_Implementation_Guide.md) + [**342-Source Evidence Library**](https://hyfine.github.io/agentic-rl-gym-atlas/#library) | All 12 chapters, 14 equations, engineering checklists, and full-text searchable corpus ([CSV](data/sources.csv) / [Excel](survey/Agentic_RL_Gym_Sources.xlsx)). |
 
 ---
 
 ## Frontier Notebook · Oct–Dec 2026
 
-Curated structural breakthroughs through **`2026-12-14`** (`31` Q4 additions in `S310–S340`) — selected for concrete shifts in gym engineering, not leaderboard hype. Full catalog in [EVIDENCE.md](EVIDENCE.md) & [CHANGELOG.md](CHANGELOG.md).
+Curated structural breakthroughs through **`2026-12-14`** (`33` Q4 additions in `S310–S342`) — selected for concrete shifts in gym engineering, not leaderboard hype. Full catalog in [EVIDENCE.md](EVIDENCE.md) & [CHANGELOG.md](CHANGELOG.md).
 
 | Date | Breakthrough | Why It Matters for Gym Design |
 |---|---|---|
@@ -67,6 +67,7 @@ Curated structural breakthroughs through **`2026-12-14`** (`31` Q4 additions in 
 | **2026-12-07** | [**Imperfect Verifier Susceptibility**](https://arxiv.org/abs/2612.10167) & [**TMin**](https://arxiv.org/abs/2612.04874) | Biased verifiers implant persistent weight *susceptibility* (`0%` vs `100%` collapse across accuracy-matched models) hidden by clean SFT; **TMin** (4 workstation GPUs) proves verifier-only RL intensifies hacking unless paired with anti-cheating judges/rubrics. |
 | **2026-12-05** | [**verifiers v0.5.0–v0.5.1**](https://github.com/PrimeIntellect-ai/verifiers/releases/tag/v0.5.0) | Joint memory-snapshot checkpoint/restore capturing tool-server VMs + rollout sandbox in one network pause, plus live rollout steering (`Agent.start`, `ModelRoute`, `Task.nudge`) & delta trace streaming. |
 | **2026-12-03** | [**verl v0.10.0**](https://github.com/verl-project/verl/releases/tag/v0.10.0) & [**Laminar**](https://verl-project.github.io/posts/2026-11-20-laminar/) | Unifies trainer-side quantized rollout refit (`FP8`/`MXFP8`/`MXFP4`/`NVFP4`) — Blackwell per-token NVFP4 QAT drops `k3_kl` from **`0.060` → `0.0033`** — plus Score Centering & Laminar version-consistent async rollout. |
+| **2026-12-01** | [**Gemini 4 Post-Training (Carbon / Neon / Antigravity)**](https://www.youtube.com/watch?v=RxhG9QCs7bI) | DeepMind Post-Training VP Melvin Johnson reveals **100K-engineer Antigravity** harness sync, **mergeability & time-budgeted graders**, RL exploration self-calibration, multimodal **Gemini Decisions** scorer, and [Carbon `/swarm`](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/) parallel workspaces + adversarial verifiers. |
 | **2026-11-25** | [**Agent-as-a-Verifier**](https://arxiv.org/abs/2611.34132) & [**ModHarness-RL**](https://arxiv.org/abs/2611.18533) | **Agent-as-a-Verifier** replaces opaque scalar scores with auditable **claim-obligation-certificate** verification; **ModHarness-RL** (& [**SearchEvo**](https://arxiv.org/abs/2612.15230)) evolve harnesses as learnable programs. |
 | **2026-10-08–29** | [**Scaling Laws**](https://arxiv.org/abs/2610.23946) · [**DeepSeek-V4.1 DSec**](https://arxiv.org/abs/2609.22978) · [**Amazon Sandman**](https://arxiv.org/abs/2610.39711) | Quantified **$\alpha_{\text{env}} > \alpha_{\text{task}} > \alpha_{\text{traj}}$**; DSec V4.1 zero-replay RPC + 200-VM burst (`90.6%` TB2.1); Sandman **3.1M sandboxes/month** on shared Kubernetes. |
 
@@ -122,7 +123,7 @@ Rooted in `POMDP` and `Gymnasium`'s `reset/step` five-tuple, the field branched 
 | **ByteDance Seed** | 4,723 Multi-SWE-RL; All-in-One GUI | **verl v0.10** (NVFP4 QAT `0.0033` KL), **Laminar**, DAPO | **SandboxFusion** (20+ langs); UI-TARS-2 VLM verifier |
 | **OpenAI** | Cloud Codex sandboxes; ExploitGym | CoT monitoring; offline tool-simulator replay | Complete grader spec (RFT sunset); honeypot flags |
 | **Anthropic** | 80-env Hacker-Opus study; Managed Agents | **GRAFT** gradient routing; inoculation prompting | Layered containment (gVisor / Seatbelt / VM); MCP |
-| **Google DeepMind** | Genie 3 + SIMA 2; AndroidWorld | **llm-d** cooperative timeslicing (`40%→70%` GPU) | **K8s Agent Sandbox** GA; AlphaProof/AlphaEvolve; Debate |
+| **Google DeepMind** | **100K-eng Antigravity**; Genie 3 + SIMA 2; Kaggle 1K–10K | **llm-d** timeslicing; exploration self-calibration; `/swarm` | **Borg/K8s Agent Sandbox** GA; mergeability & adversarial verifiers; **Gemini Decisions** |
 | **xAI Grok** | Hundreds of thousands of tasks | Pretraining-scale Colossus RL; multi-hour async | Native Grok Bot harness; SWE + kernel + CAD envs |
 | **Meta MSL** | 35K CWM repos; OpenEnv coalition | **TitanRL** (Monarch/TorchStore) + Miles GRPO | **OpenEnv v1.0.0** (SemVer + OCI/Kaniko); multi-harness |
 
@@ -136,7 +137,7 @@ Rooted in `POMDP` and `Gymnasium`'s `reset/step` five-tuple, the field branched 
 
 ## Primary-Source Codebases Examined
 
-Alongside 340 papers, technical reports, releases, and blogs, this Atlas inspects seven open-source gym repositories at the module level ([detailed anatomy in `docs/frontier-trends.en.md`](docs/frontier-trends.en.md#part-iii--code-level-anatomy-of-seven-open-source-gym-stacks)):
+Alongside 342 papers, technical reports, releases, and blogs, this Atlas inspects seven open-source gym repositories at the module level ([detailed anatomy in `docs/frontier-trends.en.md`](docs/frontier-trends.en.md#part-iii--code-level-anatomy-of-seven-open-source-gym-stacks)):
 
 | Repository | Stack Role | Core Architectural Pattern |
 |---|---|---|
@@ -239,5 +240,5 @@ python3 -m http.server 8080
 
 ## Evidence, Citation & License
 
-- **Evidence & Scope:** [EVIDENCE.md](EVIDENCE.md) — cutoff date `2026-12-14` (`340` curated sources), distinguishing first-party technical reports from secondary press reports.
+- **Evidence & Scope:** [EVIDENCE.md](EVIDENCE.md) — cutoff date `2026-12-14` (`342` curated sources), distinguishing first-party technical reports from secondary press reports.
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md) · **Contribute:** [CONTRIBUTING.md](CONTRIBUTING.md) · **Cite:** [CITATION.cff](CITATION.cff) · **License:** [MIT (code & data) / CC-BY-4.0 (prose & diagrams)](LICENSE).

@@ -192,17 +192,19 @@
   <rect x="36" y="598" width="1209" height="54" fill="#0b141c" stroke="#243b4e" stroke-width="0.6"/>
   <rect x="36" y="598" width="4" height="54" fill="#f5b041"/>
   <text x="48" y="630" class="title" font-size="13">Google DeepMind</text>
-  <line x1="322.125" y1="625" x2="1111.25" y2="625" stroke="#f5b041" stroke-width="1.8" stroke-opacity="0.5"/>
+  <line x1="322.125" y1="625" x2="1211.5625" y2="625" stroke="#f5b041" stroke-width="1.8" stroke-opacity="0.5"/>
   <rect x="278.9" y="605" width="86.4" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
   <text x="322.1" y="619" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">AlphaEvolve</text>
   <rect x="489.7" y="623" width="92.8" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
   <text x="536.1" y="637" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Genie3+SIMA2</text>
   <rect x="877.6" y="605" width="92.8" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
   <text x="924.0" y="619" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Agent Sbx GA</text>
-  <rect x="1034.9" y="623" width="99.2" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
-  <text x="1084.5" y="637" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Gemini RL API</text>
-  <rect x="1061.7" y="605" width="99.2" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
-  <text x="1111.2" y="619" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">llm-d 70% GPU</text>
+  <rect x="1028.5" y="623" width="112.0" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
+  <text x="1084.5" y="637" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Gemini RL/llm-d</text>
+  <rect x="1121.8" y="605" width="99.2" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
+  <text x="1171.4" y="619" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Carbon /swarm</text>
+  <rect x="1090.6" y="623" width="150.4" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
+  <text x="1165.8" y="637" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Antigravity+Decisions</text>
   <rect x="36" y="652" width="1209" height="54" fill="#0e1923" stroke="#243b4e" stroke-width="0.6"/>
   <rect x="36" y="652" width="4" height="54" fill="#b18cff"/>
   <text x="48" y="684" class="title" font-size="13">xAI Grok</text>
@@ -233,5 +235,5 @@
   <text x="1131.3" y="727" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">TitanRL Open</text>
   <rect x="1148.2" y="731" width="92.8" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
   <text x="1194.6" y="745" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">OpenEnv v1.0</text>
-  <text x="36" y="794" class="mono" fill="#8ca5b5" font-size="11">Data grounded in 340 curated primary sources (2026-12-14). Closed-lab entries reflect official disclosures only.</text>
+  <text x="36" y="794" class="mono" fill="#8ca5b5" font-size="11">Data grounded in 342 curated primary sources (2026-12-14). Closed-lab entries reflect official disclosures only.</text>
 </svg>

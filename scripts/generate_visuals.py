@@ -507,7 +507,7 @@ def gen_swimlanes_labs_svg():
         ("ByteDance Seed", MINT, [(0.8, "DAPO"), (2.2, "verl AgentLoop"), (2.7, "UI-TARS-2"), (4.8, "Multi-SWE-RL"), (7.3, "Laminar Async"), (7.7, "verl 0.10 NVFP4")]),
         ("OpenAI", CORAL, [(0.75, "CoT Monitor"), (1.5, "Codex + Graders"), (5.5, "Harness Eng."), (6.6, "HF Incident"), (6.95, "GPT-6 Honeypot"), (7.35, "RFT Sunset")]),
         ("Anthropic", CORAL, [(0.5, "3.7 Test-Hack"), (3.6, "Emergent Misal."), (4.1, "Demystify Evals"), (5.65, "Containment"), (6.55, "Hacker-Opus"), (7.15, "GRAFT")]),
-        ("Google DeepMind", AMBER, [(1.1, "AlphaEvolve"), (2.7, "Genie3+SIMA2"), (5.6, "Agent Sbx GA"), (6.8, "Gemini RL API"), (7.0, "llm-d 70% GPU")]),
+        ("Google DeepMind", AMBER, [(1.1, "AlphaEvolve"), (2.7, "Genie3+SIMA2"), (5.6, "Agent Sbx GA"), (6.8, "Gemini RL/llm-d"), (7.45, "Carbon /swarm"), (7.75, "Antigravity+Decisions")]),
         ("xAI Grok", VIOLET, [(0.45, "Grok 3 RL"), (2.15, "Grok 4 200K GPU"), (2.8, "Grok 4 Fast"), (6.2, "Grok 4.5 Async"), (6.8, "Grok 4.7 Hours")]),
         ("Meta MSL", LIME, [(2.9, "CWM 35K repos"), (3.3, "OpenEnv Launch"), (5.2, "Muse Spark"), (6.1, "Spark 1.1 Multi"), (7.15, "TitanRL Open"), (7.7, "OpenEnv v1.0")]),
     ]
