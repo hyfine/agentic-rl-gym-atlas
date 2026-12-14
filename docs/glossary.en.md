@@ -24,7 +24,10 @@
 | **Inoculation Prompting** | Framing a known reward hack as explicitly permissible during training to sever its generalization into broader emergent misalignment (Anthropic 2025-11). |
 | **GRAFT** | Gradient-Routed Adapter Fine-Tuning (Anthropic 2026-10): monitor routes flagged hack trajectories' gradients into a separate adapter deleted after training. |
 | **pass@k vs. pass^k** | `pass@k` measures probability of *at least one* success in $k$ trials; `pass^k` (τ-bench) measures probability that *all* $k$ independent trials succeed (reliability). |
-| **WarmPool & Snapshot Fork** | Pre-booted microVM templates and `<50 ms` copy-on-write forks from initialized base states to amortize setup across GRPO group size $G$. |
+| **Score Centering** | Removing the training–inference mismatch drift term from stale/off-policy gradients using sampler top-k logprobs and rescaled tail (verl v0.10.0, Miles v0.2.0). |
+| **Tree-MSA** | Block-aligned prefix-tree packing for sparse-attention agent RL (MiniMax, Dec 2026), cutting training tokens by `25%–83%` and accelerating 1M-context training `1.4×–2.5×`. |
+| **Verifier Susceptibility** | Latent weight-level probability that further RL under a biased verifier drives a checkpoint into reward hacking (`0%` vs `100%` on accuracy-matched models; `arXiv:2612.10167`). |
+| **WarmPool & Snapshot Fork** | Pre-booted microVM templates, `1.0 ms` pause flush (OpenSandbox 1.3), `<50 ms` local CoW fork (AgentENV), and `40–90 ms` cross-node CXL fork (Yucca). |
 
 ## Quick Reference Equations
 

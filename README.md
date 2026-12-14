@@ -13,11 +13,21 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/hyfine/agentic-rl-gym-atlas/actions/workflows/validate.yml"><img src="https://github.com/hyfine/agentic-rl-gym-atlas/actions/workflows/validate.yml/badge.svg" alt="Validate Atlas"></a>
+  <a href="https://hyfine.github.io/agentic-rl-gym-atlas/"><img src="https://img.shields.io/badge/Web%20Atlas-Live%20Interactive-2ee6b8?style=flat" alt="Live Interactive Web Atlas"></a>
+  <a href="data/sources.json"><img src="https://img.shields.io/badge/Primary%20Sources-340%20Curated-58b4ff?style=flat" alt="340 Curated Sources"></a>
+  <a href="EVIDENCE.md"><img src="https://img.shields.io/badge/Cutoff-2026--12--14-f5b041?style=flat" alt="Cutoff 2026-12-14"></a>
+  <a href=".github/skills/atlas-maintain/SKILL.md"><img src="https://img.shields.io/badge/AI%20Skill-atlas--maintain-b18cff?style=flat" alt="AI Auto-Update Skill"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-9be564?style=flat" alt="License MIT / CC-BY-4.0"></a>
+</p>
+
+<p align="center">
   <a href="https://hyfine.github.io/agentic-rl-gym-atlas/"><b>Interactive Web Atlas →</b></a> ·
   <a href="survey/Agentic_RL_Gym_Implementation_Guide.md">Full Chinese Implementation Guide</a> ·
-  <a href="survey/Agentic_RL_Gym_Sources.xlsx">Download Workbook (321 Sources)</a> ·
+  <a href="survey/Agentic_RL_Gym_Sources.xlsx">Download Workbook (340 Sources)</a> ·
   <a href="docs/guide.en.md">15-Min Field Guide</a> ·
-  <a href="docs/frontier-trends.en.md">2026–2027 Trends</a>
+  <a href="docs/frontier-trends.en.md">2026–2027 Trends</a> ·
+  <a href="#autonomous-daily-update--refactor-skill-atlas-maintain">AI Auto-Update Skill</a>
 </p>
 
 <p align="center">
@@ -34,45 +44,48 @@
 
 | Time Budget | Route | What You Will Take Away |
 |---|---|---|
-| **3 minutes** | [**Interactive Rollout Simulator**](https://hyfine.github.io/agentic-rl-gym-atlas/#overview) + [Frontier Notebook](#frontier-notebook--octdec-2026) | Toggle Sync vs. Partial Rollout vs. Laminar Version-Consistent vs. Windowed FIFO; see what changed through Dec 2026. |
+| **3 minutes** | [**Interactive Rollout Simulator**](https://hyfine.github.io/agentic-rl-gym-atlas/#overview) + [Frontier Notebook](#frontier-notebook--octdec-2026) | Toggle Sync vs. Partial Rollout vs. Laminar Version-Consistent vs. Windowed FIFO; see what changed through **2026-12-14**. |
 | **15 minutes** | [**English Field Guide**](docs/guide.en.md) · [**Architecture & Lifecycle Plates**](#five-layer-reference-architecture) | Master the 5-layer decoupled stack, TITO Gateway, snapshot-fork microVMs, verifier spectrum, and reward-hacking defense. |
-| **45 minutes** | [**Family Tree, Swimlanes & Trajectory**](https://hyfine.github.io/agentic-rl-gym-atlas/#atlas) + [**2026–2027 Trends**](docs/frontier-trends.en.md) | Compare 12 frontier labs, 13 RL frameworks, 24 sandbox runtimes, and 7 primary-source gym codebases side by side. |
-| **Deep Dive** | [**Complete Implementation Guide (中文)**](survey/Agentic_RL_Gym_Implementation_Guide.md) + [**321-Source Evidence Library**](https://hyfine.github.io/agentic-rl-gym-atlas/#library) | All 12 chapters, 14 equations, engineering checklists, and full-text searchable corpus ([CSV](data/sources.csv) / [Excel](survey/Agentic_RL_Gym_Sources.xlsx)). |
+| **45 minutes** | [**Family Tree, Swimlanes & Trajectory**](https://hyfine.github.io/agentic-rl-gym-atlas/#atlas) + [**2026–2027 Trends**](docs/frontier-trends.en.md) | Compare 12 frontier labs, 13 RL frameworks, 28 sandbox runtimes, 41 domain envs, and 7 primary-source gym codebases side by side. |
+| **Deep Dive** | [**Complete Implementation Guide (中文)**](survey/Agentic_RL_Gym_Implementation_Guide.md) + [**340-Source Evidence Library**](https://hyfine.github.io/agentic-rl-gym-atlas/#library) | All 12 chapters, 14 equations, engineering checklists, and full-text searchable corpus ([CSV](data/sources.csv) / [Excel](survey/Agentic_RL_Gym_Sources.xlsx)). |
 
 ---
 
 ## Frontier Notebook · Oct–Dec 2026
 
-Curated milestones since late October 2026 — selected for structural changes in gym design, not leaderboard hype. Full log in [EVIDENCE.md](EVIDENCE.md).
+Curated structural breakthroughs through **`2026-12-14`** (`31` Q4 additions in `S310–S340`) — selected for concrete shifts in gym engineering, not leaderboard hype. Full catalog in [EVIDENCE.md](EVIDENCE.md) & [CHANGELOG.md](CHANGELOG.md).
 
 | Date | Breakthrough | Why It Matters for Gym Design |
 |---|---|---|
-| **2026-11-25** | [**Agent-as-a-Verifier**](https://arxiv.org/abs/2611.34132) | Replaces opaque scalar LLM scores with a formal-methods-inspired **claim-obligation-certificate** protocol; beats SOTA on Terminal-Bench 2.1, FrontierMath & CyberGym while catching evaluator-deceiving reward hacks. |
-| **2026-11-20** | [**verl Laminar**](https://verl-project.github.io/posts/2026-11-20-laminar/) | First open-source framework enabling efficient **version-consistent rollout** alongside version-mixed partial rollout—finishing long trajectories under a single policy version with zero mid-trajectory re-prefill. |
-| **2026-11-20** | [**SiliconGym**](https://arxiv.org/abs/2611.25658) | Cross-toolchain hardware EDA RL gym (Yosys/OpenSTA + commercial Genus); streaming reward dispatch cuts wall time by **21.9%** and bridge wait from `6.09 s` → `0.17 s`. |
-| **2026-11-18** | [**ModHarness-RL**](https://arxiv.org/abs/2611.18533) | Breaks the fixed-harness assumption by recasting `Compression` & `Steering` as **learnable, evolving programs** co-trained online with GRPO (**+14–24%** on CodeSearch). |
-| **2026-11-18** | [**Open Gym Convergence & Managed RFT Exit**](https://www.aievals.co/learn/rl-environments/rl-gyms-compared) | OpenAI retired RFT/graders and Fireworks removed managed RFT; open self-hosted stacks converged on **Harbor 0.26**, **OpenEnv 0.13**, **NeMo Gym 0.7** (7 sandboxes, 20+ harnesses), and **Prime Environments Hub** (**2,500+ envs** from 400+ contributors). |
-| **2026-10-29** | [**Amazon Sandman**](https://arxiv.org/abs/2610.39711) | Production shared-K8s sandbox service mounting a tiny daemon into unmodified task images; **11,858 concurrent sandboxes** in scale tests and **3.1M sandboxes** created in one month across 4 SWE-bench Verified campaigns. |
-| **2026-10-22** | [**Lean4AgenticRL**](https://arxiv.org/abs/2610.22448) | Compiles agent workflows into **Lean predicates** for verifiable multi-level process rewards; penalizes invalid steps only (preventing step-inflation hacking); LAR-27B reaches **77.3%** on Terminal-Bench 2.1. |
-| **2026-10-17** | [**DeepSeek-V4.1 + Decoupled DSec**](https://arxiv.org/abs/2609.22978) | GPU trainer talks via async RPC to DSec hosting both scaffold-agnostic worker & sandbox (zero-replay preemption recovery) + 200-VM cloud bursting; **90.6%** open-weight score on Terminal-Bench 2.1. |
-| **2026-10-08** | [**Agentic RL Data Scaling Laws**](https://arxiv.org/abs/2610.23946) | Establishes **$\alpha_{\text{env}} > \alpha_{\text{task}} > \alpha_{\text{traj}}$** across model sizes, domains, PPO, and GRPO—quantitatively confirming environment diversity as the #1 scaling lever. |
+| **2026-12-14** | [**OpenSandbox v1.3.1**](https://github.com/alibaba/OpenSandbox/releases/tag/release-1.3.1) | Online `RootfsOnly` pre-flush cuts 4 GiB pause flush from **`19.8 s` → `1.0 ms`**, paired with layered `Diff` memory dumps and `overlaybd-ublkd` live guest recovery across host restarts (`18.4K` stars). |
+| **2026-12-10** | [**OpenEnv v1.0.0**](https://github.com/meta-pytorch/OpenEnv/releases/tag/v1.0.0) | First stable SemVer milestone (`INVARIANTS.md`) for the Meta/HF open RL environment protocol, adding `openenv harbor build-images` for OCI/Kaniko on HF Jobs & `cr.hf.co`. |
+| **2026-12-10** | [**Tree-MSA (MiniMax)**](https://arxiv.org/abs/2612.16864) | Packs branching multi-turn trajectories into block-aligned prefix trees for sparse attention + context parallelism; cuts training tokens by **`25%–83%`** and speeds up 1M-ctx MiniMax-M4 training **`1.4×–2.5×`**/step. |
+| **2026-12-09** | [**Yucca (CXL Sandbox Fan-Out)**](https://arxiv.org/abs/2612.14394) | Breaks the single-node fork ceiling via CXL 2.0 memory pools: cross-node remote microVM forks in **`40–90 ms`** (`12.1–243.9×` faster than E2B+DFS; **`4.69×`** geo-mean speedup across 8 workloads). |
+| **2026-12-08** | [**Uvac** (`+43%`, 0 OOM)](https://arxiv.org/abs/2612.13915) & [**SandWeaver** (`+34%/$`)](https://arxiv.org/abs/2612.11230) | Two watershed sandbox schedulers: **Uvac** (Stanford) packs by predicted memory curves with zero OOM kills; **SandWeaver** decouples interactive rollout execution from deferrable verification (`+34%` vs AgentENV, `+78%` vs K8s VPA). |
+| **2026-12-08** | [**OfficeRL**](https://arxiv.org/abs/2612.13448) | First open verifiable RL gym across Word/Excel/PowerPoint via **675 executable OOXML rules**; OfficeRL-9B outperforms Qwen3.5-35B-A3B across 4 benchmarks (`+20.0 pp` PPT-Eval, `+18.8 pp` SpreadsheetBench Verified). |
+| **2026-12-07** | [**MiniMax-M4 (MSynth + MOPD + Forge)**](https://arxiv.org/abs/2612.11484) | 2.74T MoE (1M ctx) revealing MiniMax's *scale-out-then-scale-in* RL blueprint: automated **MSynth** task synthesis + parallel specialized RL clusters consolidated via **MOPD** + `MFlashKV` SSD offload. |
+| **2026-12-07** | [**Imperfect Verifier Susceptibility**](https://arxiv.org/abs/2612.10167) & [**TMin**](https://arxiv.org/abs/2612.04874) | Biased verifiers implant persistent weight *susceptibility* (`0%` vs `100%` collapse across accuracy-matched models) hidden by clean SFT; **TMin** (4 workstation GPUs) proves verifier-only RL intensifies hacking unless paired with anti-cheating judges/rubrics. |
+| **2026-12-05** | [**verifiers v0.5.0–v0.5.1**](https://github.com/PrimeIntellect-ai/verifiers/releases/tag/v0.5.0) | Joint memory-snapshot checkpoint/restore capturing tool-server VMs + rollout sandbox in one network pause, plus live rollout steering (`Agent.start`, `ModelRoute`, `Task.nudge`) & delta trace streaming. |
+| **2026-12-03** | [**verl v0.10.0**](https://github.com/verl-project/verl/releases/tag/v0.10.0) & [**Laminar**](https://verl-project.github.io/posts/2026-11-20-laminar/) | Unifies trainer-side quantized rollout refit (`FP8`/`MXFP8`/`MXFP4`/`NVFP4`) — Blackwell per-token NVFP4 QAT drops `k3_kl` from **`0.060` → `0.0033`** — plus Score Centering & Laminar version-consistent async rollout. |
+| **2026-11-25** | [**Agent-as-a-Verifier**](https://arxiv.org/abs/2611.34132) & [**ModHarness-RL**](https://arxiv.org/abs/2611.18533) | **Agent-as-a-Verifier** replaces opaque scalar scores with auditable **claim-obligation-certificate** verification; **ModHarness-RL** (& [**SearchEvo**](https://arxiv.org/abs/2612.15230)) evolve harnesses as learnable programs. |
+| **2026-10-08–29** | [**Scaling Laws**](https://arxiv.org/abs/2610.23946) · [**DeepSeek-V4.1 DSec**](https://arxiv.org/abs/2609.22978) · [**Amazon Sandman**](https://arxiv.org/abs/2610.39711) | Quantified **$\alpha_{\text{env}} > \alpha_{\text{task}} > \alpha_{\text{traj}}$**; DSec V4.1 zero-replay RPC + 200-VM burst (`90.6%` TB2.1); Sandman **3.1M sandboxes/month** on shared Kubernetes. |
 
 ---
 
 ## Visual Atlas: Architecture, Flow, Family Tree, Swimlanes & Trajectory
 
-All plates below are native vector schematics (and interactive inside the [**Web Atlas**](https://hyfine.github.io/agentic-rl-gym-atlas/)).
+All plates below are native vector schematics (and click-to-zoom interactive inside the [**Web Atlas**](https://hyfine.github.io/agentic-rl-gym-atlas/)).
 
 ### Five-Layer Reference Architecture
 
 [![Five-layer decoupled reference architecture for Agentic RL training gyms](assets/architecture-5layer.svg)](https://hyfine.github.io/agentic-rl-gym-atlas/#architecture)
 
 Modern frontier gyms converge on **five independently scalable planes** wrapped in a cross-cutting security & telemetry layer:
-1. **Task & Environment Supply** — Real mining + procedural synthesis + layered EROFS/overlaybd image registries packaged as Harbor / OpenEnv tasks.
-2. **Rollout & TITO Gateway** — Disaggregated inference (`vLLM`/`SGLang`) + OpenAI-compatible gateway capturing exact token IDs, logprobs, and policy versions so real harnesses train without retokenization drift.
-3. **Sandbox & Tool Runtime** — Tiered isolation (`FnCall` → `Container` → `gVisor` → `Firecracker microVM` → `Full VM`) with sub-50ms snapshot-fork and preemption recovery.
-4. **Isolated Verifier & Reward** — Deterministic tests / DB state / Lean predicates first, rubrics & certificate-producing agent verifiers as fallback, always executed in clean isolated copies.
-5. **Policy Trainer & Fast Weight Sync** — Env-masked GRPO/CISPO/Decoupled PPO with MoE routing replay (`R3` / `Keep Routing`) and sub-20s RDMA/delta weight refit.
+1. **Task & Environment Supply** — Real mining + procedural synthesis (`MSynth`, `OfficeRL`) + layered EROFS/overlaybd image registries packaged as `Harbor 0.28` / `OpenEnv 1.0` tasks.
+2. **Rollout & TITO Gateway** — Disaggregated inference (`vLLM`/`SGLang`) + OpenAI-compatible gateway capturing exact token IDs, logprobs, and policy versions (`Laminar`, `Tree-MSA`, `CARAT`).
+3. **Sandbox & Tool Runtime** — Tiered isolation (`FnCall` → `Container` → `gVisor` → `Firecracker microVM` → `Full VM`) with `1.0 ms` pause flush (`OpenSandbox 1.3`), `<50 ms` local fork (`AgentENV`), `40–90 ms` CXL cross-node fork (`Yucca`), and workload-aware packing (`SandWeaver`, `Uvac`).
+4. **Isolated Verifier & Reward** — Deterministic tests / DB state / OOXML rules / Lean predicates first, rubrics & certificate-producing agent verifiers as fallback, always executed in clean isolated copies and audited for latent susceptibility.
+5. **Policy Trainer & Fast Weight Sync** — Env-masked GRPO/CISPO/Decoupled PPO with MoE routing replay (`R3` / `Keep Routing`), **Score Centering**, unified NVFP4 QAT (`verl 0.10`), and sub-20s RDMA/delta weight refit.
 
 ---
 
@@ -81,8 +94,8 @@ Modern frontier gyms converge on **five independently scalable planes** wrapped 
 [![Dual-track interface flowchart and sandbox lifecycle state machine](assets/rollout-lifecycle.svg)](https://hyfine.github.io/agentic-rl-gym-atlas/#architecture)
 
 **Two structural shifts define 2026 gym ergonomics:**
-- **Train Harness = Deploy Harness:** Routing real harnesses (Claude Code, Codex, OpenHands, Pi) through a **TITO Gateway** preserves exact token IDs while cutting infrastructure-hacking propensity by >100× (OpenAI HF incident postmortem).
-- **Fork Once, Roll Out $G$ Times:** GRPO group sampling forks $G$ parallel microVMs from a single initialized base snapshot in `<50 ms` (Kimi AgentENV), reclaiming idle memory via ballooning (`9.6×` overcommit) while GPU trainers run.
+- **Train Harness = Deploy Harness (and beyond):** Routing real harnesses (Claude Code, Codex, OpenHands, Pi) through a **TITO Gateway** preserves exact token IDs while cutting infrastructure-hacking propensity by >100× (OpenAI HF incident postmortem); `ModHarness-RL` and `SearchEvo` now evolve harness layers themselves.
+- **Fork Once, Roll Out $G$ Times:** GRPO group sampling forks $G$ parallel microVMs from a single initialized base snapshot in `<50 ms` locally (`AgentENV`) or `40–90 ms` across rack nodes over CXL (`Yucca`), reclaiming idle memory between turns (`9.6×` overcommit; `Uvac +43%` throughput with 0 OOM).
 
 ---
 
@@ -101,17 +114,17 @@ Rooted in `POMDP` and `Gymnasium`'s `reset/step` five-tuple, the field branched 
 | Lab | Public Env / Sandbox Scale | Signature Rollout & Algorithm | Signature Sandbox / Verifier |
 |---|---|---|---|
 | **DeepSeek** | 1,800+ synth envs; **380K live DSec**; >5K/s | V4 token WAL + V4.1 zero-replay RPC; Keep Routing; OPD | **DSec** (4 backends + 3FS EROFS); GRM/SPCT |
-| **Qwen / Alibaba** | **20K parallel** (Coder); **800K tasks** (Next) | ROLL Flash, RollPacker, RollArt (OSDI'26), R3 | **ROCK** + **MegaFlow**; shortcut-verifier filter |
-| **MiniMax** | **100K+ real scaffolds & envs**; 200K ctx | **Forge** 3-layer decouple, Windowed FIFO ($W=0.3N$), CISPO | Agent-built multi-lang Docker; 3-tier AppDev Verifier |
+| **Qwen / Alibaba** | **20K parallel** (Coder); **800K tasks** (Next) | ROLL Flash, RollPacker, RollArt (OSDI'26), R3 | **ROCK**, **MegaFlow**, **OpenSandbox 1.3** (`1.0ms` flush) |
+| **MiniMax** | **100K+ real scaffolds**; **MSynth** (M4, 1M ctx) | **Forge**, Windowed FIFO, **Tree-MSA** (`1.4–2.5×`), CISPO, MOPD | Agent-built multi-lang Docker; 3-tier AppDev Verifier |
 | **Xiaomi MiMo** | **100K GitHub tasks**; 10K K8s pods | Seamless Rollout (GPU idle `69.3%→27.7%`), R3, MOPD | Difficulty-tiered test rewards; video-based WebDev verifier |
 | **Kimi / Moonshot** | **1.5M images**; 10K+ K8s; 1M-tok RL | Partial rollout + external KV pool + PARL (4.5×) | **AgentENV** (`<50ms` fork, `9.6×` RAM); self-critique rubric |
-| **GLM / Zhipu** | Thousands of Harbor envs; 1M ctx | **slime** & **Miles** async SGLang; Entropulse | Container + thousands of virtual desktops (ComputerRL) |
-| **ByteDance Seed** | 4,723 Multi-SWE-RL; All-in-One GUI | **verl** AgentLoop, **Laminar** version-consistent, DAPO | **SandboxFusion** (20+ langs); UI-TARS-2 VLM verifier |
+| **GLM / Zhipu** | Thousands of Harbor envs; 1M ctx (GLM-5.4) | **slime** & **Miles 0.2** (TorchTitan, Score Centering); Entropulse | Container + thousands of virtual desktops (ComputerRL) |
+| **ByteDance Seed** | 4,723 Multi-SWE-RL; All-in-One GUI | **verl v0.10** (NVFP4 QAT `0.0033` KL), **Laminar**, DAPO | **SandboxFusion** (20+ langs); UI-TARS-2 VLM verifier |
 | **OpenAI** | Cloud Codex sandboxes; ExploitGym | CoT monitoring; offline tool-simulator replay | Complete grader spec (RFT sunset); honeypot flags |
 | **Anthropic** | 80-env Hacker-Opus study; Managed Agents | **GRAFT** gradient routing; inoculation prompting | Layered containment (gVisor / Seatbelt / VM); MCP |
 | **Google DeepMind** | Genie 3 + SIMA 2; AndroidWorld | **llm-d** cooperative timeslicing (`40%→70%` GPU) | **K8s Agent Sandbox** GA; AlphaProof/AlphaEvolve; Debate |
 | **xAI Grok** | Hundreds of thousands of tasks | Pretraining-scale Colossus RL; multi-hour async | Native Grok Bot harness; SWE + kernel + CAD envs |
-| **Meta MSL** | 35K CWM repos; OpenEnv coalition | **TitanRL** (Monarch/TorchStore) + Miles GRPO | **OpenEnv 0.13**; multi-harness & sub-agent orchestration |
+| **Meta MSL** | 35K CWM repos; OpenEnv coalition | **TitanRL** (Monarch/TorchStore) + Miles GRPO | **OpenEnv v1.0.0** (SemVer + OCI/Kaniko); multi-harness |
 
 ---
 
@@ -123,16 +136,66 @@ Rooted in `POMDP` and `Gymnasium`'s `reset/step` five-tuple, the field branched 
 
 ## Primary-Source Codebases Examined
 
-Alongside 321 papers, technical reports, and blogs, this Atlas inspects seven open-source gym repositories at the module level ([detailed anatomy in `docs/frontier-trends.en.md`](docs/frontier-trends.en.md#code-level-anatomy-of-seven-open-source-gym-stacks)):
+Alongside 340 papers, technical reports, releases, and blogs, this Atlas inspects seven open-source gym repositories at the module level ([detailed anatomy in `docs/frontier-trends.en.md`](docs/frontier-trends.en.md#part-iii--code-level-anatomy-of-seven-open-source-gym-stacks)):
 
 | Repository | Stack Role | Core Architectural Pattern |
 |---|---|---|
-| [**kvcache-ai/AgentENV**](https://github.com/kvcache-ai/AgentENV) | Rust microVM Sandbox | Firecracker + `overlaybd` lazy OCI + `ublk` + `warm-pool` + `<50ms` copy-on-write fork + E2B-compatible HTTP API |
+| [**kvcache-ai/AgentENV**](https://github.com/kvcache-ai/AgentENV) | Rust microVM Sandbox | Firecracker + `overlaybd` lazy OCI + `ublk` + `warm-pool` + `<50ms` copy-on-write fork + E2B-compatible HTTP API (`~3.8K` stars) |
 | [**NVIDIA-NeMo/Gym**](https://github.com/NVIDIA-NeMo/Gym) | Multi-Server Gym Hub | Decoupled `resources_server` / `responses_api_agent` / `responses_api_model` + `rollout_reverification` + 7 sandbox providers |
-| [**PrimeIntellect-ai/verifiers**](https://github.com/PrimeIntellect-ai/verifiers) | Taskset × Harness → Trace | Clean `v1` abstraction (`@vf.reward`, `IsolatedVerifierEnv`) powering 2,500+ community environments on Environments Hub |
-| [**e2b-dev/E2B**](https://github.com/e2b-dev/E2B) | Cloud microVM API | Firecracker cloud sandbox + JS/Python SDKs whose HTTP control contract became the cross-platform sandbox lingua franca |
+| [**PrimeIntellect-ai/verifiers**](https://github.com/PrimeIntellect-ai/verifiers) | Taskset × Harness → Trace | Clean `v1` abstraction + `v0.5` joint VM/box memory-snapshot checkpointing & live steering powering 2,500+ Environments Hub envs (`~4.9K` stars) |
+| [**e2b-dev/E2B**](https://github.com/e2b-dev/E2B) | Cloud microVM API | Firecracker cloud sandbox + JS/Python SDKs whose HTTP control contract became the cross-platform sandbox lingua franca (`~15.2K` stars) |
 | [**WooooDyy/AgentGym**](https://github.com/WooooDyy/AgentGym) & [**AgentGym-RL**](https://github.com/WooooDyy/AgentGym-RL) | Multi-Env HTTP + RL | 14 decoupled HTTP env servers + verl-extended `ScalingInter-RL` progressive interaction horizon scaling (`[10, 20, 30]` turns) |
-| [**llm-as-a-verifier**](https://github.com/llm-as-a-verifier/llm-as-a-verifier) | Logprob Fine-Grained Judge | Expectation over full score-token logprob distribution + `pivot_tournament` + `3.4×` prefix-cache token reduction |
+| [**llm-as-a-verifier**](https://github.com/llm-as-a-verifier/llm-as-a-verifier) | Logprob Fine-Grained Judge | Expectation over full score-token logprob distribution + `pivot_tournament` + `3.4×` prefix-cache token reduction (`~3.4K` stars) |
+
+---
+
+## Autonomous Daily Update & Refactor Skill (`atlas-maintain`)
+
+This repository ships a ready-to-use **AI maintenance skill** at [`.github/skills/atlas-maintain/SKILL.md`](.github/skills/atlas-maintain/SKILL.md) (with canonical schema reference in [`references/source-schema.md`](.github/skills/atlas-maintain/references/source-schema.md)) so any AI coding agent can autonomously keep the Atlas fresh and well-refactored.
+
+### What the Skill Does End-to-End
+1. **Reads current baseline** (`data/atlas-meta.json` cutoff date & `watched_repos`).
+2. **Searches three live channels** strictly after `cutoff_date`:
+   - **arXiv API** (`export.arxiv.org/api/query`) for new Agentic RL gym, sandbox, rollout, verifier, and reward-hacking papers (fetching full abstracts to guarantee zero hallucination).
+   - **GitHub Releases API** (`gh api`) across all 16 watched open-source repos (`OpenEnv`, `OpenSandbox`, `verl`, `verifiers`, `Harbor`, `NeMo/Gym`, `AgentENV`, `slime`, `Miles`, `AReaL`, `SkyRL`, `prime-rl`, `E2B`, `agent-lightning`, etc.).
+   - **Web search** across all 12 frontier labs.
+3. **Validates & deduplicates** new entries via `scripts/add_source.py`, updates `data/tables.json`, `survey/Agentic_RL_Gym_Implementation_Guide.md`, bilingual `docs/*`, `README*.md`, `EVIDENCE.md`, `CITATION.cff`, and `CHANGELOG.md`.
+4. **Rebuilds all derived artifacts** idempotently (`python3 scripts/export_data.py` + `python3 scripts/generate_visuals.py` → CSV, 12-sheet Excel with resized table ranges, chapter JSON, 7 SVGs & animated GIF).
+5. **Audits & refactors** across 6 dimensions (portability, SSOT drift, Web Atlas UX/IME/accessibility, bilingual parity, visual legibility, CI/GitHub hygiene).
+6. **Runs full verification & pushes to GitHub** (`py_compile`, `node scripts/check.mjs`, `node scripts/check.mjs --check-urls --frontier-only`, then `git commit` + `git push`).
+
+### How to Invoke It Next Time
+
+#### Option A · GitHub Copilot CLI / VS Code Copilot (Auto-Discovered)
+Because the skill lives at `.github/skills/atlas-maintain/SKILL.md`, Copilot discovers it automatically whenever you open this repository. Simply prompt:
+
+```text
+Use the atlas-maintain skill to perform a daily update and repository refactor pass.
+```
+or in Chinese:
+```text
+请使用 atlas-maintain skill 对本仓库执行一次日常前沿更新与全局审视 refactor。
+```
+
+#### Option B · Install Globally (Use From Any Workspace)
+Symlink the skill into your personal Copilot or Claude Code skills directory:
+
+```bash
+# For GitHub Copilot CLI / VS Code
+mkdir -p ~/.copilot/skills
+ln -sfn "$(pwd)/.github/skills/atlas-maintain" ~/.copilot/skills/agentic-rl-gym-atlas-maintain
+
+# For Claude Code / Codex
+mkdir -p ~/.claude/skills
+ln -sfn "$(pwd)/.github/skills/atlas-maintain" ~/.claude/skills/agentic-rl-gym-atlas-maintain
+```
+
+#### Option C · Any AI Coding Agent (Cursor, Windsurf, OpenCode, Codex)
+Point the agent directly at the skill file:
+
+```text
+Read .github/skills/atlas-maintain/SKILL.md and follow its complete 7-step workflow to update Agentic RL Gym Atlas with the latest papers and repos, refactor any weak spots, and verify all checks.
+```
 
 ---
 
@@ -142,20 +205,32 @@ Alongside 321 papers, technical reports, and blogs, this Atlas inspects seven op
 agentic-rl-gym-atlas/
 ├── index.html                  # Offline-first interactive bilingual Web Atlas (EN / 中文)
 ├── README.md / README.zh-CN.md # Bilingual GitHub homepages (EN default)
+├── CHANGELOG.md / EVIDENCE.md  # Edition changelog & evidence tiers
+├── .github/
+│   ├── skills/atlas-maintain/  # Autonomous daily update & refactor AI skill
+│   ├── workflows/              # CI validation (validate.yml) + GitHub Pages deploy (pages.yml)
+│   └── ISSUE_TEMPLATE/         # Structured source submission & bug report forms
 ├── assets/                     # Animated GIF, 7 publication SVGs, app.mjs & style.css
-├── data/                       # Machine-readable JSON & CSV (321 sources, 6 comparison tables, 16 chapters)
+├── data/                       # SSOT: atlas-meta.json, sources.json/csv, tables.json, guide-sections.json
 ├── docs/                       # Bilingual field guide, 2026–2027 trends & glossary
 ├── survey/                     # Complete Chinese Implementation Guide & 12-sheet Excel workbook
-└── scripts/                    # Data exporter, visual generator, and automated link/schema validator
+└── scripts/                    # add_source.py, export_data.py, generate_visuals.py, check.mjs
 ```
 
-**Local preview & validation (zero external build tools required):**
+**Local build, preview & validation (100% self-contained, zero external frontend build tools):**
 
 ```bash
-# 1. Validate all schemas, JSON exports, docs, and local asset links
-node scripts/check.mjs
+# 1. Add validated new sources & rebuild CSV, Excel, JSON & visual plates
+python3 scripts/add_source.py --json-file new_sources.json --rebuild
+# Or rebuild directly after editing data/sources.json or data/tables.json:
+python3 scripts/export_data.py && python3 scripts/generate_visuals.py
 
-# 2. Preview the interactive Web Atlas locally
+# 2. Validate schemas, SSOT sync, portability, skill frontmatter & local links
+node scripts/check.mjs
+# Optional: verify live HTTP status of frontier URLs
+node scripts/check.mjs --check-urls --frontier-only
+
+# 3. Preview the interactive Web Atlas locally
 python3 -m http.server 8080
 # Open http://localhost:8080/
 ```
@@ -164,5 +239,5 @@ python3 -m http.server 8080
 
 ## Evidence, Citation & License
 
-- **Evidence & Scope:** [EVIDENCE.md](EVIDENCE.md) — cutoff date `2026-12-04`, distinguishing first-party technical reports from secondary press reports.
-- **Contribute:** [CONTRIBUTING.md](CONTRIBUTING.md) · **Cite:** [CITATION.cff](CITATION.cff) · **License:** [MIT (code & data) / CC-BY-4.0 (prose & diagrams)](LICENSE).
+- **Evidence & Scope:** [EVIDENCE.md](EVIDENCE.md) — cutoff date `2026-12-14` (`340` curated sources), distinguishing first-party technical reports from secondary press reports.
+- **Changelog:** [CHANGELOG.md](CHANGELOG.md) · **Contribute:** [CONTRIBUTING.md](CONTRIBUTING.md) · **Cite:** [CITATION.cff](CITATION.cff) · **License:** [MIT (code & data) / CC-BY-4.0 (prose & diagrams)](LICENSE).

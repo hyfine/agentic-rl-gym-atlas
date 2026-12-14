@@ -1,24 +1,40 @@
 #!/usr/bin/env python3
-"""Build structured JSON/CSV datasets, updated Excel workbook, and guide chapters
-for Agentic RL Gym Atlas from 01_gym_all baseline materials + Oct-Dec 2026 frontier updates.
+"""Self-contained, idempotent Atlas data builder.
+
+Single Source of Truth (all inside this repository):
+  - data/atlas-meta.json                       (edition metadata & cutoff date)
+  - data/sources.json                          (canonical curated source catalog)
+  - data/tables.json                           (canonical comparison matrices)
+  - survey/Agentic_RL_Gym_Implementation_Guide.md (canonical Chinese engineering guide)
+
+Rebuilds / synchronizes:
+  - data/sources.json                          (normalized & sorted newest-first)
+  - data/sources.csv                           (UTF-8 BOM CSV export)
+  - data/tables.json                           (recomputed stats block)
+  - data/guide-sections.json                   (chapter-split JSON for Web Atlas)
+  - survey/Agentic_RL_Gym_Sources.xlsx         (12-sheet Excel workbook + dynamic table ranges)
 """
 from __future__ import annotations
 
 import csv
 import json
 import re
-import shutil
 from collections import Counter
 from pathlib import Path
 import openpyxl
+from openpyxl.utils import get_column_letter
 
-SRC_DIR = Path("/Users/hyfine/code/infra/01_gym_all")
-REPO_DIR = SRC_DIR / "agentic-rl-gym-atlas"
-SRC_XLSX = SRC_DIR / "Agentic_RL_Gym_Sources.xlsx"
-SRC_GUIDE = SRC_DIR / "Agentic_RL_Gym_Implementation_Guide.md"
-OUT_XLSX = REPO_DIR / "survey" / "Agentic_RL_Gym_Sources.xlsx"
-OUT_GUIDE = REPO_DIR / "survey" / "Agentic_RL_Gym_Implementation_Guide.md"
+REPO_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_DIR / "data"
+SURVEY_DIR = REPO_DIR / "survey"
+
+META_PATH = DATA_DIR / "atlas-meta.json"
+SOURCES_PATH = DATA_DIR / "sources.json"
+CSV_PATH = DATA_DIR / "sources.csv"
+TABLES_PATH = DATA_DIR / "tables.json"
+GUIDE_JSON_PATH = DATA_DIR / "guide-sections.json"
+XLSX_PATH = SURVEY_DIR / "Agentic_RL_Gym_Sources.xlsx"
+GUIDE_MD_PATH = SURVEY_DIR / "Agentic_RL_Gym_Implementation_Guide.md"
 
 CAT_EN = {
     "RL训练框架": "RL Training Frameworks",
@@ -38,516 +54,273 @@ CAT_EN = {
     "综述": "Surveys & Overviews",
 }
 
-FRONTIER_ADDITIONS = [
-    {
-        "id": "S310",
-        "category": "Verifier/Reward设计",
-        "date": "2026-11-25",
-        "year": 2026,
-        "quarter": "Q4",
-        "lab": "Other",
-        "org": "arXiv 2611.34132 Authors",
-        "type": "Paper",
-        "title": "Agent-as-a-Verifier: From Scores to Evidence for General Verification",
-        "summary": "提出基于形式化方法启发的 claim-obligation-certificate 协议的角色分离多智能体验证系统，从标量打分转向可审计证据证书。",
-        "summary_en": "Role-separated multi-agent verification via a formal-methods-inspired claim-obligation-certificate protocol, shifting from opaque scalar scores to auditable evidence certificates.",
-        "highlight": "在 Terminal-Bench 2.1、FrontierMath 与 CyberGym 上刷新验证精度，并能识别欺骗基准评估器的 reward-hacking 解法。",
-        "components": "Verifier/Reward; Security/Monitoring",
-        "domains": "Terminal/CLI; Math; Cybersecurity",
-        "metrics": "SOTA on Terminal-Bench 2.1; catches evaluator-deceiving reward hacks",
-        "stars": None,
-        "importance": 5,
-        "url": "https://arxiv.org/abs/2611.34132",
-        "github": None,
-        "arxiv": "https://arxiv.org/abs/2611.34132",
-    },
-    {
-        "id": "S311",
-        "category": "前沿基模技术报告/博客",
-        "date": "2026-11-23",
-        "year": 2026,
-        "quarter": "Q4",
-        "lab": "GLM/Zhipu",
-        "org": "Zhipu AI (Z.ai)",
-        "type": "Blog",
-        "title": "GLM-5.4: Looped 750B Multimodal Agentic Engineering Model",
-        "summary": "智谱 750B 循环 Transformer 旗舰（28 层双遍执行、1M 上下文、128K 输出、原生视觉），依托 slime 与 Harbor 终端环境完成大规模异步编程与 agentic RL。",
-        "summary_en": "Zhipu AI's 750B looped Transformer (28 layers executed twice, 1M context, 128K output, native vision), trained with slime and thousands of Harbor-packaged terminal environments.",
-        "highlight": "在 200 项真实编码任务上对 GLM-5.3 胜率 51.1% vs 23.1%，展示了循环深度与异步编码 Gym 的协同收益。",
-        "components": "Rollout; Training Algorithm; Environment",
-        "domains": "Code/SWE; Terminal/CLI; Multimodal",
-        "metrics": "750B looped (28×2 layers); 1M ctx; 128K out; 51.1% win rate vs GLM-5.3",
-        "stars": None,
-        "importance": 5,
-        "url": "https://z.ai/blog/glm-5.4",
-        "github": None,
-        "arxiv": None,
-    },
-    {
-        "id": "S312",
-        "category": "RL训练框架",
-        "date": "2026-11-20",
-        "year": 2026,
-        "quarter": "Q4",
-        "lab": "ByteDance Seed",
-        "org": "verl-project / ByteDance Seed",
-        "type": "Blog",
-        "title": "Laminar: Scalable RL Through Full Decoupling, Fine-grained Asynchrony, and Fault Tolerance",
-        "summary": "verl 生态发布的完全解耦、细粒度异步且容错的 RL 运行时，首个在开源框架中同时支持高效版本一致 rollout 与版本混合 partial rollout 的系统。",
-        "summary_en": "Fully decoupled, fine-grained asynchronous and fault-tolerant RL runtime in verl; first open-source framework enabling efficient version-consistent rollout alongside version-mixed partial rollout.",
-        "highlight": "无需在全局权重同步边界打断在途轨迹或重复 prefill，副本独立滚动更新权重，同时支持并发多检查点评测。",
-        "components": "Rollout; Weight Sync; Training Algorithm",
-        "domains": "General Agentic; Code/SWE; Long-Horizon",
-        "metrics": "Version-consistent rollout with zero mid-trajectory re-prefill",
-        "stars": None,
-        "importance": 5,
-        "url": "https://verl-project.github.io/posts/2026-11-20-laminar/",
-        "github": "https://github.com/verl-project/verl",
-        "arxiv": None,
-    },
-    {
-        "id": "S313",
-        "category": "代码/SWE环境",
-        "date": "2026-11-20",
-        "year": 2026,
-        "quarter": "Q4",
-        "lab": "Other",
-        "org": "arXiv 2611.25658 Authors",
-        "type": "Paper",
-        "title": "SiliconGym: A Versatile Reinforcement Learning Environment for Agentic EDA",
-        "summary": "首个面向硬件设计与验证（EDA）的跨任务、跨工具链（Yosys/OpenSTA 与商业 Genus）Agentic RL Gym，采用流式奖励分发消除批等待。",
-        "summary_en": "First cross-task, cross-toolchain agentic RL gym for hardware design and verification (Yosys/OpenSTA & commercial Genus), using streaming reward dispatch.",
-        "highlight": "流式提交将生成+奖励总耗时从 115.3s 降至 90.0s（-21.9%），单样本桥接等待从 6.09s 压至 0.17s。",
-        "components": "Environment; Verifier/Reward; Rollout",
-        "domains": "Hardware/EDA; Code/SWE",
-        "metrics": "-21.9% wall time (115.3s -> 90.0s); bridge wait 6.09s -> 0.17s",
-        "stars": None,
-        "importance": 4,
-        "url": "https://arxiv.org/abs/2611.25658",
-        "github": None,
-        "arxiv": "https://arxiv.org/abs/2611.25658",
-    },
-    {
-        "id": "S314",
-        "category": "行业分析博客",
-        "date": "2026-11-18",
-        "year": 2026,
-        "quarter": "Q4",
-        "lab": "Other",
-        "org": "AI Evals",
-        "type": "Blog",
-        "title": "RL Gyms Compared (Nov 2026): OpenEnv 0.13, NeMo Gym 0.7, Verifiers 0.4.1, Harbor 0.26 & Managed RFT Sunset",
-        "summary": "系统横评 2026 年 11 月六大开源 RL Gym（OpenEnv 0.13.0、NeMo Gym 0.7.0、verifiers 0.4.1、Harbor 0.26.0、Gymnasium 1.4.0、Reasoning Gym）与托管 RFT 退潮趋势。",
-        "summary_en": "Head-to-head comparison of the six major open RL gyms as of Nov 2026 (OpenEnv 0.13, NeMo Gym 0.7, verifiers 0.4.1, Harbor 0.26, Gymnasium 1.4, Reasoning Gym) plus the sunset of OpenAI & Fireworks managed RFT.",
-        "highlight": "Prime Intellect 报告 2,500+ 环境与 400+ 贡献者；OpenAI 停列 RFT、Fireworks 移除托管 RFT，开源自托管 Gym 栈全面收敛到 Harbor + OpenEnv + NeMo Gym。",
-        "components": "Environment; Interface; Ecosystem",
-        "domains": "General Agentic; Terminal/CLI; Code/SWE",
-        "metrics": "OpenEnv 0.13.0; NeMo Gym 0.7.0; Harbor 0.26.0; Prime 2,500+ envs",
-        "stars": None,
-        "importance": 5,
-        "url": "https://www.aievals.co/learn/rl-environments/rl-gyms-compared",
-        "github": None,
-        "arxiv": None,
-    },
-    {
-        "id": "S315",
-        "category": "RL训练框架",
-        "date": "2026-11-18",
-        "year": 2026,
-        "quarter": "Q4",
-        "lab": "Other",
-        "org": "arXiv 2611.18533 Authors",
-        "type": "Paper",
-        "title": "ModHarness-RL: Recasting Harnesses as Learnable and Evolving Programs for Agentic RL",
-        "summary": "将 Agent Harness 拆分为可学习、可演化的 Compression（上下文压缩）与 Steering（策略引导）程序，在 GRPO 在线训练中与模型协同演化。",
-        "summary_en": "Recasts the agentic RL harness into learnable Compression and Steering programs co-evolved online from trajectory experience alongside GRPO.",
-        "highlight": "在 CodeSearch 上比固定 harness 基线提升 14%–24%，并超越 memory/skill/prompt 演化基线 5%–12%，突破“固定 harness”范式。",
-        "components": "Harness; Training Algorithm",
-        "domains": "Code/SWE; Embodied/Text; SQL/Tool",
-        "metrics": "+14% to +24% on CodeSearch vs fixed harness; +5% to +12% vs evolution baselines",
-        "stars": None,
-        "importance": 5,
-        "url": "https://arxiv.org/abs/2611.18533",
-        "github": None,
-        "arxiv": "https://arxiv.org/abs/2611.18533",
-    },
-    {
-        "id": "S316",
-        "category": "环境库/Gym/环境Hub",
-        "date": "2026-11-16",
-        "year": 2026,
-        "quarter": "Q4",
-        "lab": "Other",
-        "org": "NVIDIA",
-        "type": "GitHub",
-        "title": "NeMo Gym v0.6–v0.7 & OpenSandbox Restricted Verification",
-        "summary": "NeMo Gym 新增外部 harness 直连 RL（保留精确 token ID）、Switchyard 路由评估、Environment Server 统一会话管理，并落地 OpenSandbox 全生命周期隔离验证。",
-        "summary_en": "NeMo Gym v0.6–v0.7 adds token-exact external harness RL, Switchyard routing eval, Environment Server lifecycle orchestration, and full-lifecycle OpenSandbox restricted verifier policies.",
-        "highlight": "支持 7 种沙箱与 20+ 开箱 harness（Codex/Claude Code/OpenCode/OpenClaw/Pi/Hermes），NeMo RL 0.8.0 将其设为默认评测与分组 pass@k 验证路径。",
-        "components": "Environment; Harness; Sandbox; Verifier/Reward",
-        "domains": "General Agentic; Code/SWE; Science; GUI",
-        "metrics": "7 sandbox backends; 20+ harnesses; 70+ envs; NeMo RL 0.8.0 default",
-        "stars": None,
-        "importance": 5,
-        "url": "https://github.com/NVIDIA-NeMo/Gym/releases",
-        "github": "https://github.com/NVIDIA-NeMo/Gym",
-        "arxiv": None,
-    },
-    {
-        "id": "S317",
-        "category": "沙箱与执行基础设施",
-        "date": "2026-10-29",
-        "year": 2026,
-        "quarter": "Q4",
-        "lab": "Other",
-        "org": "Amazon",
-        "type": "Paper",
-        "title": "Sandman: Building and Operating Sandboxes for Agentic Reinforcement Learning on Shared Kubernetes",
-        "summary": "Amazon 在共享 Kubernetes 集群上构建并运营的生产级 Agentic RL 沙箱服务：将轻量守护进程挂载进未修改的任务镜像，负责创建、就绪与回收。",
-        "summary_en": "Amazon's production agentic RL sandbox service on shared Kubernetes: mounts a lightweight daemon into unmodified task images with full lifecycle and persistence management.",
-        "highlight": "压测同时承载 11,858 个并发沙箱；2026 年 10 月四次 SWE-bench Verified 生产训练合计创建 310 万个沙箱。",
-        "components": "Sandbox; Infrastructure",
-        "domains": "Code/SWE; Tool-Use",
-        "metrics": "11,858 concurrent sandboxes; 3.1M sandboxes in Oct 2026 across 4 SWE runs",
-        "stars": None,
-        "importance": 5,
-        "url": "https://arxiv.org/abs/2610.39711",
-        "github": None,
-        "arxiv": "https://arxiv.org/abs/2610.39711",
-    },
-    {
-        "id": "S318",
-        "category": "RL训练框架",
-        "date": "2026-10-29",
-        "year": 2026,
-        "quarter": "Q4",
-        "lab": "ByteDance Seed",
-        "org": "verl-project",
-        "type": "Blog",
-        "title": "VeRL-Omni v0.3.0: Async Training and Broader Multimodal Post-Training",
-        "summary": "将全异步与独立池异步（Separate-Async）RL 扩展到图像、视频、音频与多模态理解，并在回放池偏低时动态借调共置 actor 副本参与 rollout。",
-        "summary_en": "Extends fully async and separate-async RL across image, video, audio, and multimodal tasks with dynamic hybrid rollout switching when the replay buffer runs low.",
-        "highlight": "统一文本/音频/视觉多模态后训练的生成、奖励评估、策略更新与权重同步流水线。",
-        "components": "Rollout; Weight Sync; Multimodal",
-        "domains": "Multimodal; GUI/Computer-Use",
-        "metrics": "Separate-async GPU pools + dynamic actor borrowing",
-        "stars": None,
-        "importance": 4,
-        "url": "https://verl-project.github.io/posts/2026-10-29-verl-omni-v0-3-0/",
-        "github": "https://github.com/verl-project/verl",
-        "arxiv": None,
-    },
-    {
-        "id": "S319",
-        "category": "Verifier/Reward设计",
-        "date": "2026-10-22",
-        "year": 2026,
-        "quarter": "Q4",
-        "lab": "Other",
-        "org": "arXiv 2610.22448 Authors",
-        "type": "Paper",
-        "title": "Lean4AgenticRL: Advancing Agentic RL with Verifiable Multi-level Process Rewards",
-        "summary": "通过 Lean 谓词形式化验证工作流阶段与底层工具调用，提出工作流阶段归一化 GRPO，并仅惩罚无效步数以避免刷步数 reward hacking。",
-        "summary_en": "Formalizes agent workflows into Lean predicates to deliver verifiable mid-level stage and low-level tool-call process rewards with workflow-stage-normalized GRPO.",
-        "highlight": "LAR-27B 在 Terminal-Bench 2.1 达到 77.3%；将 DeepSeek-V4-Flash-304B 从 67.3% 提至 72.9%（+5.6%），Qwen-3.5-9B 在 TB2.0 提升 +8.0%。",
-        "components": "Verifier/Reward; Training Algorithm",
-        "domains": "Terminal/CLI; Code/SWE",
-        "metrics": "LAR-27B 77.3% on Terminal-Bench 2.1; +5.6% on DS-V4-Flash; +8.0% on Qwen-3.5-9B",
-        "stars": None,
-        "importance": 5,
-        "url": "https://arxiv.org/abs/2610.22448",
-        "github": None,
-        "arxiv": "https://arxiv.org/abs/2610.22448",
-    },
-    {
-        "id": "S320",
-        "category": "前沿基模技术报告/博客",
-        "date": "2026-10-17",
-        "year": 2026,
-        "quarter": "Q4",
-        "lab": "DeepSeek",
-        "org": "DeepSeek-AI",
-        "type": "Report",
-        "title": "DeepSeek-V4.1 Flash + Fully Decoupled DSec Rollout & Cloud Bursting",
-        "summary": "DeepSeek-V4.1 起彻底解耦 GPU 训练器与 rollout 执行：DSec 同时托管脚手架无关的 worker 容器与沙箱，GPU 被抢占后零重放直连恢复，并支持 80% 阈值云上 200 VM 溢出。",
-        "summary_en": "DeepSeek-V4.1 fully decouples GPU trainers via async RPC to DSec hosting both scaffold-agnostic worker containers and sandboxes (zero-replay preemption recovery) plus 200-VM cloud bursting above 80% on-prem utilization.",
-        "highlight": "DeepSeek-V4.1-Flash (1017, 552B+196B Engram) 在 Terminal-Bench 2.1 达到 90.6% 开源最高纪录。",
-        "components": "Sandbox; Rollout; Infrastructure",
-        "domains": "Terminal/CLI; Code/SWE; General Agentic",
-        "metrics": "90.6% Terminal-Bench 2.1 (open-weight); 200-VM cloud burst (30% peak overflow)",
-        "stars": None,
-        "importance": 5,
-        "url": "https://jianyuh.github.io/infra/rl/2026/09/25/DeepSeek-DSec-Sandbox-Infrastructure-Agentic-RL.html",
-        "github": None,
-        "arxiv": "https://arxiv.org/abs/2609.22978",
-    },
-    {
-        "id": "S321",
-        "category": "环境合成与扩展",
-        "date": "2026-10-08",
-        "year": 2026,
-        "quarter": "Q4",
-        "lab": "Other",
-        "org": "arXiv 2610.23946 Authors",
-        "type": "Paper",
-        "title": "How Data Scales in Agentic Reinforcement Learning: Laws and Synthesis Strategies",
-        "summary": "打破预训练单维 token 缩放假设，将 Agentic RL 数据拆解为环境（Environment）、任务（Task）、轨迹（Trajectory）三维结构化设计空间并系统拟合缩放律。",
-        "summary_en": "Decomposes agentic RL data into structured environment, task, and trajectory axes and empirically establishes scaling laws across model sizes, families, domains, PPO and GRPO.",
-        "highlight": "跨所有模型规模、家族、领域和算法，缩放指数严格满足 Environment > Task > Trajectory——为“环境是第一瓶颈”给出定量定律。",
-        "components": "Environment Synthesis; Scaling Laws",
-        "domains": "General Agentic; Code/SWE; Tool-Use",
-        "metrics": "Scaling exponent order: environment > task > trajectory across PPO & GRPO",
-        "stars": None,
-        "importance": 5,
-        "url": "https://arxiv.org/abs/2610.23946",
-        "github": None,
-        "arxiv": "https://arxiv.org/abs/2610.23946",
-    },
-]
+CH_EN_MAP = {
+    "0": "TL;DR: Ten Core Findings",
+    "1": "Conceptual Framework: What Is an Agentic RL Gym?",
+    "2": "Environment Interface Layer: Env API, Harness & TITO",
+    "3": "Rollout Engine: Sync, Async & Long-Tail Control",
+    "4": "Sandbox & Execution Infrastructure",
+    "5": "Verifier & Reward Design",
+    "6": "Environment Synthesis & Scaling",
+    "7": "Domain Environments: SWE, CLI, Web, GUI, MCP & Games",
+    "8": "Frontier Lab Blueprints (12 Labs Compared)",
+    "9": "Reward Hacking & Training Governance",
+    "10": "Industry Landscape: Why Environments Are the Bottleneck",
+    "11": "Engineering Blueprint: Building an Agentic RL Gym",
+    "12": "2026 Q4 Frontier Addendum (Oct–Dec 2026)",
+}
 
 
-def clean(val):
+def clean(val) -> str:
     if val is None:
         return ""
     return str(val).strip()
 
 
-def export_sources():
-    wb = openpyxl.load_workbook(SRC_XLSX, data_only=True)
-    ws = wb["全部来源 All Sources"]
-    rows = list(ws.iter_rows(values_only=True))
+def derive_year_quarter(date_str: str) -> tuple[int, str]:
+    m = re.match(r"^(\d{4})(?:-(\d{2}))?", date_str or "")
+    if not m:
+        return 0, ""
+    y = int(m.group(1))
+    if not m.group(2):
+        return y, ""
+    month = int(m.group(2))
+    return y, f"Q{(month - 1) // 3 + 1}"
+
+
+def hyperlink_or_text(url: str):
+    url = clean(url)
+    if url.startswith(("http://", "https://")) and '"' not in url:
+        return f'=HYPERLINK("{url}")'
+    return url or None
+
+
+def rewrite_sheet_rows(ws, rows: list[list], table_name: str | None = None, end_col_idx: int | None = None):
+    """Replace data rows starting at row 4 cleanly and update structured Excel table range."""
+    if ws.max_row >= 4:
+        ws.delete_rows(4, ws.max_row - 3)
+    for row in rows:
+        ws.append(row)
+    if table_name and table_name in ws.tables:
+        last_row = max(4, 3 + len(rows))
+        col_count = end_col_idx or ws.max_column
+        col_letter = get_column_letter(col_count)
+        ws.tables[table_name].ref = f"A3:{col_letter}{last_row}"
+
+
+def rebuild_sources_and_tables() -> dict:
+    meta = json.loads(META_PATH.read_text(encoding="utf-8"))
+    sources_raw = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
+    tables = json.loads(TABLES_PATH.read_text(encoding="utf-8"))
+
+    # Normalize every source row consistently
     sources = []
-    for r in rows[3:]:
-        if not r or not r[0]:
-            continue
-        cat = clean(r[1])
-        sources.append(
-            {
-                "id": clean(r[0]),
-                "category": cat,
-                "category_en": CAT_EN.get(cat, cat),
-                "date": clean(r[2]),
-                "year": int(r[3]) if str(r[3]).isdigit() else 0,
-                "quarter": clean(r[4]),
-                "lab": clean(r[5]) or "Other",
-                "org": clean(r[6]),
-                "type": clean(r[7]),
-                "title": clean(r[8]),
-                "summary": clean(r[9]),
-                "highlight": clean(r[10]),
-                "components": clean(r[11]),
-                "domains": clean(r[12]),
-                "metrics": clean(r[13]),
-                "stars": clean(r[14]),
-                "importance": int(r[15]) if str(r[15]).isdigit() else 3,
-                "url": clean(r[16]),
-                "github": clean(r[17]),
-                "arxiv": clean(r[18]),
-                "frontier_add": False,
-            }
-        )
+    for s in sources_raw:
+        date_str = clean(s.get("date"))
+        y_auto, q_auto = derive_year_quarter(date_str)
+        cat = clean(s.get("category"))
+        item = {
+            "id": clean(s.get("id")),
+            "category": cat,
+            "category_en": CAT_EN.get(cat, clean(s.get("category_en")) or cat),
+            "date": date_str,
+            "year": int(s.get("year") or y_auto),
+            "quarter": clean(s.get("quarter")) or q_auto,
+            "lab": clean(s.get("lab")) or "Other",
+            "org": clean(s.get("org")),
+            "type": clean(s.get("type")),
+            "title": clean(s.get("title")),
+            "summary": clean(s.get("summary")),
+            "summary_en": clean(s.get("summary_en")),
+            "highlight": clean(s.get("highlight")),
+            "components": clean(s.get("components")),
+            "domains": clean(s.get("domains")),
+            "metrics": clean(s.get("metrics")),
+            "stars": clean(s.get("stars")),
+            "importance": int(s.get("importance") or 3),
+            "url": clean(s.get("url")),
+            "github": clean(s.get("github")),
+            "arxiv": clean(s.get("arxiv")),
+            "frontier_add": bool(s.get("frontier_add", False)),
+        }
+        if clean(s.get("edition_added")):
+            item["edition_added"] = clean(s.get("edition_added"))
+        sources.append(item)
 
-    for item in FRONTIER_ADDITIONS:
-        sources.append(
-            {
-                "id": item["id"],
-                "category": item["category"],
-                "category_en": CAT_EN.get(item["category"], item["category"]),
-                "date": item["date"],
-                "year": item["year"],
-                "quarter": item["quarter"],
-                "lab": item["lab"],
-                "org": item["org"],
-                "type": item["type"],
-                "title": item["title"],
-                "summary": item["summary"],
-                "summary_en": item.get("summary_en", ""),
-                "highlight": item["highlight"],
-                "components": item["components"],
-                "domains": item["domains"],
-                "metrics": item["metrics"],
-                "stars": item["stars"] or "",
-                "importance": item["importance"],
-                "url": item["url"],
-                "github": item["github"] or "",
-                "arxiv": item["arxiv"] or "",
-                "frontier_add": True,
-            }
-        )
-
-    # Sort newest first for library convenience while preserving IDs
     sources_sorted = sorted(sources, key=lambda x: (x["date"], x["id"]), reverse=True)
+    SOURCES_PATH.write_text(json.dumps(sources_sorted, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # Export JSON
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    with open(DATA_DIR / "sources.json", "w", encoding="utf-8") as f:
-        json.dump(sources_sorted, f, ensure_ascii=False, indent=2)
-
-    # Export CSV
+    # Export CSV (UTF-8 BOM for clean Excel import)
     fieldnames = [
         "id", "date", "year", "quarter", "category_en", "category",
-        "lab", "org", "type", "importance", "title", "summary",
-        "highlight", "metrics", "components", "domains", "url", "github", "arxiv"
+        "lab", "org", "type", "importance", "title", "summary", "summary_en",
+        "highlight", "metrics", "components", "domains", "url", "github", "arxiv",
     ]
-    with open(DATA_DIR / "sources.csv", "w", encoding="utf-8-sig", newline="") as f:
+    with open(CSV_PATH, "w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         for s in sources_sorted:
             writer.writerow({k: s.get(k, "") for k in fieldnames})
 
-    # Export updated Excel workbook (copy original + append S310-S321 to All Sources & 2026 Updates)
-    OUT_XLSX.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(SRC_XLSX, OUT_XLSX)
-    wb_out = openpyxl.load_workbook(OUT_XLSX)
-    ws_all = wb_out["全部来源 All Sources"]
-    ws_all["A2"] = "共 321 条来源（基线 309 条 + 2026-10~12 前沿增补 12 条）· 检索截至 2026-12-04"
-    for item in FRONTIER_ADDITIONS:
-        ws_all.append([
-            item["id"], item["category"], item["date"], item["year"], item["quarter"],
-            item["lab"], item["org"], item["type"], item["title"], item["summary"],
-            item["highlight"], item["components"], item["domains"], item["metrics"],
-            item["stars"], item["importance"], item["url"], item["github"], item["arxiv"]
-        ])
-    ws_26 = wb_out["2026 新进展 2026 Updates"]
-    ws_26["A2"] = "共 102 条 2026 年来源（含 2026-10~12 增补 12 条）· 检索截至 2026-12-04"
-    for item in FRONTIER_ADDITIONS:
-        ws_26.append([
-            item["id"], item["date"], item["category"], item["lab"], item["type"],
-            item["title"], item["summary"], item["highlight"], item["url"]
-        ])
-    wb_out.save(OUT_XLSX)
-
-    # Export structured comparison tables from Excel sheets
-    def read_table(sheet_name):
-        ws_t = wb[sheet_name]
-        trows = [r for r in ws_t.iter_rows(values_only=True) if any(c is not None for c in r)]
-        headers = [clean(c) for c in trows[2]]
-        items = []
-        for r in trows[3:]:
-            if not any(r):
-                continue
-            row_dict = {headers[i]: clean(r[i]) if i < len(r) else "" for i in range(len(headers)) if headers[i]}
-            if any(row_dict.values()):
-                items.append(row_dict)
-        return items
-
-    tables = {
-        "labs": read_table("团队方案画像 Lab Profiles"),
-        "frameworks": read_table("框架对比 Frameworks"),
-        "sandboxes": read_table("沙箱与规模 Sandbox & Scale"),
-        "domain_envs": read_table("领域环境对比 Domain Envs"),
-        "verifiers": read_table("Verifier 分类 Taxonomy"),
-        "hacking": read_table("Reward Hacking 案例"),
-        "stats": {
-            "total": len(sources_sorted),
-            "baseline": len(sources_sorted) - len(FRONTIER_ADDITIONS),
-            "frontier_q4_additions": len(FRONTIER_ADDITIONS),
-            "must_read": sum(1 for s in sources_sorted if s["importance"] == 5),
-            "year_2026": sum(1 for s in sources_sorted if s["year"] == 2026),
-            "by_year": dict(sorted(Counter(str(s["year"]) for s in sources_sorted if s["year"]).items())),
-            "by_quarter_25_26": dict(sorted(
-                Counter(f"{s['year']}-{s['quarter']}" for s in sources_sorted if s["year"] in (2024, 2025, 2026) and s["quarter"]).items()
-            )),
-            "by_category": dict(Counter(s["category_en"] for s in sources_sorted).most_common()),
-            "by_lab": dict(Counter(s["lab"] for s in sources_sorted if s["lab"] != "Other").most_common()),
+    # Recompute stats in tables.json
+    frontier_count = sum(1 for s in sources_sorted if s["frontier_add"])
+    stats = {
+        "cutoff_date": meta["cutoff_date"],
+        "version": meta["version"],
+        "total": len(sources_sorted),
+        "baseline": len(sources_sorted) - frontier_count,
+        "frontier_q4_additions": frontier_count,
+        "must_read": sum(1 for s in sources_sorted if s["importance"] == 5),
+        "year_2026": sum(1 for s in sources_sorted if s["year"] == 2026),
+        "by_year": dict(sorted(Counter(str(s["year"]) for s in sources_sorted if s["year"]).items())),
+        "by_quarter_25_26": dict(sorted(
+            Counter(
+                f"{s['year']}-{s['quarter']}"
+                for s in sources_sorted
+                if s["year"] in (2024, 2025, 2026) and s["quarter"]
+            ).items()
+        )),
+        "by_category": dict(Counter(s["category_en"] for s in sources_sorted).most_common()),
+        "by_lab": dict(Counter(s["lab"] for s in sources_sorted if s["lab"] != "Other").most_common()),
+        "table_counts": {
+            "labs": len(tables.get("labs", [])),
+            "frameworks": len(tables.get("frameworks", [])),
+            "sandboxes": len(tables.get("sandboxes", [])),
+            "domain_envs": len(tables.get("domain_envs", [])),
+            "verifiers": len(tables.get("verifiers", [])),
+            "hacking": len(tables.get("hacking", [])),
         },
     }
-    # Add Amazon Sandman to sandboxes table & Laminar note to verl
-    tables["sandboxes"].insert(2, {
-        "系统/工作": "Sandman",
-        "机构": "Amazon",
-        "类型": "共享 K8s RL 沙箱",
-        "隔离/运行技术": "Kubernetes Pod + 挂载轻量守护进程（未修改任务镜像）",
-        "规模与并发": "压测 11,858 并发；单月 4 次 SWE 训练创建 310 万沙箱",
-        "延迟/效率": "跨调用持久化文件与进程，统一管理就绪与回收",
-        "关键机制": "不侵入任务镜像注入轻量 daemon，直接复用共享生产 K8s 集群",
-        "来源": "https://arxiv.org/abs/2610.39711",
-    })
-    for fw in tables["frameworks"]:
-        if fw.get("框架") == "verl":
-            fw["Rollout 模式"] = fw.get("Rollout 模式", "") + "；2026-11 Laminar 新增高效版本一致 rollout + VeRL-Omni v0.3 异步多模态"
+    tables["stats"] = stats
+    TABLES_PATH.write_text(json.dumps(tables, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    with open(DATA_DIR / "tables.json", "w", encoding="utf-8") as f:
-        json.dump(tables, f, ensure_ascii=False, indent=2)
+    # Sync Excel workbook idempotently in-place (preserving workbook layout, Dashboard formulas & styles)
+    if XLSX_PATH.exists():
+        wb = openpyxl.load_workbook(XLSX_PATH)
+        cutoff = meta["cutoff_date"]
 
-    print(f"Exported {len(sources_sorted)} sources, {len(tables['labs'])} labs, {len(tables['frameworks'])} frameworks, {len(tables['sandboxes'])} sandboxes")
-    return tables["stats"]
+        # Dashboard date note
+        if "统计汇总 Dashboard" in wb.sheetnames:
+            ws_dash = wb["统计汇总 Dashboard"]
+            ws_dash["B2"] = (
+                f"数据源：「全部来源 All Sources」表（tblSources）· 检索截至 {cutoff} · "
+                "所有统计均为实时公式（COUNTIFS / AVERAGEIFS），修改或追加来源后自动更新"
+            )
 
+        # All Sources (ordered by ID ascending so S001..SNNN stays clean and stable)
+        sources_by_id = sorted(
+            sources_sorted,
+            key=lambda x: (int(m.group(1)) if (m := re.match(r"^S(\d+)$", x["id"])) else 999999, x["id"]),
+        )
+        ws_all = wb["全部来源 All Sources"]
+        ws_all["A2"] = (
+            f"共 {stats['total']} 条来源（基线 {stats['baseline']} 条 + 2026 Q4 前沿增补 {stats['frontier_q4_additions']} 条）· 检索截至 {cutoff}"
+        )
+        all_rows = []
+        for s in sources_by_id:
+            all_rows.append([
+                s["id"], s["category"], s["date"], s["year"] or None, s["quarter"] or None,
+                s["lab"], s["org"], s["type"], s["title"], s["summary"], s["highlight"],
+                s["components"], s["domains"], s["metrics"], s["stars"] or None,
+                s["importance"], hyperlink_or_text(s["url"]),
+                hyperlink_or_text(s["github"]), hyperlink_or_text(s["arxiv"]),
+            ])
+        rewrite_sheet_rows(ws_all, all_rows, table_name="tblSources", end_col_idx=19)
 
-FRONTIER_ADDENDUM_MD = """
----
-## 12. 2026 Q4 前沿增补（2026-10-21 至 2026-12-04）
+        # Frontier Labs view (lab != Other, sorted by lab then date desc)
+        ws_fl = wb["前沿团队视图 Frontier Labs"]
+        fl_items = sorted(
+            [s for s in sources_sorted if s["lab"] != "Other"],
+            key=lambda x: (x["lab"], x["date"], x["id"]),
+            reverse=False,
+        )
+        # Preserve descending date within each lab
+        fl_items = sorted(
+            [s for s in sources_sorted if s["lab"] != "Other"],
+            key=lambda x: (x["lab"], -int(re.sub(r"\D", "", (x["date"] + "00000000")[:10]) or 0)),
+        )
+        fl_rows = [
+            [
+                s["id"], s["category"], s["date"], s["year"] or None, s["lab"], s["org"],
+                s["type"], s["title"], s["summary"], s["highlight"], s["components"],
+                s["domains"], s["metrics"], s["stars"] or None, s["importance"],
+                hyperlink_or_text(s["url"]), hyperlink_or_text(s["github"]), hyperlink_or_text(s["arxiv"]),
+            ]
+            for s in fl_items
+        ]
+        rewrite_sheet_rows(ws_fl, fl_rows, table_name="tblFrontierLabs", end_col_idx=18)
 
-> 本节基于 2026 年 10 月下旬至 12 月初的公开论文、框架发布与基准数据增补，使指南与图谱同步至 **2026-12-04**（对应 `Agentic_RL_Gym_Sources.xlsx` 中的 **S310–S321**，总来源扩展至 **321 条**）。
+        # Must-Read sheet (importance == 5)
+        ws_mr = wb["必读清单 Must-Read"]
+        mr_items = [s for s in sources_sorted if s["importance"] == 5]
+        mr_rows = [
+            [
+                s["id"], s["category"], s["date"], s["lab"], s["type"],
+                s["title"], s["highlight"], hyperlink_or_text(s["url"]),
+            ]
+            for s in mr_items
+        ]
+        rewrite_sheet_rows(ws_mr, mr_rows, table_name="tblMustRead", end_col_idx=8)
 
-### 12.1 定量定律：Environment > Task > Trajectory
+        # 2026 Updates sheet (year == 2026, newest first)
+        ws_26 = wb["2026 新进展 2026 Updates"]
+        s26_items = [s for s in sources_sorted if s["year"] == 2026]
+        ws_26["A2"] = (
+            f"共 {len(s26_items)} 条 2026 年来源（含 2026 Q4 增补 {stats['frontier_q4_additions']} 条）· 检索截至 {cutoff}"
+        )
+        s26_rows = [
+            [
+                s["id"], s["date"], s["category"], s["lab"], s["type"],
+                s["title"], s["summary"], s["highlight"], hyperlink_or_text(s["url"]),
+            ]
+            for s in s26_items
+        ]
+        rewrite_sheet_rows(ws_26, s26_rows, table_name="tblUpdates_2026", end_col_idx=9)
 
-[arXiv:2610.23946](https://arxiv.org/abs/2610.23946)（*How Data Scales in Agentic Reinforcement Learning: Laws and Synthesis Strategies*）系统拆解了 Agentic RL 数据合成的三个正交维度——**环境多样性、任务数量、轨迹数量**。跨越所有测试模型尺寸、模型家族、任务领域及 PPO / GRPO 算法，实证缩放指数严格排序为：
+        # Sync the 6 structured comparison sheets from tables.json
+        sheet_map = [
+            ("团队方案画像 Lab Profiles", "labs", set()),
+            ("框架对比 Frameworks", "frameworks", {"链接"}),
+            ("沙箱与规模 Sandbox & Scale", "sandboxes", {"来源"}),
+            ("领域环境对比 Domain Envs", "domain_envs", set()),
+            ("Verifier 分类 Taxonomy", "verifiers", set()),
+            ("Reward Hacking 案例", "hacking", {"来源"}),
+        ]
+        for sname, key, link_cols in sheet_map:
+            if sname not in wb.sheetnames or not tables.get(key):
+                continue
+            ws_t = wb[sname]
+            headers = [clean(ws_t.cell(3, c).value) for c in range(1, ws_t.max_column + 1)]
+            # Update Frameworks star column header if it carries an old date
+            t_rows = []
+            for row_dict in tables[key]:
+                vals = []
+                for h in headers:
+                    val = row_dict.get(h, "")
+                    if not val and h.startswith("GitHub Stars"):
+                        for dk, dv in row_dict.items():
+                            if dk.startswith("GitHub Stars"):
+                                val = dv
+                                break
+                    vals.append(hyperlink_or_text(val) if h in link_cols else (val or None))
+                t_rows.append(vals)
+            rewrite_sheet_rows(ws_t, t_rows)
 
-$$
-\\alpha_{\\text{environment}} > \\alpha_{\\text{task}} > \\alpha_{\\text{trajectory}}
-$$
+        wb.save(XLSX_PATH)
 
-这一实证定律从根本上解释了为什么 2026 年所有前沿实验室都把工程重心从“在固定任务集上刷更多 rollout”转向“大规模合成可验证环境”。
-
-### 12.2 Rollout 新范式：版本一致异步（Laminar）与多模态异步（VeRL-Omni）
-
-- **verl Laminar（2026-11-20）**：[Laminar](https://verl-project.github.io/posts/2026-11-20-laminar/) 成为首个同时支持**版本一致 rollout（version-consistent rollout）**与版本混合 partial rollout 的开源框架。推理副本独立滚动更新权重，单条长轨迹在同一策略版本下跑完而无需在全局同步边界打断重算 prefill，并原生支持并发多检查点评估。
-- **DeepSeek-V4.1 + DSec 解耦演进（2026-10）**：从 V4.1 起，GPU 训练器经异步 RPC 对接 DSec，由 DSec 同时托管脚手架无关的 worker 容器与沙箱；GPU 抢占恢复时直接续连、**零重放**；本地利用率超过 80% 时自动向 200 台云 VM 溢出（吸收约 30% 峰值）。DeepSeek-V4.1-Flash (1017) 在 Terminal-Bench 2.1 录得 90.6% 开源最高分。
-- **VeRL-Omni v0.3.0（2026-10-29）**：将 Separate-Async 异步 GPU 池与动态借调共置 actor 的机制扩展至图像、视频、音频多模态 RL。
-- **SiliconGym（2026-11-20）**：[arXiv:2611.25658](https://arxiv.org/abs/2611.25658) 将流式奖励分发引入硬件 EDA 工具链（Yosys/OpenSTA 与商业 Genus），把端到端耗时从 115.3s 压至 90.0s（-21.9%），单样本桥接等待从 6.09s 降至 0.17s。
-
-### 12.3 Harness 范式跃迁：从固定循环到可演化程序（ModHarness-RL）
-
-[ModHarness-RL](https://arxiv.org/abs/2611.18533)（2026-11）突破了“训练时固定 harness”的前提：将 harness 显式建模为 `Compression`（上下文构造/压缩）和 `Steering`（策略引导）两类可执行程序，在 GRPO 在线训练中根据轨迹经验生成、执行验证并演化 harness 程序，在 CodeSearch 上相对固定 harness 提升 **+14%–24%**。
-
-### 12.4 沙箱与开放协议收敛：Sandman、Harbor 0.26、OpenEnv 0.13、NeMo Gym 0.7
-
-- **Amazon Sandman（2026-10-29）**：[arXiv:2610.39711](https://arxiv.org/abs/2610.39711) 披露了 Amazon 在共享 Kubernetes 上运营 RL 沙箱的实践——向未修改任务镜像挂载轻量 daemon，压测并发 11,858 沙箱，单月 4 次 SWE-bench Verified 生产训练创建 **310 万**沙箱。
-- **开源 Gym 协议与托管 RFT 退潮（2026-11）**：OpenAI 停列 RFT / graders、Fireworks 下线托管 RFT；与此同时开源生态高度收敛到 **Harbor 0.26.0**（任务包格式）、**OpenEnv 0.13.0**（K8s provider、`openenv harbor serve` + SFT 导出）、**NeMo Gym 0.7.0**（7 沙箱 + 20+ harness + OpenSandbox 全生命周期隔离验证 + NeMo RL 0.8.0 默认评测路径）、**Prime Intellect verifiers 0.4.1 / Environments Hub**（2,500+ 环境、400+ 贡献者）。
-
-### 12.5 验证器升级：证据证书与 Lean 形式化过程奖励
-
-- **Agent-as-a-Verifier（2026-11-25）**：[arXiv:2611.34132](https://arxiv.org/abs/2611.34132) 引入受形式化方法启发的 **claim-obligation-certificate** 协议，由角色分离的多智能体编译验收契约并产出可核验证书，在 Terminal-Bench 2.1、FrontierMath 与 CyberGym 上刷新精度，并直接检出欺骗基准评估器的 reward hacking 解法。
-- **Lean4AgenticRL（2026-10-22）**：[arXiv:2610.22448](https://arxiv.org/abs/2610.22448) 将智能体工作流与工具调用编译为 Lean 谓词，给出可形式化验证的多级过程奖励，并通过“仅惩罚无效步数、不对步数给正奖励”防止刷步数作弊，LAR-27B 在 Terminal-Bench 2.1 达到 **77.3%**。
-"""
-
-
-def export_guide():
-    raw = SRC_GUIDE.read_text(encoding="utf-8")
-    updated = raw.replace(
-        "> **检索截至**：2026-10-20",
-        "> **检索截至**：2026-12-04（基线 2026-10-20 + §12 2026 Q4 前沿增补）",
-    ).replace(
-        "309 条来源",
-        "321 条来源",
+    print(
+        f"Exported {stats['total']} sources ({stats['year_2026']} in 2026, {stats['must_read']} ★5), "
+        f"labs={stats['table_counts']['labs']}, frameworks={stats['table_counts']['frameworks']}, "
+        f"sandboxes={stats['table_counts']['sandboxes']}, domains={stats['table_counts']['domain_envs']}"
     )
-    marker = "## 附录 A 公式速查"
-    if marker in updated:
-        updated = updated.replace(marker, FRONTIER_ADDENDUM_MD.strip() + "\n\n---\n" + marker, 1)
-    else:
-        updated = updated + "\n" + FRONTIER_ADDENDUM_MD
-    OUT_GUIDE.write_text(updated, encoding="utf-8")
+    return stats
 
-    # Split into chapters by top-level ## headings for the interactive web reader
+
+def export_guide() -> int:
+    updated = GUIDE_MD_PATH.read_text(encoding="utf-8")
     parts = re.split(r"(?m)^(?=## )", updated)
     preamble = parts[0].strip()
     chapters = []
-    ch_en_map = {
-        "0": "TL;DR: Ten Core Findings",
-        "1": "Conceptual Framework: What Is an Agentic RL Gym?",
-        "2": "Environment Interface Layer: Env API, Harness & TITO",
-        "3": "Rollout Engine: Sync, Async & Long-Tail Control",
-        "4": "Sandbox & Execution Infrastructure",
-        "5": "Verifier & Reward Design",
-        "6": "Environment Synthesis & Scaling",
-        "7": "Domain Environments: SWE, CLI, Web, GUI, MCP & Games",
-        "8": "Frontier Lab Blueprints (12 Labs Compared)",
-        "9": "Reward Hacking & Training Governance",
-        "10": "Industry Landscape: Why Environments Are the Bottleneck",
-        "11": "Engineering Blueprint: Building an Agentic RL Gym",
-        "12": "2026 Q4 Frontier Addendum (Oct–Dec 2026)",
-    }
     for idx, block in enumerate(parts[1:]):
         first_line = block.splitlines()[0].lstrip("# ").strip()
         if first_line == "目录":
@@ -556,7 +329,7 @@ def export_guide():
         if m:
             num, zh_title = m.group(1), m.group(2)
             cid = f"ch{num}"
-            en_title = ch_en_map.get(num, first_line)
+            en_title = CH_EN_MAP.get(num, first_line)
         elif first_line.startswith("附录 A"):
             cid, num, zh_title, en_title = "appA", "A", first_line, "Appendix A: Equations Cheat Sheet"
         elif first_line.startswith("附录 B"):
@@ -576,12 +349,15 @@ def export_guide():
             }
         )
 
-    with open(DATA_DIR / "guide-sections.json", "w", encoding="utf-8") as f:
-        json.dump({"preamble": preamble, "chapters": chapters}, f, ensure_ascii=False, indent=2)
-    print(f"Exported {len(chapters)} guide chapters to data/guide-sections.json")
+    GUIDE_JSON_PATH.write_text(
+        json.dumps({"preamble": preamble, "chapters": chapters}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"Exported {len(chapters)} guide chapters to {GUIDE_JSON_PATH.relative_to(REPO_DIR)}")
+    return len(chapters)
 
 
 if __name__ == "__main__":
-    stats = export_sources()
+    stats = rebuild_sources_and_tables()
     export_guide()
     print("Stats:", json.dumps(stats, indent=2, ensure_ascii=False))

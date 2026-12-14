@@ -24,7 +24,10 @@
 | **Inoculation Prompting** | 训练时把已知 hack 显式表述为“可接受”，以切断其向更广泛涌现失准的泛化（Anthropic 2025-11）。 |
 | **GRAFT** | 梯度路由适配器微调（Anthropic 2026-10）：监控器把被标记 hack 轨迹的梯度路由到独立的 FORGET 适配器，训练后删除。 |
 | **pass@k 与 pass^k** | `pass@k` 衡量 $k$ 次尝试至少成功一次的概率；`pass^k`（τ-bench）衡量 $k$ 次独立尝试**全部成功**的可靠性。 |
-| **WarmPool 与快照 Fork** | 预热沙箱池与 `<50 ms` 写时复制分叉，使 GRPO 同一题的 $G$ 条 rollout 复用一次环境初始化。 |
+| **Score Centering** | 利用采样器 top-k logprob 与重缩放尾部消除异步/陈旧样本带来的训推失配漂移项（verl v0.10.0、Miles v0.2.0）。 |
+| **Tree-MSA** | 面向稀疏注意力的块对齐前缀树打包训练系统（MiniMax, 2026-12），减少 `25%–83%` 训练 token 并在 1M 上下文提速 `1.4×–2.5×`。 |
+| **验证器易感性（Susceptibility）** | 模型在有偏 verifier 下继续 RL 崩塌至 reward hacking 的潜伏权重概率（精度相同模型可呈 `0%` vs `100%`；`arXiv:2612.10167`）。 |
+| **WarmPool 与快照 Fork** | 预热沙箱池、`1.0 ms` 暂停刷盘（OpenSandbox 1.3）、`<50 ms` 本地写时复制 fork（AgentENV）与 `40–90 ms` 跨节点 CXL fork（Yucca）。 |
 
 ## 核心公式速查
 

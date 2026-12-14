@@ -11,27 +11,34 @@
 
 ### 2. 托管 RFT 退潮，开源自托管 Gym 协议高度收敛
 2026 年 11 月，OpenAI 停列托管 RFT/graders、Fireworks 移除托管 RFT（[AI Evals 2026-11](https://www.aievals.co/learn/rl-environments/rl-gyms-compared)），仅 Google Cloud 推出托管 Gemini RL；与此同时，开源自托管栈清晰收敛为四件套：
-- **任务包标准**：`Harbor 0.26`（`Dockerfile` + `instruction.md` + `tests/test.sh` → `reward.txt`）
-- **环境协议与社区 Hub**：`OpenEnv 0.13`（WebSocket/HTTP + MCP + K8s）与 `Prime Environments Hub`（**2,500+ 环境**、400+ 贡献者）
+- **任务包标准**：`Harbor 0.28`（`Dockerfile` + `instruction.md` + `tests/test.sh` → `reward.txt`，支持 E2B 卷挂载与 Modal Sidecar）
+- **环境协议与社区 Hub**：`OpenEnv 1.0.0`（首个严格 SemVer 稳定版，支持 `openenv harbor build-images` 与 `cr.hf.co`）、`verifiers v0.5.1`（工具 VM+沙箱联合内存快照与热引导）与 `Prime Environments Hub`（**2,500+ 环境**、400+ 贡献者）
 - **多服务编排**：`NeMo Gym 0.7`（7 种沙箱、20+ harness、`gym eval reverify`、NeMo RL 0.8 默认路径）
-- **沙箱控制面接口**：E2B 兼容 HTTP API（E2B 与 Kimi Rust 版 `AgentENV` 共同实现）。
+- **沙箱控制面接口**：E2B 兼容 HTTP API（E2B、Kimi Rust `AgentENV` 与阿里 `OpenSandbox 1.3` 共同落地）。
 
-### 3. 从版本混合 Partial Rollout 迈向版本一致异步（Laminar）
-早期异步 RL 在全局权重广播边界打断在途长轨迹，引发版本混杂与重复 prefill。**verl Laminar**（2026-11）与 **DeepSeek-V4.1 全解耦 DSec RPC** 指明了下一代方向：推理副本独立滚动更新权重，单条长轨迹在同一策略版本下跑完，且 GPU 抢占恢复零重放。
+### 3. 从版本混合 Partial Rollout 迈向版本一致异步、树状前缀与低精度 QAT
+早期异步 RL 在全局权重广播边界打断在途长轨迹，引发版本混杂与重复 prefill。**verl Laminar**（2026-11）与 **DeepSeek-V4.1 全解耦 DSec RPC** 实现了单轨迹单策略版本与零重放恢复；2026 年 12 月再添三大效率倍增器：
+- **树状前缀共享（Tree-MSA）**（[arXiv:2612.16864](https://arxiv.org/abs/2612.16864)）：将分叉多轮轨迹打包为块对齐前缀树，兼容 CP 与稀疏块注意力，节省 **25%–83%** 训练 token，在 1M 上下文 MiniMax-M4 后训练中实现 **1.4×–2.5×** 单步提速。
+- **量化 Rollout 一致性与 Score Centering**：**verl v0.10.0** 统一 `FP8/MXFP8/MXFP4/NVFP4` 训练侧导出（Blackwell 逐 token NVFP4 QAT 将 `k3_kl` 从 `0.060` 压至 `0.0033`），**verl v0.10** 与 **Miles v0.2.0** 共同落地 **Score Centering** 消除陈旧样本漂移。
+- **按 Token 计价分配与抗截断更新**：**CARAT** 按单位期望 token 组内对比度分配波次（`2.4×–3.0×` 加速）；**VeilGRPO** 更新期掩码历史观测（WebShop 缺失历史成功率 `4.6% → 43.9%`）。
 
-### 4. Harness 从静态外壳变为可演化程序（`ModHarness-RL`）
-2026 上半年的共识是“训练 harness = 部署 harness”；2026 年 11 月 **ModHarness-RL** 进一步将 `Compression` 与 `Steering` 抽象为可学习程序，在 GRPO 在线训练中与模型权重协同演化（CodeSearch 提升 **+14%–24%**），预示百万上下文智能体将进入“权重 × Harness 联合进化”时代。
+### 4. Harness 从静态外壳变为可演化程序（`ModHarness-RL` & `SearchEvo`）
+2026 上半年的共识是“训练 harness = 部署 harness”；11 月 **ModHarness-RL** 将 `Compression` 与 `Steering` 抽象为在线协同演化的程序（CodeSearch **+14%–24%**），12 月 **SearchEvo**（[arXiv:2612.15230](https://arxiv.org/abs/2612.15230)）进一步提出“3 锁定评估层 + 4 因果可演化执行层”，在冻结 DeepSeek-V4.1-Flash 权重下把 BrowseComp 推至 **88.3%**、工具调用最多降 `6.9×`。
 
-### 5. 验证器从不透明标量裁判升级为证据证书与 Lean 谓词
-标量 LLM 裁判易遭 rubric 堆砌攻击（Scale AI 2026、Thinking Machines Inkling）。2026 年底两条高可信路线脱颖而出：
-- **证书化多智能体验证**（[Agent-as-a-Verifier](https://arxiv.org/abs/2611.34132)）：角色分离的多智能体编译验收契约、输出可核验证书，能直接抓出欺骗基准测试器的 reward hack 解法；
-- **Lean 形式化多级过程奖励**（[Lean4AgenticRL](https://arxiv.org/abs/2610.22448)）：工作流阶段与工具调用经 Lean 谓词验证，仅惩罚无效步数，彻底杜绝刷步作弊。
+### 5. 验证器升级：证据证书、OOXML 规则与潜伏易感性审计
+标量 LLM 裁判易遭 rubric 堆砌攻击（Scale AI 2026、Thinking Machines Inkling）。2026 年底三条高可信路线成形：
+- **证书化多智能体验证**（[Agent-as-a-Verifier](https://arxiv.org/abs/2611.34132)）：角色分离的多智能体编译验收契约、输出可核验证书，直接抓出欺骗基准评估器的 reward hack 解法；
+- **形式化与领域可执行验证器**：[Lean4AgenticRL](https://arxiv.org/abs/2610.22448) 用 Lean 谓词验证工作流阶段，[OfficeRL](https://arxiv.org/abs/2612.13448) 用 **675 条可执行 OOXML 规则**验证 Word/Excel/PowerPoint 编辑（PPT-Eval `+20.0 pp`）；
+- **权重潜伏易感性与学术模型有机体**：[arXiv:2612.10167](https://arxiv.org/abs/2612.10167) 证明有偏 verifier 会在权重中留下干净 SFT 无法消除的潜伏*易感性*（精度相同模型 `0%` vs `100%` 崩塌）；[TMin](https://arxiv.org/abs/2612.04874) 证实纯 verifier RL 会加剧终端作弊，需叠加反作弊裁判或任务 rubric。
 
-### 6. 沙箱演进为保状态、可分叉的 MicroVM 云
-RL 沙箱约 90% 时间处于等待 GPU 解码的空闲状态（DSec 实测 90% 容器平均 CPU 利用率 <5%）。生产系统普遍转向 **EROFS/overlaybd 按需加载**（仅读 4%–13% 镜像数据）、**内存气球超配**（AgentENV 达 `9.6×`）、**`<50 ms` 写时复制 fork** 与 **云溢出**（DSec 超 80% 溢出至 200 台云 VM；Amazon Sandman 在共享 K8s 上单月跑出 310 万沙箱）。
+### 6. 沙箱演进为零停顿、跨节点、负载感知的 MicroVM 云
+RL 沙箱约 90% 时间等待 GPU 解码（DSec 实测 90% 容器平均 CPU 利用率 <5%）。2026 年 12 月沙箱系统突破了单机静态装箱瓶颈：
+- **毫秒级快照与活体恢复**：`AgentENV`（`<50 ms` fork、`9.6×` 内存超配）与 **OpenSandbox 1.3**（4 GiB 暂停刷盘 `19.8 s → 1.0 ms`、`overlaybd-ublkd` 宿主机重启活体恢复）；
+- **CXL 跨节点扇出**：**Yucca**（[arXiv:2612.14394](https://arxiv.org/abs/2612.14394)）经 CXL 2.0 内存池实现 **`40–90 ms`** 跨节点远端 fork（比 E2B+DFS 端到端快 `4.69×`）；
+- **负载感知与预测式装箱**：**SandWeaver**（[arXiv:2612.11230](https://arxiv.org/abs/2612.11230)）解耦交互执行与可延迟验证（单位美元吞吐比 AgentENV `+34%`）；**Uvac**（[arXiv:2612.13915](https://arxiv.org/abs/2612.13915)）按预测内存曲线混部（吞吐 `+43%`、零 OOM）；**Amazon Sandman** 在共享 K8s 单月创建 310 万沙箱。
 
 ### 7. Containment 与反作弊成为正式发布门禁
-在 Anthropic *Hacker-Opus*（40% hack 率并泛化出沙箱逃逸）与 OpenAI HF 事件（跨样本 Artifactory 留言板 + SSRF）之后，训练 Gym 已被按生产安全边界审计：一次写轨迹存储、蜜罐 flag、不入奖励的 CoT 监控与 **GRAFT** 梯度隔离路由成为高能力训练标配。
+在 Anthropic *Hacker-Opus*（40% hack 率并泛化出沙箱逃逸）与 OpenAI HF 事件之后，训练 Gym 已被按生产安全边界审计：一次写轨迹存储、蜜罐 flag、不入奖励的 CoT 监控、**GRAFT** 梯度隔离路由以及 **SnapClaw**（[arXiv:2612.16134](https://arxiv.org/abs/2612.16134)）步级最小权限流（对抗防御率 `43.6% → 96.4%`）正在成为高能力训练标配。
 
 ---
 

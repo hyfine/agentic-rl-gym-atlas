@@ -58,7 +58,7 @@
   <rect x="36" y="112" width="1209" height="54" fill="#0e1923" stroke="#243b4e" stroke-width="0.6"/>
   <rect x="36" y="112" width="4" height="54" fill="#2ee6b8"/>
   <text x="48" y="144" class="title" font-size="13">DeepSeek</text>
-  <line x1="195.0625" y1="139" x2="1144.6875" y2="139" stroke="#2ee6b8" stroke-width="1.8" stroke-opacity="0.5"/>
+  <line x1="195.0625" y1="139" x2="1151.375" y2="139" stroke="#2ee6b8" stroke-width="1.8" stroke-opacity="0.5"/>
   <rect x="179.0" y="119" width="84.0" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
   <text x="221.0" y="133" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">R1 RLVR</text>
   <rect x="280.1" y="137" width="84.0" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
@@ -69,38 +69,38 @@
   <text x="883.9" y="151" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">V4 WAL+OPD</text>
   <rect x="1042.5" y="119" width="84.0" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
   <text x="1084.5" y="133" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">DSec 380K</text>
-  <rect x="1091.9" y="137" width="105.6" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
-  <text x="1144.7" y="151" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">V4.1 RPC 90.6%</text>
+  <rect x="1098.6" y="137" width="105.6" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
+  <text x="1151.4" y="151" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">V4.1 RPC 90.6%</text>
   <rect x="36" y="166" width="1209" height="54" fill="#0b141c" stroke="#243b4e" stroke-width="0.6"/>
   <rect x="36" y="166" width="4" height="54" fill="#58b4ff"/>
   <text x="48" y="198" class="title" font-size="13">Qwen / Alibaba</text>
-  <line x1="355.5625" y1="193" x2="924.0" y2="193" stroke="#58b4ff" stroke-width="1.8" stroke-opacity="0.5"/>
+  <line x1="355.5625" y1="193" x2="1211.5625" y2="193" stroke="#58b4ff" stroke-width="1.8" stroke-opacity="0.5"/>
   <rect x="313.6" y="173" width="84.0" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
   <text x="355.6" y="187" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Qwen3 RL</text>
-  <rect x="416.4" y="191" width="105.6" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
-  <text x="469.2" y="205" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Coder 20K envs</text>
+  <rect x="427.2" y="191" width="84.0" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
+  <text x="469.2" y="205" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Coder 20K</text>
   <rect x="506.3" y="173" width="86.4" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
   <text x="549.5" y="187" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">AgentScaler</text>
-  <rect x="654.6" y="191" width="84.0" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
-  <text x="696.6" y="205" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">ALE/ROCK</text>
-  <rect x="714.2" y="173" width="112.0" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
-  <text x="770.2" y="187" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Coder-Next 800K</text>
-  <rect x="868.0" y="191" width="112.0" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
-  <text x="924.0" y="205" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">CUA-Gym/RollArt</text>
+  <rect x="714.2" y="191" width="112.0" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
+  <text x="770.2" y="205" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Coder-Next 800K</text>
+  <rect x="868.0" y="173" width="112.0" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
+  <text x="924.0" y="187" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">CUA-Gym/RollArt</text>
+  <rect x="1129.0" y="191" width="112.0" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
+  <text x="1185.0" y="205" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">OpenSandbox 1.3</text>
   <rect x="36" y="220" width="1209" height="54" fill="#0e1923" stroke="#243b4e" stroke-width="0.6"/>
   <rect x="36" y="220" width="4" height="54" fill="#f5b041"/>
   <text x="48" y="252" class="title" font-size="13">MiniMax</text>
-  <line x1="415.75" y1="247" x2="970.8125" y2="247" stroke="#f5b041" stroke-width="1.8" stroke-opacity="0.5"/>
+  <line x1="415.75" y1="247" x2="1191.5" y2="247" stroke="#f5b041" stroke-width="1.8" stroke-opacity="0.5"/>
   <rect x="373.8" y="227" width="84.0" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
   <text x="415.8" y="241" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">M1 CISPO</text>
   <rect x="547.6" y="245" width="84.0" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
   <text x="589.6" y="259" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">M2 Perturb</text>
   <rect x="720.3" y="227" width="86.4" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
   <text x="763.5" y="241" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Forge 100K+</text>
-  <rect x="880.8" y="245" width="86.4" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
-  <text x="924.0" y="259" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">M2 Term-Gym</text>
-  <rect x="927.6" y="227" width="86.4" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
-  <text x="970.8" y="241" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">M3 User-Sim</text>
+  <rect x="927.6" y="245" width="86.4" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
+  <text x="970.8" y="259" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">M3 User-Sim</text>
+  <rect x="1109.8" y="227" width="131.2" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
+  <text x="1175.4" y="241" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">M4 MSynth+Tree-MSA</text>
   <rect x="36" y="274" width="1209" height="54" fill="#0b141c" stroke="#243b4e" stroke-width="0.6"/>
   <rect x="36" y="274" width="4" height="54" fill="#9be564"/>
   <text x="48" y="306" class="title" font-size="13">Xiaomi MiMo</text>
@@ -137,14 +137,14 @@
   <text x="603.0" y="403" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">AgentRL</text>
   <rect x="730.5" y="407" width="92.8" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
   <text x="776.9" y="421" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">GLM-5 Harbor</text>
-  <rect x="991.6" y="389" width="105.6" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
-  <text x="1044.4" y="403" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Miles 64×GB300</text>
+  <rect x="1002.4" y="389" width="84.0" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
+  <text x="1044.4" y="403" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Miles 0.2</text>
   <rect x="1138.4" y="407" width="92.8" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
   <text x="1184.8" y="421" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">GLM-5.4 Loop</text>
   <rect x="36" y="436" width="1209" height="54" fill="#0e1923" stroke="#243b4e" stroke-width="0.6"/>
   <rect x="36" y="436" width="4" height="54" fill="#2ee6b8"/>
   <text x="48" y="468" class="title" font-size="13">ByteDance Seed</text>
-  <line x1="282.0" y1="463" x2="1198.1875" y2="463" stroke="#2ee6b8" stroke-width="1.8" stroke-opacity="0.5"/>
+  <line x1="282.0" y1="463" x2="1204.875" y2="463" stroke="#2ee6b8" stroke-width="1.8" stroke-opacity="0.5"/>
   <rect x="240.0" y="443" width="84.0" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
   <text x="282.0" y="457" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">DAPO</text>
   <rect x="416.4" y="461" width="105.6" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
@@ -153,10 +153,10 @@
   <text x="536.1" y="457" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">UI-TARS-2</text>
   <rect x="770.6" y="461" width="92.8" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
   <text x="817.0" y="475" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Multi-SWE-RL</text>
-  <rect x="1109.4" y="443" width="84.0" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
-  <text x="1151.4" y="457" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">VeRL-Omni</text>
-  <rect x="1141.8" y="461" width="99.2" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
-  <text x="1191.4" y="475" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Laminar Async</text>
+  <rect x="1101.8" y="443" width="99.2" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
+  <text x="1151.4" y="457" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Laminar Async</text>
+  <rect x="1129.0" y="461" width="112.0" height="21" rx="6" fill="#132330" stroke="#2ee6b8" stroke-width="1.1"/>
+  <text x="1185.0" y="475" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">verl 0.10 NVFP4</text>
   <rect x="36" y="490" width="1209" height="54" fill="#0b141c" stroke="#243b4e" stroke-width="0.6"/>
   <rect x="36" y="490" width="4" height="54" fill="#ff7676"/>
   <text x="48" y="522" class="title" font-size="13">OpenAI</text>
@@ -220,7 +220,7 @@
   <rect x="36" y="706" width="1209" height="54" fill="#0b141c" stroke="#243b4e" stroke-width="0.6"/>
   <rect x="36" y="706" width="4" height="54" fill="#9be564"/>
   <text x="48" y="738" class="title" font-size="13">Meta MSL</text>
-  <line x1="562.875" y1="733" x2="1184.8125" y2="733" stroke="#9be564" stroke-width="1.8" stroke-opacity="0.5"/>
+  <line x1="562.875" y1="733" x2="1204.875" y2="733" stroke="#9be564" stroke-width="1.8" stroke-opacity="0.5"/>
   <rect x="513.3" y="713" width="99.2" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
   <text x="562.9" y="727" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">CWM 35K repos</text>
   <rect x="563.6" y="731" width="105.6" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
@@ -231,7 +231,7 @@
   <text x="990.9" y="745" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Spark 1.1 Multi</text>
   <rect x="1084.9" y="713" width="92.8" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
   <text x="1131.3" y="727" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">TitanRL Open</text>
-  <rect x="1138.4" y="731" width="92.8" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
-  <text x="1184.8" y="745" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">OpenEnv 0.13</text>
-  <text x="36" y="794" class="mono" fill="#8ca5b5" font-size="11">Data grounded in 321 curated primary sources (2026-12-04). Closed-lab entries reflect official disclosures only.</text>
+  <rect x="1148.2" y="731" width="92.8" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
+  <text x="1194.6" y="745" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">OpenEnv v1.0</text>
+  <text x="36" y="794" class="mono" fill="#8ca5b5" font-size="11">Data grounded in 340 curated primary sources (2026-12-14). Closed-lab entries reflect official disclosures only.</text>
 </svg>

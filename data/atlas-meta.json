@@ -1,0 +1,29 @@
+{
+  "title": "Agentic RL Gym Atlas",
+  "cutoff_date": "2026-12-14",
+  "version": "2026.12.14",
+  "baseline_cutoff": "2026-10-20",
+  "baseline_count": 309,
+  "edition_label_en": "WORLD-ENGINE FIELD GUIDE · 2026.12",
+  "edition_label_zh": "智能体强化学习训练环境全景图谱 · 2026.12",
+  "site_url": "https://hyfine.github.io/agentic-rl-gym-atlas/",
+  "repo_url": "https://github.com/hyfine/agentic-rl-gym-atlas",
+  "watched_repos": [
+    "NVIDIA-NeMo/Gym",
+    "PrimeIntellect-ai/verifiers",
+    "PrimeIntellect-ai/prime-rl",
+    "verl-project/verl",
+    "kvcache-ai/AgentENV",
+    "e2b-dev/E2B",
+    "meta-pytorch/OpenEnv",
+    "laude-institute/harbor",
+    "alibaba/OpenSandbox",
+    "THUDM/slime",
+    "radixark/miles",
+    "inclusionAI/AReaL",
+    "NovaSky-AI/SkyRL",
+    "microsoft/agent-lightning",
+    "WooooDyy/AgentGym-RL",
+    "llm-as-a-verifier/llm-as-a-verifier"
+  ]
+}

@@ -112,11 +112,11 @@
   <text x="54" y="445" class="sub" font-size="10.5">Peak Live Sandboxes (DSec)</text>
   <rect x="318" y="410" width="260" height="44" rx="8" fill="#0d1822" stroke="#243b4e" stroke-width="1"/>
   <text x="330" y="429" class="mono" fill="#58b4ff" font-size="13.5" font-weight="700">&lt;50 ms</text>
-  <text x="330" y="445" class="sub" font-size="10.5">Snapshot Fork / Resume (AgentENV)</text>
+  <text x="330" y="445" class="sub" font-size="10.5">Fork / 1.0 ms Pause (AgentENV/OSbx)</text>
   <rect x="594" y="410" width="260" height="44" rx="8" fill="#0d1822" stroke="#243b4e" stroke-width="1"/>
   <text x="606" y="429" class="mono" fill="#f5b041" font-size="13.5" font-weight="700">env &gt; task &gt; traj</text>
   <text x="606" y="445" class="sub" font-size="10.5">Empirical Scaling Law (2610.23946)</text>
   <rect x="870" y="410" width="260" height="44" rx="8" fill="#0d1822" stroke="#243b4e" stroke-width="1"/>
-  <text x="882" y="429" class="mono" fill="#b18cff" font-size="13.5" font-weight="700">321</text>
+  <text x="882" y="429" class="mono" fill="#b18cff" font-size="13.5" font-weight="700">340</text>
   <text x="882" y="445" class="sub" font-size="10.5">Curated Primary Sources (to 2026-12)</text>
 </svg>

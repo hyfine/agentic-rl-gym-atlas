@@ -10,13 +10,19 @@ Contributions are welcome — especially new verified environments, sandbox infr
 
 ## Workflow
 
-1. Add or update entries in `scripts/export_data.py` (or directly in `data/sources.json` & `data/tables.json`).
-2. Regenerate visual plates if timeline or table counts change:
+1. Add validated source entries via the CLI helper (deduplicates automatically by URL & arXiv ID):
    ```bash
+   python3 scripts/add_source.py --json-file new_source.json --rebuild
+   ```
+   Or edit `data/sources.json`, `data/tables.json`, and `data/atlas-meta.json` directly, then rebuild all derived datasets, Excel sheets, and visual plates:
+   ```bash
+   python3 scripts/export_data.py
    python3 scripts/generate_visuals.py
    ```
-3. Run the automated validator before opening a PR:
+2. Run the automated validator (including optional live URL check for newly added frontier entries) before opening a PR:
    ```bash
    node scripts/check.mjs
+   node scripts/check.mjs --check-urls --frontier-only
    ```
+3. **AI-assisted maintenance:** Contributors using Copilot / Claude Code / Codex can invoke the bundled [`.github/skills/atlas-maintain/SKILL.md`](.github/skills/atlas-maintain/SKILL.md) skill to run end-to-end literature search, updates, and repository health audits.
 4. Open a pull request describing the primary source and which section/pillar it updates.

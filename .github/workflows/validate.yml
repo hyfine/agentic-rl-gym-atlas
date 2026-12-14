@@ -13,5 +13,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check Python script syntax
+        run: python3 -m py_compile scripts/*.py
       - name: Run Atlas validation checks
         run: node scripts/check.mjs

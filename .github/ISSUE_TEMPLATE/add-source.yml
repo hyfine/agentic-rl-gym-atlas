@@ -1,0 +1,65 @@
+name: Submit a New Primary Source
+description: Propose a verified Agentic RL Gym paper, sandbox runtime, rollout engine, verifier, or reward-hacking disclosure
+title: "[Source]: "
+labels: ["new-source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep **Agentic RL Gym Atlas** evidence-grounded and up to date!
+        Please link a primary source (arXiv preprint, official technical report/blog, or GitHub release) with concrete engineering facts.
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      placeholder: "e.g., SandWeaver: A Workload-Aware Sandbox Service for Post-Training Coding Agents"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Primary Source URL
+      placeholder: "https://arxiv.org/abs/..."
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Publication / Release Date
+      placeholder: "YYYY-MM-DD"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - RL Training Frameworks
+        - Frontier Lab Reports & Blogs
+        - Code & SWE Environments
+        - Sandbox & Execution Infra
+        - Verifier & Reward Design
+        - Reward Hacking & Security
+        - Environment Synthesis & Scaling
+        - Web, Search & DeepResearch
+        - Gym Libraries & Env Hubs
+        - Tool-Use & MCP Environments
+        - GUI & Computer-Use Envs
+        - Terminal & CLI Environments
+        - Games & Reasoning Puzzles
+        - Industry & Market Analysis
+        - Surveys & Overviews
+    validations:
+      required: true
+  - type: textarea
+    id: metrics
+    attributes:
+      label: Concrete Engineering Metrics & Why It Matters
+      placeholder: "Concurrency, fork/boot latency, KL parity, scaling law, verifier rules, or reward-hacking findings..."
+    validations:
+      required: true
+  - type: input
+    id: github
+    attributes:
+      label: Official GitHub Repo (optional)
+      placeholder: "https://github.com/..."

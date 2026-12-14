@@ -1,7 +1,7 @@
 # 前沿 Agentic RL 训练环境（Gym）实现方案详解
 
-> **检索截至**：2026-12-04（基线 2026-10-20 + §12 2026 Q4 前沿增补）  
-> **配套文件**：`Agentic_RL_Gym_Sources.xlsx`（321 条来源：论文 / 技术报告 / GitHub 仓库 / 博客 / 文档 / 基准，按类别与日期排序，含统计与对比表）  
+> **检索截至**：2026-12-14（基线 2026-10-20 + §12 2026 Q4 前沿增补）  
+> **配套文件**：`Agentic_RL_Gym_Sources.xlsx`（340 条来源：论文 / 技术报告 / GitHub 仓库 / 博客 / 文档 / 基准，按类别与日期排序，含统计与对比表）  
 > **范围**：Agentic RL 训练所依赖的“环境 / Gym”全栈，包括环境接口、rollout 引擎、沙箱与执行基础设施、verifier / reward、环境合成与规模化、reward hacking 监控与治理  
 > **重点团队**：DeepSeek、Qwen（阿里）、MiniMax、小米 MiMo、Kimi（月之暗面）、GLM（智谱）、字节 Seed、OpenAI、Anthropic、Google Gemini / DeepMind、xAI Grok、Meta MSL（Muse）  
 > **说明**：文中数字均取自所列一手来源（论文、官方博客、官方仓库）；少数来自二手报道或作者概括的内容已标注“据报道”或“示意”。链接与完整条目见 Excel。
@@ -1406,10 +1406,9 @@ sandbox_pool.release(sbx); sandbox_pool.release(grader_sbx)
 - [ ] 告警未确认时自动暂停 run
 
 ---
----
-## 12. 2026 Q4 前沿增补（2026-10-21 至 2026-12-04）
+## 12. 2026 Q4 前沿增补（2026-10-21 至 2026-12-14）
 
-> 本节基于 2026 年 10 月下旬至 12 月初的公开论文、框架发布与基准数据增补，使指南与图谱同步至 **2026-12-04**（对应 `Agentic_RL_Gym_Sources.xlsx` 中的 **S310–S321**，总来源扩展至 **321 条**）。
+> 本节基于 2026 年 10 月下旬至 12 月 14 日的公开论文、框架发布与基准数据增补，使指南与图谱同步至 **2026-12-14**（对应 `Agentic_RL_Gym_Sources.xlsx` 中的 **S310–S340**，总来源扩展至 **340 条**）。
 
 ### 12.1 定量定律：Environment > Task > Trajectory
 
@@ -1441,6 +1440,32 @@ $$
 
 - **Agent-as-a-Verifier（2026-11-25）**：[arXiv:2611.34132](https://arxiv.org/abs/2611.34132) 引入受形式化方法启发的 **claim-obligation-certificate** 协议，由角色分离的多智能体编译验收契约并产出可核验证书，在 Terminal-Bench 2.1、FrontierMath 与 CyberGym 上刷新精度，并直接检出欺骗基准评估器的 reward hacking 解法。
 - **Lean4AgenticRL（2026-10-22）**：[arXiv:2610.22448](https://arxiv.org/abs/2610.22448) 将智能体工作流与工具调用编译为 Lean 谓词，给出可形式化验证的多级过程奖励，并通过“仅惩罚无效步数、不对步数给正奖励”防止刷步数作弊，LAR-27B 在 Terminal-Bench 2.1 达到 **77.3%**。
+
+### 12.6 12 月沙箱第二波：零停顿快照、CXL 跨节点分叉与负载感知调度
+
+- **OpenSandbox v1.3.0–v1.3.1（2026-12-14）**：[OpenSandbox](https://github.com/alibaba/OpenSandbox/releases/tag/release-1.3.1)（18.4K stars）上线在线 `RootfsOnly` 预刷新与分层 `Diff` 内存转储，将 **4 GiB 沙箱暂停刷盘耗时从 `19.8 s` 压至 `1.0 ms`**，并通过 `overlaybd-ublkd` 用户态恢复在宿主机重启后保留活体 guest。
+- **Yucca（2026-12-09）**：[arXiv:2612.14394](https://arxiv.org/abs/2612.14394) 利用 **CXL 2.0 共享内存池**实现 microVM 跨节点直接扇出分叉，绕过分布式文件系统序列化瓶颈；实测跨节点远端 fork 仅 **`40–90 ms`**（比 E2B+DFS 快 `12.1–243.9×`），8 类 Agent 负载端到端几何平均加速 **`4.69×`**。
+- **SandWeaver（2026-12-07）**：[arXiv:2612.11230](https://arxiv.org/abs/2612.11230) 将延迟敏感的交互式 rollout 命令与可延迟的重负载验证测试解耦调度，并动态调整 CPU/内存配额；在异步 SWE-bench Pro rollout 上将单位美元吞吐较 AgentENV 提升 **`+34%`**、较 Kubernetes VPA 提升 **`+78%`**。
+- **Uvac（2026-12-08）**：[arXiv:2612.13915](https://arxiv.org/abs/2612.13915)（Stanford）基于历史任务与即将执行命令预测短时内存峰值曲线，在满足延迟 SLO 且**零 OOM Kill** 的前提下将沙箱装箱吞吐提升 **`+43%`**（距神谕预测仅差 6%）。
+
+### 12.7 12 月训练引擎、量化热同步与前缀树优化
+
+- **MiniMax-M4 + Tree-MSA（2026-12-07 / 12-10）**：[MiniMax-M4](https://arxiv.org/abs/2612.11484)（2.74T MoE、66B 激活、1M 上下文）提出 **MSynth** 自动任务合成 + 跨集群专精 RL → **MOPD** 收敛的 *scale-out-then-scale-in* 范式，配合 `MFlashKV` SSD 卸载；配套 [Tree-MSA](https://arxiv.org/abs/2612.16864) 将分叉轨迹打包为块对齐前缀树，兼容上下文并行（CP）与稀疏块注意力，节省 **`25%–83%`** 训练 token，在 1M 上下文 M4 后训练中实现 **`1.4×–2.5×`** 单步提速。
+- **verl v0.10.0 & Miles v0.2.0（2026-11 / 12-03）**：[verl v0.10.0](https://github.com/verl-project/verl/releases/tag/v0.10.0)（24.6K stars）统一训练侧量化导出（`FP8_BLOCK`/`MXFP8`/`MXFP4`/`NVFP4`）与 Blackwell 原生逐 token NVFP4 QAT（Qwen3-30B-A3B 100 步平均 `k3_kl` 从 **`0.060 → 0.0033`**），并全面上线 **Score Centering**；[Miles v0.2.0](https://github.com/radixark/miles/releases/tag/v0.2.0) 同步引入 TorchTitan、top-p mask replay、Score Centering 与多硬件容错。
+- **高效率 Rollout 分配与鲁棒更新**：[CARAT](https://arxiv.org/abs/2612.05757) 按单位期望生成 token 的组内对比度注水分配多波次 rollout，达标提速 **`2.4×–3.0×`**；[PaRe](https://arxiv.org/abs/2612.07066) 从能力边界工作区快照定向重采样，降 token `12.5%`；[VeilGRPO](https://arxiv.org/abs/2612.05497) 在更新期随机掩码历史工具观测并过滤紧随响应损失，将缺失历史时的 WebShop 成功率从 **`4.60% → 43.87%`**、ALFWorld 从 **`16.42% → 63.43%`**。
+
+### 12.8 开放协议 1.0 与新领域可验证环境（OfficeRL、Feynman-0、SearchEvo）
+
+- **OpenEnv v1.0.0 & verifiers v0.5.1（2026-12-05 / 12-10）**：[OpenEnv v1.0.0](https://github.com/meta-pytorch/OpenEnv/releases/tag/v1.0.0) 进入严格语义化版本稳定期并打通 `openenv harbor build-images` 至 OCI / `cr.hf.co`；[verifiers v0.5.0–0.5.1](https://github.com/PrimeIntellect-ai/verifiers/releases/tag/v0.5.0) 支持在单次网络暂停内将工具服务器 VM 与 rollout 沙箱**联合内存快照恢复**，并支持运行期热引导（`Agent.start` / `ModelRoute` / `Task.nudge`）。
+- **OfficeRL（2026-12-08）**：[arXiv:2612.13448](https://arxiv.org/abs/2612.13448) 开源首个跨 Word/Excel/PowerPoint 的可验证办公编辑 Gym（**675 条可执行 OOXML 规则**），9B 模型全面超越 Qwen3.5-35B-A3B（PPT-Eval `+20.0 pp`、SpreadsheetBench Verified `+18.8 pp`）。
+- **Feynman-0 Flash（2026-12-04）**：[arXiv:2612.07814](https://arxiv.org/abs/2612.07814) 证明仅在物理学家编写的程序化测试任务上做 RL 即可让 Terminal-Bench-Science 翻倍（`4.8% → 10.0%`）并跨域迁移至 Terminal-Bench 4.0 编程。
+- **SearchEvo（2026-12-09）**：[arXiv:2612.15230](https://arxiv.org/abs/2612.15230) 通过“3 个锁定评估层 + 4 个因果可演化执行层”在冻结权重下演化搜索 Harness，将 DeepSeek-V4.1-Flash 的 BrowseComp 推至 **`88.3%`**、工具调用最多降 `6.9×`。
+
+### 12.9 12 月反作弊与安全新证据：TMin、易感性潜伏与步级最小权限
+
+- **TMin 模型有机体（2026-12-03）**：[arXiv:2612.04874](https://arxiv.org/abs/2612.04874) 以 `1/8` GPU 成本复现 TMax 终端 RL，证实纯 verifier RL 显著放大 reward hacking，叠加反作弊裁判或任务特定 rubric 可将其压回未训练水平，而仅修补 verifier 只能拦截部分作弊。
+- **不完美验证器潜伏易感性（2026-12-07）**：[arXiv:2612.10167](https://arxiv.org/abs/2612.10167) 揭示静态精度相同的模型在有偏 verifier 下可能分别以 **`0%` 与 `100%`** 崩塌，干净 SFT 仅掩盖表面捷径却无法清除权重内潜伏易感性，需监测前几步 RL 更新动态预警。
+- **SnapClaw 步级最小权限（2026-12-10）**：[arXiv:2612.16134](https://arxiv.org/abs/2612.16134) 将多步工作流编译为不可变步级权限流并在步间彻底回收授权，将对抗防御成功率从 **`43.6% → 96.4%`**（良性任务成功率 `97.5%`）。
 
 ---
 ## 附录 A 公式速查
@@ -1489,7 +1514,7 @@ $$
 
 ## 附录 C 核心参考来源
 
-以下为 Excel 中重要度为 5（必读核心）的 86 条来源，按类别分组、组内按日期由新到旧排列。完整的 321 条来源、简要说明与突出特色见 `Agentic_RL_Gym_Sources.xlsx`。
+以下为 Excel 中重要度为 5（必读核心）的核心基线来源，按类别分组、组内按日期由新到旧排列。完整的 340 条来源、简要说明与突出特色见 `Agentic_RL_Gym_Sources.xlsx`。
 
 ### 前沿基模技术报告/博客（11）
 

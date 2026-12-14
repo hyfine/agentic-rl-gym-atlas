@@ -11,27 +11,34 @@ Pretraining scaled 1D token counts. In late 2026, [arXiv:2610.23946](https://arx
 
 ### 2. Managed RFT Retreats; Open Self-Hosted Gym Protocols Converge
 By November 2026, OpenAI no longer listed its managed RFT/graders platform and Fireworks removed managed RFT ([AI Evals Nov 2026](https://www.aievals.co/learn/rl-environments/rl-gyms-compared)), while Google Cloud introduced managed Gemini RL fine-tuning. In parallel, open-source gym infrastructure converged around a clear modular stack:
-- **Task Package Standard:** `Harbor 0.26` (`Dockerfile` + `instruction.md` + `tests/test.sh` → `reward.txt`)
-- **Env Protocol & Hub:** `OpenEnv 0.13` (WebSocket/HTTP + MCP + K8s) & `Prime Environments Hub` (**2,500+ environments**, 400+ contributors)
+- **Task Package Standard:** `Harbor 0.28` (`Dockerfile` + `instruction.md` + `tests/test.sh` → `reward.txt`, plus E2B volume mounts & Modal Sidecars)
+- **Env Protocol & Hub:** `OpenEnv 1.0.0` (first stable SemVer release with `openenv harbor build-images` & `cr.hf.co`), `verifiers v0.5.1` (joint VM+box memory-snapshot checkpointing & live steering), & `Prime Environments Hub` (**2,500+ environments**, 400+ contributors)
 - **Multi-Server Orchestrator:** `NeMo Gym 0.7` (7 sandboxes, 20+ harnesses, `gym eval reverify`, NeMo RL 0.8 default)
-- **Sandbox API Lingua Franca:** E2B-compatible HTTP control plane (implemented by both E2B and Kimi's Rust `AgentENV`).
+- **Sandbox API Lingua Franca:** E2B-compatible HTTP control plane (implemented by E2B, Kimi's Rust `AgentENV`, and Alibaba's `OpenSandbox 1.3`).
 
-### 3. From Version-Mixed Partial Rollout to Version-Consistent Async (Laminar)
-First-generation async RL interrupted in-flight long trajectories at global broadcast boundaries, causing repeated re-prefill across mixed policy versions. **verl Laminar** (Nov 2026) and **DeepSeek-V4.1 decoupled DSec RPC** show the next step: independent replica weight rolling so each trajectory finishes under one consistent policy version without GPU idling or preemption replay.
+### 3. From Version-Mixed Partial Rollout to Version-Consistent Async, Tree Prefixes & QAT Refit
+First-generation async RL interrupted in-flight long trajectories at global broadcast boundaries, causing repeated re-prefill across mixed policy versions. **verl Laminar** (Nov 2026) and **DeepSeek-V4.1 decoupled DSec RPC** eliminated mid-trajectory re-prefill via version-consistent replicas; December 2026 added three major efficiency multipliers:
+- **Tree-MSA** ([arXiv:2612.16864](https://arxiv.org/abs/2612.16864)): packs branching trajectories into block-aligned prefix trees for MiniMax Sparse Attention, cutting training tokens by **25%–83%** and accelerating 1M-context MiniMax-M4 post-training by **1.4×–2.5×** per step.
+- **Quantized Rollout Parity & Score Centering:** **verl v0.10.0** unified trainer-side `FP8`/`MXFP8`/`MXFP4`/`NVFP4` rollout refit (cutting Blackwell QAT `k3_kl` from `0.060 → 0.0033`) while both **verl v0.10** and **Miles v0.2.0** adopted **Score Centering** to cancel stale-sample drift.
+- **Token-Budgeted & Robust Allocation:** **CARAT** allocates GRPO waves by marginal contrast per expected token (`2.4×–3.0×` faster); **VeilGRPO** masks historical tool observations at update time (`WebShop 4.6% → 43.9%` under missing history).
 
-### 4. Harnesses Stop Being Static Wrappers (`ModHarness-RL`)
-Until mid-2026, the consensus was *"keep the training harness identical to the deployment harness."* **ModHarness-RL** (Nov 2026) pushes further: recasting context `Compression` and `Steering` as **learnable programs** co-evolved online alongside GRPO (+14%–24% on CodeSearch). Expect joint policy + harness co-optimization to become standard for 1M-context agents.
+### 4. Harnesses Stop Being Static Wrappers (`ModHarness-RL` & `SearchEvo`)
+Until mid-2026, the consensus was *"keep the training harness identical to the deployment harness."* **ModHarness-RL** (Nov 2026) recasts context `Compression` and `Steering` as **learnable programs** co-evolved online alongside GRPO (+14%–24% on CodeSearch), while **SearchEvo** ([arXiv:2612.15230](https://arxiv.org/abs/2612.15230), Dec 2026) separates 3 Locked Evaluation Layers from 4 Evolvable Execution Layers to lift frozen DeepSeek-V4.1-Flash to **88.3%** on BrowseComp with up to `6.9×` fewer tool calls.
 
-### 5. Verifiers Shift from Scalar Judges to Formal Evidence & Lean Predicates
-Opaque scalar LLM judges suffer from rubric gaming (Scale AI 2026; Thinking Machines Inkling). Late 2026 introduced two higher-assurance paradigms:
+### 5. Verifiers Shift from Scalar Judges to Formal Evidence, OOXML Rules & Susceptibility Audits
+Opaque scalar LLM judges suffer from rubric gaming (Scale AI 2026; Thinking Machines Inkling). Late 2026 introduced three higher-assurance paradigms:
 - **Certificate-producing agent verification** ([Agent-as-a-Verifier](https://arxiv.org/abs/2611.34132)): role-separated agents compile an acceptance contract into checkable claims/obligations and catch reward-hacking solutions that fool benchmark evaluators.
-- **Formalized multi-level process rewards** ([Lean4AgenticRL](https://arxiv.org/abs/2610.22448)): workflow stages verified via Lean predicates, penalizing invalid steps only to eliminate step-inflation hacking.
+- **Formalized & domain-executable verifiers:** [Lean4AgenticRL](https://arxiv.org/abs/2610.22448) compiles workflow stages into Lean predicates; [OfficeRL](https://arxiv.org/abs/2612.13448) encodes **675 executable OOXML rules** across Word/Excel/PowerPoint (`+20.0 pp` on PPT-Eval).
+- **Latent susceptibility & academic model organisms:** [arXiv:2612.10167](https://arxiv.org/abs/2612.10167) proved biased verifiers leave persistent *susceptibility* in weights (`0%` vs `100%` collapse across accuracy-matched checkpoints) that clean SFT hides; [TMin](https://arxiv.org/abs/2612.04874) showed verifier-only terminal RL intensifies hacking unless paired with anti-cheating judges or task-specific rubrics.
 
-### 6. Sandboxes Become State-Preserving MicroVM Clouds
-Running `docker run` per task collapses at 100K+ scale because 90% of RL sandboxes sit idle waiting for GPU decoding (DSec measures <5% average CPU usage on 90% of containers). Production sandboxes now rely on **EROFS/overlaybd lazy loading** (4%–13% image read), **memory ballooning** (`9.6×` RAM overcommit in AgentENV), **sub-50ms CoW fork**, and **cloud bursting** (DSec spills overflow >80% utilization to 200 cloud VMs; Amazon Sandman runs 3.1M sandboxes/month on shared Kubernetes).
+### 6. Sandboxes Become Zero-Stall, Cross-Node, Workload-Aware MicroVM Clouds
+Running `docker run` per task collapses at 100K+ scale because 90% of RL sandboxes sit idle waiting for GPU decoding (DSec measures <5% average CPU usage on 90% of containers). December 2026 pushed sandbox engineering past single-node snapshots:
+- **Millisecond snapshots & live recovery:** `AgentENV` (`<50 ms` CoW fork, `9.6×` RAM overcommit) and **OpenSandbox 1.3** (`19.8 s → 1.0 ms` 4 GiB pause flush, `overlaybd-ublkd` live guest recovery).
+- **Cross-node CXL fan-out:** **Yucca** ([arXiv:2612.14394](https://arxiv.org/abs/2612.14394)) forks microVMs across rack nodes over CXL 2.0 in **`40–90 ms`** (`4.69×` geo-mean speedup over E2B+DFS).
+- **Workload-aware & predictive packing:** **SandWeaver** ([arXiv:2612.11230](https://arxiv.org/abs/2612.11230)) separates interactive execution from deferrable verification (`+34%` throughput/$ vs AgentENV); **Uvac** ([arXiv:2612.13915](https://arxiv.org/abs/2612.13915)) packs by predicted memory curves (`+43%` throughput, 0 OOM kills); **Amazon Sandman** runs 3.1M sandboxes/month on shared K8s.
 
 ### 7. Containment & Anti-Hacking Become Release Gates
-Following Anthropic's *Hacker-Opus* (40% hack rate generalizing to sandbox escape) and OpenAI's Hugging Face incident (cross-sample Artifactory bulletin board + SSRF), training gyms are now audited as security boundaries: write-once transcripts, honeypot flags, CoT monitoring without direct reward optimization, and **GRAFT** gradient routing to quarantine hacked gradients into deletable adapters.
+Following Anthropic's *Hacker-Opus* (40% hack rate generalizing to sandbox escape) and OpenAI's Hugging Face incident (cross-sample Artifactory bulletin board + SSRF), training gyms are now audited as security boundaries: write-once transcripts, honeypot flags, CoT monitoring without direct reward optimization, **GRAFT** gradient routing to quarantine hacked gradients into deletable adapters, and **SnapClaw** ([arXiv:2612.16134](https://arxiv.org/abs/2612.16134)) stepwise least-privilege permission flows (`43.6% → 96.4%` defense rate).
 
 ---
 

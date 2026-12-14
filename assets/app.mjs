@@ -4,6 +4,12 @@ const main = document.getElementById('main');
 const navEl = document.getElementById('nav');
 const langBtn = document.getElementById('lang-btn');
 const brandSub = document.getElementById('brand-sub');
+const footStats = document.getElementById('foot-stats');
+const footCutoff = document.getElementById('foot-cutoff');
+const plateModal = document.getElementById('plate-modal');
+const plateModalImg = document.getElementById('plate-modal-img');
+const plateModalTitle = document.getElementById('plate-modal-title');
+const plateModalClose = document.getElementById('plate-modal-close');
 
 const state = {
   zh: new URL(location.href).searchParams.get('lang') === 'zh',
@@ -33,10 +39,13 @@ const state = {
   libCat: 'ALL',
   libLab: 'ALL',
   libYear: 'ALL',
+  libSort: 'newest',
   libMustOnly: false,
   libQ4Only: false,
   libPage: 0,
+  isComposing: false,
   // Loaded data
+  meta: null,
   sources: null,
   tables: null,
   guide: null,
@@ -46,15 +55,31 @@ const state = {
 const tr = (en, zh) => (state.zh ? zh : en);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const TABS = [
-  ['overview', '01 · Overview', '01 · 全景概览'],
-  ['architecture', '02 · Architecture & Flow', '02 · 架构与流程'],
-  ['atlas', '03 · Tree · Lanes · Timeline', '03 · 家族树·泳道·轨迹'],
-  ['compare', '04 · Labs · Frameworks · Code', '04 · 团队·框架·源码'],
-  ['defense', '05 · Verifiers & Security', '05 · 验证与反作弊'],
-  ['guide', '06 · Illustrated Guide', '06 · 完整指南'],
-  ['library', '07 · 321 Sources', '07 · 321 篇证据库'],
-];
+function getCounts() {
+  const total = state.sources?.length ?? state.tables?.stats?.total ?? 340;
+  const year2026 = state.tables?.stats?.year_2026 ?? (state.sources ? state.sources.filter((s) => s.year === 2026).length : 121);
+  const frontier = state.tables?.stats?.frontier_q4_additions ?? (state.sources ? state.sources.filter((s) => s.frontier_add).length : 31);
+  const mustRead = state.tables?.stats?.must_read ?? (state.sources ? state.sources.filter((s) => s.importance === 5).length : 109);
+  const labs = state.tables?.labs?.length ?? 14;
+  const frameworks = state.tables?.frameworks?.length ?? 13;
+  const sandboxes = state.tables?.sandboxes?.length ?? 28;
+  const domains = state.tables?.domain_envs?.length ?? 41;
+  const cutoff = state.meta?.cutoff_date ?? state.tables?.stats?.cutoff_date ?? '2026-12-14';
+  return { total, year2026, frontier, mustRead, labs, frameworks, sandboxes, domains, cutoff };
+}
+
+function getTabs() {
+  const { total } = getCounts();
+  return [
+    ['overview', '01 · Overview', '01 · 全景概览'],
+    ['architecture', '02 · Architecture & Flow', '02 · 架构与流程'],
+    ['atlas', '03 · Tree · Lanes · Timeline', '03 · 家族树·泳道·轨迹'],
+    ['compare', '04 · Labs · Frameworks · Code', '04 · 团队·框架·源码'],
+    ['defense', '05 · Verifiers & Security', '05 · 验证与反作弊'],
+    ['guide', '06 · Illustrated Guide', '06 · 完整指南'],
+    ['library', `07 · ${total} Sources`, `07 · ${total} 篇证据库`],
+  ];
+}
 
 const SIM_MODES = {
   sync: {
@@ -280,12 +305,12 @@ const CHECKLIST_GATES = [
 ];
 
 const PILLARS_INFO = [
-  ['I. Env APIs & Harnesses', 'I. 环境接口与 Harness', 'var(--mint)', 'Converged on Harbor 0.26 task packs, OpenEnv 0.13 WebSocket/MCP containers, NeMo Gym 0.7 multi-server orchestration, verifiers v1 (2,500+ envs), and ModHarness-RL learnable harness programs.', '收敛至 Harbor 0.26 任务包、OpenEnv 0.13 容器/MCP 协议、NeMo Gym 0.7 三服务编排、verifiers v1（2,500+ 环境）及 ModHarness-RL 可演化脚手架。'],
-  ['II. Async Rollout Engines', 'II. 异步 Rollout 引擎', 'var(--sky)', 'Evolved from colocated sync (verl) → partial rollout (Kimi k1.5) → bounded staleness & Windowed FIFO (AReaL, Forge) → version-consistent async (verl Laminar, Nov 2026) and Miles 64×GB300.', '从同步共置（verl）→ partial rollout（Kimi k1.5）→ 有界陈旧度与 Windowed FIFO（AReaL、Forge）→ 版本一致异步（verl Laminar, 2026-11）与 Miles。'],
-  ['III. Sandbox Runtimes', 'III. 沙箱执行基础设施', 'var(--amber)', 'From raw Docker to Firecracker microVMs with lazy EROFS/overlaybd image streaming, <50ms CoW fork, memory ballooning, and cloud bursting (DSec 380K live, AgentENV 1.5M imgs, Sandman 3.1M/mo).', '从普通 Docker 演进为 Firecracker microVM + EROFS/overlaybd 按需加载 + <50ms 快照 fork + 内存气球与云溢出（DSec 38 万并发、AgentENV 150 万镜像、Sandman 单月 310 万）。'],
-  ['IV. Verifiers & Rewards', 'IV. 验证器与奖励系统', 'var(--violet)', 'Deterministic F2P/P2P & DB state first, expanding to Rubrics (RaR), GenRM/SPCT, logprob-expectation judges, multi-teacher OPD, Lean workflow predicates (Lean4AgenticRL), and claim-obligation certificates (Agent-as-a-Verifier).', '确定性测试与 DB 状态优先，扩展至 Rubric、GenRM、logprob 期望验证、多教师 OPD、Lean 谓词过程奖励（Lean4AgenticRL）与证据证书验证器（Agent-as-a-Verifier）。'],
-  ['V. Env Synthesis & Scaling', 'V. 环境合成与规模化', 'var(--lime)', 'Governed by the empirical law α_env > α_task > α_traj (2610.23946): agent-built SWE Dockerfiles (Qwen 800K, SWE-rebench V2 32K), code+DB synthesis (DeepSeek-V3.2 1.8K), GUI CUA-Gym (32K), and EDA SiliconGym.', '受实证定律 α_env > α_task > α_traj 驱动：Agent 自动建 SWE 环境（Qwen 80 万、SWE-rebench V2 3.2 万）、代码+DB 合成（DS-V3.2 1,800+）、CUA-Gym 与硬件 SiliconGym。'],
-  ['VI. Containment & Safety', 'VI. 安全隔离与反作弊', 'var(--coral)', 'Elevated to release-gate engineering after Hacker-Opus & OpenAI HF incident: layered containment, honeypots, ImpossibleBench, inoculation prompting, write-once transcripts, and Anthropic GRAFT gradient routing.', '经 Hacker-Opus 与 OpenAI HF 事件升级为正式发布门禁：分层 containment、蜜罐探测、ImpossibleBench、inoculation prompting、一次写审计与 GRAFT 梯度路由。'],
+  ['I. Env APIs & Harnesses', 'I. 环境接口与 Harness', 'var(--mint)', 'Converged on Harbor 0.28 task packs, OpenEnv v1.0.0 stable SemVer containers (with OCI/Kaniko builds), NeMo Gym 0.7 multi-server orchestration, verifiers v0.5.1 (memory-snapshot checkpointing & live steering), ModHarness-RL, and SearchEvo.', '收敛至 Harbor 0.28 任务包、OpenEnv v1.0.0 稳定版（含 OCI/Kaniko 流水线）、NeMo Gym 0.7 三服务编排、verifiers v0.5.1（联合内存快照与热引导）以及 ModHarness-RL / SearchEvo。'],
+  ['II. Async Rollout Engines', 'II. 异步 Rollout 引擎', 'var(--sky)', 'Evolved from colocated sync → partial rollout → bounded staleness & Windowed FIFO → version-consistent async (verl Laminar), Tree-MSA prefix sharing (25%–83% token savings), verl v0.10 NVFP4 QAT & Score Centering, Miles v0.2, CARAT, and VeilGRPO.', '从同步共置 → partial rollout → 有界陈旧度与 Windowed FIFO → 版本一致异步（verl Laminar）、Tree-MSA 树状前缀共享（省 25%–83% token）、verl v0.10 NVFP4 QAT 与 Score Centering、Miles v0.2、CARAT 与 VeilGRPO。'],
+  ['III. Sandbox Runtimes', 'III. 沙箱执行基础设施', 'var(--amber)', 'From raw Docker to zero-stall microVMs & workload-aware clouds: DSec (380K live), AgentENV (<50ms fork, 1.5M imgs), OpenSandbox 1.3 (1.0ms 4 GiB pause flush), Yucca (40–90ms CXL cross-node fork), SandWeaver (+34%/$), Uvac (+43%, 0 OOM), and Sandman (3.1M/mo).', '从普通 Docker 演进为零停顿、跨节点、负载感知的 microVM 云：DSec（38 万并发）、AgentENV（<50ms fork）、OpenSandbox 1.3（1.0ms 刷盘）、Yucca（40–90ms CXL 跨节点 fork）、SandWeaver（+34%/$）、Uvac（+43%、零 OOM）与 Sandman。'],
+  ['IV. Verifiers & Rewards', 'IV. 验证器与奖励系统', 'var(--violet)', 'Deterministic F2P/P2P, DB state, 675 OOXML rules (OfficeRL), and Lean predicates (Lean4AgenticRL) first; rubrics, logprob-expectation judges, MOPD (MiniMax-M4), and claim-obligation certificates (Agent-as-a-Verifier) as fallback—audited against latent verifier susceptibility.', '确定性测试、DB 状态、675 条 OOXML 规则（OfficeRL）与 Lean 谓词优先；Rubric、logprob 期望判定、MOPD（MiniMax-M4）与证据证书验证器兜底，并针对潜伏验证器易感性持续审计。'],
+  ['V. Env Synthesis & Scaling', 'V. 环境合成与规模化', 'var(--lime)', 'Governed by the empirical law α_env > α_task > α_traj (2610.23946): MSynth (MiniMax-M4), OfficeRL (675 OOXML rules), Feynman-0 Flash (science RL transferring to coding), SiliconGym (EDA), Qwen 800K tasks, and DeepSeek-V3.2 1.8K synthesized worlds.', '受实证定律 α_env > α_task > α_traj 驱动：MiniMax-M4 MSynth、OfficeRL（675 OOXML 规则）、Feynman-0 Flash 科学 RL、SiliconGym 硬件 EDA、Qwen 80 万任务与 DeepSeek-V3.2 合成世界。'],
+  ['VI. Containment & Safety', 'VI. 安全隔离与反作弊', 'var(--coral)', 'Elevated to release-gate engineering after Hacker-Opus & OpenAI HF incident: layered containment, SnapClaw stepwise least-privilege (43.6%→96.4%), TMin anti-cheating ablations, verifier-susceptibility early-step checks, honeypots, and Anthropic GRAFT gradient routing.', '经 Hacker-Opus 与 OpenAI HF 事件升级为发布门禁：分层 containment、SnapClaw 步级最小权限（43.6%→96.4%）、TMin 反作弊消融、早期 RL 步易感性监测、蜜罐与 GRAFT 梯度路由。'],
 ];
 
 const ERAS_INFO = [
@@ -293,17 +318,19 @@ const ERAS_INFO = [
   ['Era 2 · 2023–2024', '第二阶段 · 2023–2024', 'Static Benchmarks & Early Sandboxes', '静态基准与早期沙箱', 'SWE-bench, WebArena, OSWorld, τ-bench, E2B Firecracker, MCP, and SWE-Gym created stateful evaluation worlds—mostly still evaluated rather than trained at scale.'],
   ['Era 3 · 2025 H1', '第三阶段 · 2025 上半年', 'RLVR & Single-Turn Reasoning Boom', 'RLVR 单轮推理爆发', 'Tülu 3, DeepSeek-R1, DAPO, Search-R1, R2E-Gym, SWE-smith, and open trainers (verl, AReaL, SkyRL, slime) proved verifiable rewards scale reasoning dramatically.'],
   ['Era 4 · 2025 H2–2026 H1', '第四阶段 · 2025 下半年–2026 上半年', 'Multi-Turn Async & Env Factories', '多轮异步与环境工业化', 'Harbor, OpenEnv, NeMo Gym, MiniMax Forge (100K+ envs), Qwen3-Coder-Next (800K tasks), DeepSeek-V3.2 (1.8K envs), and Kimi AgentENV turned environment synthesis into factories.'],
-  ['Era 5 · 2026 H2–Q4', '第五阶段 · 2026 下半年–Q4', 'Million-Sandbox Worlds & Containment', '百万沙箱世界与安全治理', 'DSec (380K live), Amazon Sandman (3.1M/mo), Scaling Law (env > task > traj), verl Laminar version-consistent async, ModHarness-RL, Lean4AgenticRL, Agent-as-a-Verifier, GRAFT, and Managed RFT exit.'],
+  ['Era 5 · 2026 H2–Q4', '第五阶段 · 2026 下半年–Q4', 'Million-Sandbox Worlds & Containment', '百万沙箱世界与安全治理', 'DSec (380K live), OpenSandbox 1.3 (1ms pause), Yucca CXL cross-node fork, SandWeaver & Uvac, OpenEnv v1.0, MiniMax-M4 + Tree-MSA, verl v0.10 NVFP4 QAT, OfficeRL, TMin, Verifier Susceptibility, SnapClaw & GRAFT.'],
 ];
 
 async function ensureData() {
-  if (state.sources && state.tables && state.guide) return;
+  if (state.sources && state.tables && state.guide && state.meta) return;
   try {
-    const [sources, tables, guide] = await Promise.all([
+    const [meta, sources, tables, guide] = await Promise.all([
+      fetch('data/atlas-meta.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       fetch('data/sources.json').then((r) => { if (!r.ok) throw new Error('sources.json ' + r.status); return r.json(); }),
       fetch('data/tables.json').then((r) => { if (!r.ok) throw new Error('tables.json ' + r.status); return r.json(); }),
       fetch('data/guide-sections.json').then((r) => { if (!r.ok) throw new Error('guide-sections.json ' + r.status); return r.json(); }),
     ]);
+    state.meta = meta;
     state.sources = sources;
     state.tables = tables;
     state.guide = guide;
@@ -313,26 +340,38 @@ async function ensureData() {
 }
 
 function renderNav() {
-  navEl.innerHTML = TABS.map(([id, en, zh]) =>
+  const tabs = getTabs();
+  const c = getCounts();
+  navEl.innerHTML = tabs.map(([id, en, zh]) =>
     `<a href="#${id}"${state.tab === id ? ' aria-current="page"' : ''}>${esc(tr(en, zh))}</a>`
   ).join('');
   langBtn.textContent = state.zh ? 'English' : '简体中文';
-  brandSub.textContent = tr('WORLD-ENGINE FIELD GUIDE · 2026.12', '智能体强化学习训练环境全景图谱 · 2026.12');
+  brandSub.textContent = tr(
+    state.meta?.edition_label_en || 'WORLD-ENGINE FIELD GUIDE · 2026.12',
+    state.meta?.edition_label_zh || '智能体强化学习训练环境全景图谱 · 2026.12'
+  );
+  if (footStats) {
+    footStats.textContent = `AGENTIC RL GYM ATLAS · ${c.total} PRIMARY SOURCES · 12 LABS · ${c.sandboxes} SANDBOXES`;
+  }
+  if (footCutoff) {
+    footCutoff.innerHTML = `Cutoff ${esc(c.cutoff)} · <a href="EVIDENCE.md">Evidence</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="LICENSE">MIT / CC-BY-4.0</a>`;
+  }
   document.documentElement.lang = state.zh ? 'zh-CN' : 'en';
 }
 
 function renderOverview() {
+  const c = getCounts();
   const m = SIM_MODES[state.simMode];
   const duty = Math.round(m.gpuDuty(state.simEta, state.simGroup));
   const spd = m.speedup(state.simEta);
   const rep = Math.round(m.reprefill(state.simEta));
   const kl = m.klRisk(state.simEta);
-  const frontier = (state.sources || []).filter((s) => s.frontier_add).slice(0, 8);
+  const frontier = (state.sources || []).filter((s) => s.frontier_add).slice(0, 12);
 
   return `
     <div class="hero-grid">
       <div>
-        <div class="eyebrow">${tr('FRONTIER INFRASTRUCTURE ATLAS · DEC 2026 EDITION', '前沿基础设施图谱 · 2026 年 12 月版')}</div>
+        <div class="eyebrow">${tr(`FRONTIER INFRASTRUCTURE ATLAS · UPDATED ${c.cutoff}`, `前沿基础设施图谱 · 更新至 ${c.cutoff}`)}</div>
         <h1>${tr('Environments are the <em class="accent-text">new pretraining corpus.</em>', '训练环境，正在成为<em class="accent-text">新的预训练语料。</em>')}</h1>
         <p class="lede">${tr(
           'Across PPO, GRPO, and every measured domain, scaling exponents strictly order as <b>environment &gt; task &gt; trajectory</b>. Explore how frontier labs engineer 380K-sandbox clusters, TITO gateways, isolated verifiers, and anti-hacking containment.',
@@ -341,13 +380,13 @@ function renderOverview() {
         <div class="cta-row">
           <a class="btn-primary" href="#architecture">${tr('Explore 5-Layer Architecture →', '查看五层解耦架构 →')}</a>
           <a class="pill" href="#atlas">${tr('Family Tree · Swimlanes · Timeline', '家族树 · 泳道图 · 时间轨迹')}</a>
-          <a class="pill" href="#library">${tr('Search 321 Sources', '检索 321 条来源')}</a>
+          <a class="pill" href="#library">${tr(`Search ${c.total} Sources`, `检索 ${c.total} 条来源`)}</a>
         </div>
         <div class="kpi-strip">
-          <div class="kpi" style="--accent:var(--mint)"><b>321</b><small>${tr('Curated sources (102 in 2026)', '精选一手来源（2026 年 102 条）')}</small></div>
+          <div class="kpi" style="--accent:var(--mint)"><b>${c.total}</b><small>${tr(`Curated sources (${c.year2026} in 2026)`, `精选一手来源（2026 年 ${c.year2026} 条）`)}</small></div>
           <div class="kpi" style="--accent:var(--sky)"><b>380K+</b><small>${tr('Peak live sandboxes (DSec)', '峰值并发沙箱（DeepSeek DSec）')}</small></div>
-          <div class="kpi" style="--accent:var(--amber)"><b>&lt;50 ms</b><small>${tr('microVM fork (AgentENV)', 'microVM 快照分叉（Kimi）')}</small></div>
-          <div class="kpi" style="--accent:var(--violet)"><b>12 Labs</b><small>${tr('13 RL frameworks · 24 sandboxes', '13 框架 · 24 沙箱 · 7 源码拆解')}</small></div>
+          <div class="kpi" style="--accent:var(--amber)"><b>1.0 ms</b><small>${tr('Pause flush / <50ms fork (OSbx/AENV)', '暂停刷盘 / <50ms fork（OSbx/AENV）')}</small></div>
+          <div class="kpi" style="--accent:var(--violet)"><b>12 Labs</b><small>${tr(`${c.frameworks} RL frameworks · ${c.sandboxes} sandboxes`, `${c.frameworks} 框架 · ${c.sandboxes} 沙箱 · 7 源码拆解`)}</small></div>
         </div>
       </div>
 
@@ -547,27 +586,27 @@ function renderAtlas() {
     `;
   }
 
+  const c = getCounts();
   return `
     <div class="eyebrow">${tr('UNIFIED VISUAL ATLAS', '全景可视化图谱')}</div>
     <h2>${tr('Family Tree, Lab Swimlanes & Time Trajectory', '技术家族树 · 前沿团队泳道图 · 演进时间轨迹')}</h2>
-    <p class="lede">${tr('Switch perspectives across the same 321-source corpus: taxonomic lineage, parallel lab trajectories, and historical velocity.', '在同一 321 篇实证语料上自由切换视角：技术血统家族树、12 家实验室并行泳道与历史增速轨迹。')}</p>
+    <p class="lede">${tr(`Switch perspectives across the same ${c.total}-source corpus (click any plate to zoom full-screen): taxonomic lineage, parallel lab trajectories, and historical velocity.`, `在同一 ${c.total} 篇实证语料上自由切换视角（点击任意图版可全屏放大）：技术血统家族树、12 家实验室并行泳道与历史增速轨迹。`)}</p>
     <div class="switcher" role="group" aria-label="Map view">
       <button type="button" data-map="tree" aria-pressed="${state.mapView === 'tree'}">${tr('🌳 Family Tree (6 Pillars)', '🌳 技术家族树（六大支柱）')}</button>
       <button type="button" data-map="lanes" aria-pressed="${state.mapView === 'lanes'}">${tr('🏊 Frontier Lab Swimlanes (12 Labs)', '🏊 前沿团队泳道图（12 团队）')}</button>
-      <button type="button" data-map="timeline" aria-pressed="${state.mapView === 'timeline'}">${tr('📈 Time Trajectory (2016–2026.12)', '📈 演进时间轨迹（2016–2026.12）')}</button>
+      <button type="button" data-map="timeline" aria-pressed="${state.mapView === 'timeline'}">${tr(`📈 Time Trajectory (2016–${c.cutoff.slice(0, 7)})`, `📈 演进时间轨迹（2016–${c.cutoff.slice(0, 7)}）`)}</button>
     </div>
     ${body}
   `;
 }
 
-function renderCompare() {
+function renderCompareResults() {
   const q = state.compareQuery.trim().toLowerCase();
   const filterRows = (rows) => !q ? rows : rows.filter((r) => Object.values(r).join(' ').toLowerCase().includes(q));
 
-  let content = '';
   if (state.compareSub === 'code') {
     const filtered = LOCAL_REPOS.filter((r) => !q || JSON.stringify(r).toLowerCase().includes(q));
-    content = `
+    return `
       <div class="grid-2">
         ${filtered.map((r) => `
           <div class="card" style="--accent:var(--mint)">
@@ -585,42 +624,44 @@ function renderCompare() {
         `).join('')}
       </div>
     `;
-  } else {
-    const mapKey = {
-      labs: ['labs', ['前沿团队', '代表成果(时间)', '环境/任务规模', 'Rollout 架构', '沙箱/执行基础设施', 'Verifier/Reward 设计']],
-      frameworks: ['frameworks', ['框架', '机构', 'GitHub Stars(约,2026-10)', 'Rollout 模式', '推理引擎', '训练后端', '环境接口', 'Off-policy 校正']],
-      sandboxes: ['sandboxes', ['系统/工作', '机构', '类型', '隔离/运行技术', '规模与并发', '延迟/效率', '关键机制']],
-      domains: ['domain_envs', ['领域', '环境', '任务来源/构建', '规模', '奖励/验证', '特点']],
-    }[state.compareSub];
-    const rows = filterRows(state.tables?.[mapKey[0]] || []);
-    const cols = mapKey[1];
-    content = `
-      <p class="meta">${tr(`Showing ${rows.length} entries`, `当前显示 ${rows.length} 条对比记录`)}</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead>
-          <tbody>
-            ${rows.map((r) => `<tr>${cols.map((c, idx) => `<td>${idx === 0 ? `<b>${esc(r[c] || '—')}</b>` : esc(r[c] || '—')}</td>`).join('')}</tr>`).join('')}
-          </tbody>
-        </table>
-      </div>
-    `;
   }
+  const mapKey = {
+    labs: ['labs', ['前沿团队', '代表成果(时间)', '环境/任务规模', 'Rollout 架构', '沙箱/执行基础设施', 'Verifier/Reward 设计']],
+    frameworks: ['frameworks', ['框架', '机构', 'GitHub Stars(约,2026-10)', 'Rollout 模式', '推理引擎', '训练后端', '环境接口', 'Off-policy 校正']],
+    sandboxes: ['sandboxes', ['系统/工作', '机构', '类型', '隔离/运行技术', '规模与并发', '延迟/效率', '关键机制']],
+    domains: ['domain_envs', ['领域', '环境', '任务来源/构建', '规模', '奖励/验证', '特点']],
+  }[state.compareSub];
+  const rows = filterRows(state.tables?.[mapKey[0]] || []);
+  const cols = mapKey[1];
+  return `
+    <p class="meta">${tr(`Showing ${rows.length} entries`, `当前显示 ${rows.length} 条对比记录`)}</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>${cols.map((c) => `<th>${esc(c.replace('(约,2026-10)', '(approx.)'))}</th>`).join('')}</tr></thead>
+        <tbody>
+          ${rows.map((r) => `<tr>${cols.map((c, idx) => `<td>${idx === 0 ? `<b>${esc(r[c] || '—')}</b>` : esc(r[c] || '—')}</td>`).join('')}</tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
 
+function renderCompare() {
+  const c = getCounts();
   return `
     <div class="eyebrow">${tr('SIDE-BY-SIDE ENGINEERING MATRICES', '横向工程对比矩阵')}</div>
     <h2>${tr('Frontier Labs, RL Frameworks, Sandboxes & Primary Codebases', '前沿团队 · RL 框架 · 沙箱规模 · 一手源码解剖')}</h2>
     <div class="switcher">
-      <button type="button" data-cmp="labs" aria-pressed="${state.compareSub === 'labs'}">${tr('Frontier Labs (14)', '前沿团队画像 (14)')}</button>
-      <button type="button" data-cmp="frameworks" aria-pressed="${state.compareSub === 'frameworks'}">${tr('RL Frameworks (13)', 'RL 训练框架 (13)')}</button>
-      <button type="button" data-cmp="sandboxes" aria-pressed="${state.compareSub === 'sandboxes'}">${tr('Sandboxes (24)', '沙箱与规模 (24)')}</button>
-      <button type="button" data-cmp="domains" aria-pressed="${state.compareSub === 'domains'}">${tr('Domain Envs (39)', '领域环境 (39)')}</button>
+      <button type="button" data-cmp="labs" aria-pressed="${state.compareSub === 'labs'}">${tr(`Frontier Labs (${c.labs})`, `前沿团队画像 (${c.labs})`)}</button>
+      <button type="button" data-cmp="frameworks" aria-pressed="${state.compareSub === 'frameworks'}">${tr(`RL Frameworks (${c.frameworks})`, `RL 训练框架 (${c.frameworks})`)}</button>
+      <button type="button" data-cmp="sandboxes" aria-pressed="${state.compareSub === 'sandboxes'}">${tr(`Sandboxes (${c.sandboxes})`, `沙箱与规模 (${c.sandboxes})`)}</button>
+      <button type="button" data-cmp="domains" aria-pressed="${state.compareSub === 'domains'}">${tr(`Domain Envs (${c.domains})`, `领域环境 (${c.domains})`)}</button>
       <button type="button" data-cmp="code" aria-pressed="${state.compareSub === 'code'}">${tr('7 Local Codebases', '7 大开源源码拆解')}</button>
     </div>
     <div class="filter-bar">
-      <input type="search" id="cmp-search" value="${esc(state.compareQuery)}" placeholder="${tr('Filter by lab, framework, sandbox, metric (e.g. DSec, Firecracker, R3, Harbor)…', '按团队、框架、沙箱或关键词筛选（如 DSec、Firecracker、R3、Harbor）…')}">
+      <input type="search" id="cmp-search" value="${esc(state.compareQuery)}" placeholder="${tr('Press / to filter by lab, framework, sandbox, metric (e.g. DSec, OpenSandbox, Yucca, Tree-MSA)…', '按 / 快捷键按团队、框架、沙箱或关键词筛选（如 DSec、OpenSandbox、Yucca、Tree-MSA）…')}">
     </div>
-    ${content}
+    <div id="cmp-results">${renderCompareResults()}</div>
   `;
 }
 
@@ -698,9 +739,9 @@ function renderDefense() {
 
 function mdToHtml(md) {
   const lines = md.split('\n');
-  let out = [], inCode = false, codeLang = '', codeBuf = [], inList = false, inTable = false, tableRows = [];
+  let out = [], inCode = false, codeLang = '', codeBuf = [], inMath = false, mathBuf = [], listTag = '', inTable = false, tableRows = [];
 
-  const flushList = () => { if (inList) { out.push('</ul>'); inList = false; } };
+  const flushList = () => { if (listTag) { out.push(`</${listTag}>`); listTag = ''; } };
   const flushTable = () => {
     if (!inTable) return;
     if (tableRows.length >= 2) {
@@ -729,6 +770,21 @@ function mdToHtml(md) {
       continue;
     }
     if (inCode) { codeBuf.push(line); continue; }
+    if (line.trim() === '$$') {
+      flushList(); flushTable();
+      if (!inMath) { inMath = true; mathBuf = []; }
+      else {
+        out.push(`<div class="math-block">${esc(mathBuf.join('\n'))}</div>`);
+        inMath = false;
+      }
+      continue;
+    }
+    if (inMath) { mathBuf.push(line); continue; }
+    if (line.trim().startsWith('$$') && line.trim().endsWith('$$') && line.trim().length > 4) {
+      flushList(); flushTable();
+      out.push(`<div class="math-block">${esc(line.trim().slice(2, -2).trim())}</div>`);
+      continue;
+    }
     if (line.trim().startsWith('|') && line.trim().endsWith('|')) {
       flushList();
       inTable = true;
@@ -738,12 +794,18 @@ function mdToHtml(md) {
       flushTable();
     }
     if (!line.trim()) { flushList(); continue; }
+    if (/^---+$/.test(line.trim())) { flushList(); out.push('<hr>'); continue; }
     if (line.startsWith('### ')) { flushList(); out.push(`<h3>${inline(line.slice(4))}</h3>`); continue; }
     if (line.startsWith('#### ')) { flushList(); out.push(`<h4>${inline(line.slice(5))}</h4>`); continue; }
     if (line.startsWith('> ')) { flushList(); out.push(`<blockquote>${inline(line.slice(2))}</blockquote>`); continue; }
     if (/^[-*]\s+/.test(line.trim())) {
-      if (!inList) { out.push('<ul>'); inList = true; }
+      if (listTag !== 'ul') { flushList(); out.push('<ul>'); listTag = 'ul'; }
       out.push(`<li>${inline(line.trim().replace(/^[-*]\s+/, ''))}</li>`);
+      continue;
+    }
+    if (/^\d+\.\s+/.test(line.trim())) {
+      if (listTag !== 'ol') { flushList(); out.push('<ol>'); listTag = 'ol'; }
+      out.push(`<li>${inline(line.trim().replace(/^\d+\.\s+/, ''))}</li>`);
       continue;
     }
     flushList();
@@ -781,12 +843,8 @@ function renderGuide() {
   `;
 }
 
-function renderLibrary() {
+function renderLibraryResults() {
   const all = state.sources || [];
-  const cats = [...new Set(all.map((s) => s.category_en))].sort();
-  const labs = [...new Set(all.map((s) => s.lab).filter((l) => l && l !== 'Other'))].sort();
-  const years = [...new Set(all.map((s) => String(s.year)).filter((y) => y !== '0'))].sort().reverse();
-
   const q = state.libQuery.trim().toLowerCase();
   const filtered = all.filter((s) => {
     if (state.libCat !== 'ALL' && s.category_en !== state.libCat) return false;
@@ -801,38 +859,19 @@ function renderLibrary() {
     return true;
   });
 
+  if (state.libSort === 'importance') {
+    filtered.sort((a, b) => (b.importance - a.importance) || b.date.localeCompare(a.date));
+  } else if (state.libSort === 'id') {
+    filtered.sort((a, b) => Number(a.id.slice(1)) - Number(b.id.slice(1)));
+  }
+
   const pageSize = 25;
   const maxPage = Math.max(0, Math.ceil(filtered.length / pageSize) - 1);
   if (state.libPage > maxPage) state.libPage = 0;
   const pageItems = filtered.slice(state.libPage * pageSize, (state.libPage + 1) * pageSize);
 
   return `
-    <div class="eyebrow">${tr('SEARCHABLE EVIDENCE CORPUS · 321 SOURCES', '可检索实证文献库 · 321 条来源')}</div>
-    <h2>${tr('Full Primary-Source Index (2018 – Dec 2026)', '完整一手来源索引（2018 – 2026.12）')}</h2>
-    <div class="tools">
-      <a class="pill" href="data/sources.csv" download>${tr('Download CSV (321 rows)', '下载 CSV（321 条）')}</a>
-      <a class="pill" href="data/sources.json" download>${tr('Download JSON', '下载 JSON')}</a>
-      <a class="pill" href="survey/Agentic_RL_Gym_Sources.xlsx" download>${tr('Download 12-Sheet Excel', '下载 12 表 Excel 工作簿')}</a>
-    </div>
-    <div class="filter-bar">
-      <input type="search" id="lib-search" value="${esc(state.libQuery)}" placeholder="${tr('Search title, lab, sandbox, paper, metric (e.g. DSec, Harbor, CISPO, Lean, GRAFT)…', '搜索标题、团队、沙箱、论文或指标（如 DSec、Harbor、CISPO、Lean、GRAFT）…')}">
-      <select id="lib-cat">
-        <option value="ALL">${tr('All Categories', '全部分类')}</option>
-        ${cats.map((c) => `<option value="${esc(c)}"${state.libCat === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}
-      </select>
-      <select id="lib-lab">
-        <option value="ALL">${tr('All Labs', '全部团队')}</option>
-        ${labs.map((l) => `<option value="${esc(l)}"${state.libLab === l ? ' selected' : ''}>${esc(l)}</option>`).join('')}
-      </select>
-      <select id="lib-year">
-        <option value="ALL">${tr('All Years', '全部年份')}</option>
-        ${years.map((y) => `<option value="${esc(y)}"${state.libYear === y ? ' selected' : ''}>${esc(y)}</option>`).join('')}
-      </select>
-      <button type="button" data-lib-must="1" aria-pressed="${state.libMustOnly}">★5 ${tr('Must-Read', '必读核心')}</button>
-      <button type="button" data-lib-q4="1" aria-pressed="${state.libQ4Only}">${tr('2026 Q4 New (12)', '2026 Q4 新增 (12)')}</button>
-    </div>
     <p class="meta">${tr(`Matched ${filtered.length} of ${all.length} sources · Page ${state.libPage + 1}/${maxPage + 1}`, `匹配 ${filtered.length} / ${all.length} 条来源 · 第 ${state.libPage + 1}/${maxPage + 1} 页`)}</p>
-
     <div>
       ${pageItems.map((s) => `
         <article class="source-item" style="--accent:${s.frontier_add ? 'var(--coral)' : s.importance === 5 ? 'var(--mint)' : 'var(--sky)'}">
@@ -862,9 +901,52 @@ function renderLibrary() {
   `;
 }
 
+function renderLibrary() {
+  const c = getCounts();
+  const all = state.sources || [];
+  const cats = [...new Set(all.map((s) => s.category_en))].sort();
+  const labs = [...new Set(all.map((s) => s.lab).filter((l) => l && l !== 'Other'))].sort();
+  const years = [...new Set(all.map((s) => String(s.year)).filter((y) => y !== '0'))].sort().reverse();
+  const hasFilter = Boolean(state.libQuery || state.libCat !== 'ALL' || state.libLab !== 'ALL' || state.libYear !== 'ALL' || state.libMustOnly || state.libQ4Only || state.libSort !== 'newest');
+
+  return `
+    <div class="eyebrow">${tr(`SEARCHABLE EVIDENCE CORPUS · ${c.total} SOURCES`, `可检索实证文献库 · ${c.total} 条来源`)}</div>
+    <h2>${tr(`Full Primary-Source Index (2018 – ${c.cutoff})`, `完整一手来源索引（2018 – ${c.cutoff}）`)}</h2>
+    <div class="tools">
+      <a class="pill" href="data/sources.csv" download>${tr(`Download CSV (${c.total} rows)`, `下载 CSV（${c.total} 条）`)}</a>
+      <a class="pill" href="data/sources.json" download>${tr('Download JSON', '下载 JSON')}</a>
+      <a class="pill" href="survey/Agentic_RL_Gym_Sources.xlsx" download>${tr('Download 12-Sheet Excel', '下载 12 表 Excel 工作簿')}</a>
+    </div>
+    <div class="filter-bar">
+      <input type="search" id="lib-search" value="${esc(state.libQuery)}" placeholder="${tr('Press / to search title, lab, sandbox, paper, metric (e.g. OpenSandbox, Yucca, Tree-MSA, TMin)…', '按 / 快捷键搜索标题、团队、沙箱、论文或指标（如 OpenSandbox、Yucca、Tree-MSA、TMin）…')}">
+      <select id="lib-cat">
+        <option value="ALL">${tr('All Categories', '全部分类')}</option>
+        ${cats.map((cat) => `<option value="${esc(cat)}"${state.libCat === cat ? ' selected' : ''}>${esc(cat)}</option>`).join('')}
+      </select>
+      <select id="lib-lab">
+        <option value="ALL">${tr('All Labs', '全部团队')}</option>
+        ${labs.map((l) => `<option value="${esc(l)}"${state.libLab === l ? ' selected' : ''}>${esc(l)}</option>`).join('')}
+      </select>
+      <select id="lib-year">
+        <option value="ALL">${tr('All Years', '全部年份')}</option>
+        ${years.map((y) => `<option value="${esc(y)}"${state.libYear === y ? ' selected' : ''}>${esc(y)}</option>`).join('')}
+      </select>
+      <select id="lib-sort" aria-label="Sort order">
+        <option value="newest"${state.libSort === 'newest' ? ' selected' : ''}>${tr('Sort: Newest', '排序：最新优先')}</option>
+        <option value="importance"${state.libSort === 'importance' ? ' selected' : ''}>${tr('Sort: ★5 First', '排序：重要度优先')}</option>
+        <option value="id"${state.libSort === 'id' ? ' selected' : ''}>${tr('Sort: ID (S001→)', '排序：编号顺序')}</option>
+      </select>
+      <button type="button" data-lib-must="1" aria-pressed="${state.libMustOnly}">★5 ${tr('Must-Read', '必读核心')} (${c.mustRead})</button>
+      <button type="button" data-lib-q4="1" aria-pressed="${state.libQ4Only}">${tr(`2026 Q4 New (${c.frontier})`, `2026 Q4 新增 (${c.frontier})`)}</button>
+      ${hasFilter ? `<button type="button" data-lib-reset="1">${tr('↺ Reset', '↺ 重置筛选')}</button>` : ''}
+    </div>
+    <div id="lib-results">${renderLibraryResults()}</div>
+  `;
+}
+
 async function render() {
-  renderNav();
   await ensureData();
+  renderNav();
   if (state.loadError) {
     main.innerHTML = `<div class="inspector" style="--accent:var(--coral)"><h3>Data load failed</h3><p>${esc(state.loadError)}</p><p class="meta">Serve via HTTP (e.g. <code>python3 -m http.server</code>) or view on GitHub Pages.</p></div>`;
     return;
@@ -883,7 +965,7 @@ async function render() {
 
 function readHash() {
   const h = (location.hash || '#overview').replace(/^#/, '').split('/')[0];
-  state.tab = TABS.some(([id]) => id === h) ? h : 'overview';
+  state.tab = getTabs().some(([id]) => id === h) ? h : 'overview';
   if (state.tab !== 'architecture' && state.lifeTimer) {
     clearInterval(state.lifeTimer);
     state.lifeTimer = null;
@@ -900,6 +982,14 @@ langBtn.addEventListener('click', () => {
 });
 
 main.addEventListener('click', (e) => {
+  const plateImg = e.target.closest('.plate img');
+  if (plateImg && plateModal && plateModalImg) {
+    plateModalImg.src = plateImg.getAttribute('src') || '';
+    plateModalImg.alt = plateImg.alt || 'Diagram';
+    if (plateModalTitle) plateModalTitle.textContent = plateImg.alt || 'Full-resolution diagram';
+    if (typeof plateModal.showModal === 'function') plateModal.showModal();
+    return;
+  }
   const btn = e.target.closest('button');
   if (!btn) return;
   if (btn.dataset.simMode) { state.simMode = btn.dataset.simMode; render(); }
@@ -919,15 +1009,45 @@ main.addEventListener('click', (e) => {
   else if (btn.dataset.guideId) { state.guideChapter = btn.dataset.guideId; window.scrollTo({ top: 0, behavior: 'smooth' }); render(); }
   else if (btn.dataset.libMust) { state.libMustOnly = !state.libMustOnly; state.libPage = 0; render(); }
   else if (btn.dataset.libQ4) { state.libQ4Only = !state.libQ4Only; state.libPage = 0; render(); }
+  else if (btn.dataset.libReset) {
+    state.libQuery = ''; state.libCat = 'ALL'; state.libLab = 'ALL'; state.libYear = 'ALL';
+    state.libSort = 'newest'; state.libMustOnly = false; state.libQ4Only = false; state.libPage = 0;
+    render();
+  }
   else if (btn.dataset.libPage !== undefined) { state.libPage = Number(btn.dataset.libPage); window.scrollTo({ top: 0, behavior: 'smooth' }); render(); }
+});
+
+main.addEventListener('compositionstart', () => { state.isComposing = true; });
+main.addEventListener('compositionend', (e) => {
+  state.isComposing = false;
+  const el = e.target;
+  if (el.id === 'cmp-search') {
+    state.compareQuery = el.value;
+    const box = document.getElementById('cmp-results');
+    if (box) box.innerHTML = renderCompareResults();
+  } else if (el.id === 'lib-search') {
+    state.libQuery = el.value;
+    state.libPage = 0;
+    const box = document.getElementById('lib-results');
+    if (box) box.innerHTML = renderLibraryResults();
+  }
 });
 
 main.addEventListener('input', (e) => {
   const el = e.target;
   if (el.dataset.simEta !== undefined) { state.simEta = Number(el.value); render(); }
   else if (el.dataset.simGroup !== undefined) { state.simGroup = Number(el.value); render(); }
-  else if (el.id === 'cmp-search') { state.compareQuery = el.value; render(); document.getElementById('cmp-search')?.focus(); }
-  else if (el.id === 'lib-search') { state.libQuery = el.value; state.libPage = 0; render(); const inp = document.getElementById('lib-search'); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } }
+  else if (el.id === 'cmp-search' && !state.isComposing) {
+    state.compareQuery = el.value;
+    const box = document.getElementById('cmp-results');
+    if (box) box.innerHTML = renderCompareResults();
+  }
+  else if (el.id === 'lib-search' && !state.isComposing) {
+    state.libQuery = el.value;
+    state.libPage = 0;
+    const box = document.getElementById('lib-results');
+    if (box) box.innerHTML = renderLibraryResults();
+  }
 });
 
 main.addEventListener('change', (e) => {
@@ -941,6 +1061,22 @@ main.addEventListener('change', (e) => {
   else if (el.id === 'lib-cat') { state.libCat = el.value; state.libPage = 0; render(); }
   else if (el.id === 'lib-lab') { state.libLab = el.value; state.libPage = 0; render(); }
   else if (el.id === 'lib-year') { state.libYear = el.value; state.libPage = 0; render(); }
+  else if (el.id === 'lib-sort') { state.libSort = el.value; state.libPage = 0; render(); }
+});
+
+if (plateModal && plateModalClose) {
+  plateModalClose.addEventListener('click', () => plateModal.close());
+  plateModal.addEventListener('click', (e) => { if (e.target === plateModal) plateModal.close(); });
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName || '')) {
+    const target = document.getElementById('lib-search') || document.getElementById('cmp-search');
+    if (target) {
+      e.preventDefault();
+      target.focus();
+    }
+  }
 });
 
 window.addEventListener('hashchange', () => { readHash(); render(); window.scrollTo({ top: 0 }); });

@@ -1,0 +1,19 @@
+name: Report a Broken Link, Metric Error, or Web Atlas Bug
+description: Flag an inaccurate figure, broken link, or interactive Web Atlas issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: File / Section / Source ID
+      placeholder: "e.g., S322, README.md, assets/app.mjs (#library)"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What Is Wrong & Evidence for Correction
+      placeholder: "Describe the issue and link the primary source if correcting a metric..."
+    validations:
+      required: true
