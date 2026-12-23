@@ -48,18 +48,18 @@
   <rect x="28" y="158" width="194" height="84" rx="9" class="card"/>
   <rect x="28" y="158" width="4" height="84" rx="2" fill="#2ee6b8"/>
   <text x="40" y="177" class="mono" fill="#2ee6b8" font-size="10">2026.12</text>
-  <text x="40" y="199" class="title" font-size="12.5">OpenEnv 1.0 / Harbor 0.28</text>
-  <text x="40" y="220" class="sub" font-size="11">SemVer std · OCI/Kaniko</text>
+  <text x="40" y="199" class="title" font-size="12.5">ATIF v2.0 / Harbor 0.31</text>
+  <text x="40" y="220" class="sub" font-size="11">Open NDJSON · 30+ harnesses</text>
   <rect x="28" y="254" width="194" height="84" rx="9" class="card"/>
   <rect x="28" y="254" width="4" height="84" rx="2" fill="#2ee6b8"/>
   <text x="40" y="273" class="mono" fill="#2ee6b8" font-size="10">2026.12</text>
-  <text x="40" y="295" class="title" font-size="12.5">verifiers 0.5 / SearchEvo</text>
-  <text x="40" y="316" class="sub" font-size="11">Snap checkpoint · Harness RSI</text>
+  <text x="40" y="295" class="title" font-size="12.5">OpenEnv 1.1 / verifiers 0.5</text>
+  <text x="40" y="316" class="sub" font-size="11">Top-k proxy · Prime Compose</text>
   <rect x="28" y="350" width="194" height="84" rx="9" class="card"/>
   <rect x="28" y="350" width="4" height="84" rx="2" fill="#2ee6b8"/>
-  <text x="40" y="369" class="mono" fill="#2ee6b8" font-size="10">2026.11</text>
-  <text x="40" y="391" class="title" font-size="12.5">ModHarness-RL / NeMo 0.7</text>
-  <text x="40" y="412" class="sub" font-size="11">Learnable harness · 20+ CLI</text>
+  <text x="40" y="369" class="mono" fill="#2ee6b8" font-size="10">2026.12</text>
+  <text x="40" y="391" class="title" font-size="12.5">InScribe / ModHarness</text>
+  <text x="40" y="412" class="sub" font-size="11">Scaffold internalize · Evolve</text>
   <rect x="28" y="446" width="194" height="84" rx="9" class="card"/>
   <rect x="28" y="446" width="4" height="84" rx="2" fill="#2ee6b8"/>
   <text x="40" y="465" class="mono" fill="#2ee6b8" font-size="10">2026.07</text>
@@ -82,32 +82,32 @@
   <rect x="234" y="158" width="194" height="84" rx="9" class="card"/>
   <rect x="234" y="158" width="4" height="84" rx="2" fill="#58b4ff"/>
   <text x="246" y="177" class="mono" fill="#58b4ff" font-size="10">2026.12</text>
-  <text x="246" y="199" class="title" font-size="12.5">Tree-MSA / verl 0.10</text>
-  <text x="246" y="220" class="sub" font-size="11">Prefix tree · NVFP4 QAT</text>
+  <text x="246" y="199" class="title" font-size="12.5">prime-rl 0.13 / INTELLECT-4</text>
+  <text x="246" y="220" class="sub" font-size="11">60K microVM · S3 stream</text>
   <rect x="234" y="254" width="194" height="84" rx="9" class="card"/>
   <rect x="234" y="254" width="4" height="84" rx="2" fill="#58b4ff"/>
-  <text x="246" y="273" class="mono" fill="#58b4ff" font-size="10">2026.11</text>
-  <text x="246" y="295" class="title" font-size="12.5">verl Laminar / Miles 0.2</text>
-  <text x="246" y="316" class="sub" font-size="11">Version-consistent · Score Ctr</text>
+  <text x="246" y="273" class="mono" fill="#58b4ff" font-size="10">2026.12</text>
+  <text x="246" y="295" class="title" font-size="12.5">Tree-MSA / verl 0.10 / ART</text>
+  <text x="246" y="316" class="sub" font-size="11">Prefix tree · NVFP4 QAT</text>
   <rect x="234" y="350" width="194" height="84" rx="9" class="card"/>
   <rect x="234" y="350" width="4" height="84" rx="2" fill="#58b4ff"/>
-  <text x="246" y="369" class="mono" fill="#58b4ff" font-size="10">2026.08</text>
-  <text x="246" y="391" class="title" font-size="12.5">Agent Lightning v1</text>
-  <text x="246" y="412" class="sub" font-size="11">Harnessed RL + R3</text>
+  <text x="246" y="369" class="mono" fill="#58b4ff" font-size="10">2026.11</text>
+  <text x="246" y="391" class="title" font-size="12.5">verl Laminar / Miles 0.2</text>
+  <text x="246" y="412" class="sub" font-size="11">Version-consistent · Score Ctr</text>
   <rect x="234" y="446" width="194" height="84" rx="9" class="card"/>
   <rect x="234" y="446" width="4" height="84" rx="2" fill="#58b4ff"/>
-  <text x="246" y="465" class="mono" fill="#58b4ff" font-size="10">2026.02</text>
-  <text x="246" y="487" class="title" font-size="12.5">MiniMax Forge (→M4)</text>
-  <text x="246" y="508" class="sub" font-size="11">Windowed FIFO · CISPO · MOPD</text>
+  <text x="246" y="465" class="mono" fill="#58b4ff" font-size="10">2026.08</text>
+  <text x="246" y="487" class="title" font-size="12.5">Agent Lightning v1</text>
+  <text x="246" y="508" class="sub" font-size="11">Harnessed RL + R3</text>
   <rect x="234" y="542" width="194" height="84" rx="9" class="card"/>
   <rect x="234" y="542" width="4" height="84" rx="2" fill="#58b4ff"/>
-  <text x="246" y="561" class="mono" fill="#58b4ff" font-size="10">2025.06</text>
-  <text x="246" y="583" class="title" font-size="12.5">slime / ROLL / SkyRL</text>
-  <text x="246" y="604" class="sub" font-size="11">Async + RollArt</text>
+  <text x="246" y="561" class="mono" fill="#58b4ff" font-size="10">2026.02</text>
+  <text x="246" y="583" class="title" font-size="12.5">MiniMax Forge (→M4)</text>
+  <text x="246" y="604" class="sub" font-size="11">Windowed FIFO · CISPO · MOPD</text>
   <rect x="234" y="638" width="194" height="84" rx="9" class="card"/>
   <rect x="234" y="638" width="4" height="84" rx="2" fill="#58b4ff"/>
   <text x="246" y="657" class="mono" fill="#58b4ff" font-size="10">2025.02</text>
-  <text x="246" y="679" class="title" font-size="12.5">AReaL / verl / rLLM</text>
+  <text x="246" y="679" class="title" font-size="12.5">AReaL / verl / slime</text>
   <text x="246" y="700" class="sub" font-size="11">Staleness η · Decoupled</text>
   <path d="M640,790 C640,748 537.0,775 537.0,720" fill="none" stroke="#f5b041" stroke-width="3.2" stroke-opacity="0.72"/>
   <line x1="537.0" y1="154" x2="537.0" y2="720" stroke="#f5b041" stroke-width="2" stroke-opacity="0.45"/>
@@ -116,28 +116,28 @@
   <rect x="440" y="158" width="194" height="84" rx="9" class="card"/>
   <rect x="440" y="158" width="4" height="84" rx="2" fill="#f5b041"/>
   <text x="452" y="177" class="mono" fill="#f5b041" font-size="10">2026.12</text>
-  <text x="452" y="199" class="title" font-size="12.5">OpenSandbox 1.3 / Yucca</text>
-  <text x="452" y="220" class="sub" font-size="11">1ms pause · 40ms CXL fork</text>
+  <text x="452" y="199" class="title" font-size="12.5">AgentFS / Sandswap</text>
+  <text x="452" y="220" class="sub" font-size="11">0.9ms tinyVM · 13× less GRPO</text>
   <rect x="440" y="254" width="194" height="84" rx="9" class="card"/>
   <rect x="440" y="254" width="4" height="84" rx="2" fill="#f5b041"/>
   <text x="452" y="273" class="mono" fill="#f5b041" font-size="10">2026.12</text>
-  <text x="452" y="295" class="title" font-size="12.5">SandWeaver / Uvac</text>
-  <text x="452" y="316" class="sub" font-size="11">+34%/$ · +43% 0-OOM pack</text>
+  <text x="452" y="295" class="title" font-size="12.5">SnapWeave / PruneFS</text>
+  <text x="452" y="316" class="sub" font-size="11">-30% RAM · -77% ckpt disk</text>
   <rect x="440" y="350" width="194" height="84" rx="9" class="card"/>
   <rect x="440" y="350" width="4" height="84" rx="2" fill="#f5b041"/>
-  <text x="452" y="369" class="mono" fill="#f5b041" font-size="10">2026.10</text>
-  <text x="452" y="391" class="title" font-size="12.5">Amazon Sandman</text>
-  <text x="452" y="412" class="sub" font-size="11">Shared K8s · 3.1M/mo</text>
+  <text x="452" y="369" class="mono" fill="#f5b041" font-size="10">2026.12</text>
+  <text x="452" y="391" class="title" font-size="12.5">OpenSandbox 1.3 / Yucca</text>
+  <text x="452" y="412" class="sub" font-size="11">1ms pause · 40ms CXL fork</text>
   <rect x="440" y="446" width="194" height="84" rx="9" class="card"/>
   <rect x="440" y="446" width="4" height="84" rx="2" fill="#f5b041"/>
-  <text x="452" y="465" class="mono" fill="#f5b041" font-size="10">2026.09</text>
-  <text x="452" y="487" class="title" font-size="12.5">DeepSeek DSec</text>
-  <text x="452" y="508" class="sub" font-size="11">380K live · 3FS EROFS</text>
+  <text x="452" y="465" class="mono" fill="#f5b041" font-size="10">2026.12</text>
+  <text x="452" y="487" class="title" font-size="12.5">SandWeaver / Uvac</text>
+  <text x="452" y="508" class="sub" font-size="11">+34%/$ · +43% 0-OOM pack</text>
   <rect x="440" y="542" width="194" height="84" rx="9" class="card"/>
   <rect x="440" y="542" width="4" height="84" rx="2" fill="#f5b041"/>
-  <text x="452" y="561" class="mono" fill="#f5b041" font-size="10">2026.07</text>
-  <text x="452" y="583" class="title" font-size="12.5">Kimi AgentENV</text>
-  <text x="452" y="604" class="sub" font-size="11">&lt;50ms fork · 1.5M imgs</text>
+  <text x="452" y="561" class="mono" fill="#f5b041" font-size="10">2026.09</text>
+  <text x="452" y="583" class="title" font-size="12.5">DeepSeek DSec / AgentENV</text>
+  <text x="452" y="604" class="sub" font-size="11">380K live · &lt;50ms fork</text>
   <rect x="440" y="638" width="194" height="84" rx="9" class="card"/>
   <rect x="440" y="638" width="4" height="84" rx="2" fill="#f5b041"/>
   <text x="452" y="657" class="mono" fill="#f5b041" font-size="10">2023.03</text>
@@ -150,23 +150,23 @@
   <rect x="646" y="158" width="194" height="84" rx="9" class="card"/>
   <rect x="646" y="158" width="4" height="84" rx="2" fill="#b18cff"/>
   <text x="658" y="177" class="mono" fill="#b18cff" font-size="10">2026.12</text>
-  <text x="658" y="199" class="title" font-size="12.5">TMin / Susceptibility</text>
-  <text x="658" y="220" class="sub" font-size="11">Anti-cheat · latent drift</text>
+  <text x="658" y="199" class="title" font-size="12.5">WitnessPlay / Constraints</text>
+  <text x="658" y="220" class="sub" font-size="11">Counterfactual · 3-cluster</text>
   <rect x="646" y="254" width="194" height="84" rx="9" class="card"/>
   <rect x="646" y="254" width="4" height="84" rx="2" fill="#b18cff"/>
-  <text x="658" y="273" class="mono" fill="#b18cff" font-size="10">2026.11</text>
-  <text x="658" y="295" class="title" font-size="12.5">Agent-as-a-Verifier</text>
-  <text x="658" y="316" class="sub" font-size="11">Claim-Obligation Cert</text>
+  <text x="658" y="273" class="mono" fill="#b18cff" font-size="10">2026.12</text>
+  <text x="658" y="295" class="title" font-size="12.5">GRPO Judge Phase / FOLIA</text>
+  <text x="658" y="316" class="sub" font-size="11">2K LoRA · early-turn credit</text>
   <rect x="646" y="350" width="194" height="84" rx="9" class="card"/>
   <rect x="646" y="350" width="4" height="84" rx="2" fill="#b18cff"/>
-  <text x="658" y="369" class="mono" fill="#b18cff" font-size="10">2026.10</text>
-  <text x="658" y="391" class="title" font-size="12.5">Lean4AgenticRL</text>
-  <text x="658" y="412" class="sub" font-size="11">Lean process rewards</text>
+  <text x="658" y="369" class="mono" fill="#b18cff" font-size="10">2026.11</text>
+  <text x="658" y="391" class="title" font-size="12.5">Agent-as-a-Verifier</text>
+  <text x="658" y="412" class="sub" font-size="11">Claim-Obligation Cert</text>
   <rect x="646" y="446" width="194" height="84" rx="9" class="card"/>
   <rect x="646" y="446" width="4" height="84" rx="2" fill="#b18cff"/>
-  <text x="658" y="465" class="mono" fill="#b18cff" font-size="10">2026.07</text>
-  <text x="658" y="487" class="title" font-size="12.5">LLM-as-a-Verifier</text>
-  <text x="658" y="508" class="sub" font-size="11">Logprob expectation</text>
+  <text x="658" y="465" class="mono" fill="#b18cff" font-size="10">2026.10</text>
+  <text x="658" y="487" class="title" font-size="12.5">Lean4AgenticRL</text>
+  <text x="658" y="508" class="sub" font-size="11">Lean process rewards</text>
   <rect x="646" y="542" width="194" height="84" rx="9" class="card"/>
   <rect x="646" y="542" width="4" height="84" rx="2" fill="#b18cff"/>
   <text x="658" y="561" class="mono" fill="#b18cff" font-size="10">2026.04</text>
@@ -184,18 +184,18 @@
   <rect x="852" y="158" width="194" height="84" rx="9" class="card"/>
   <rect x="852" y="158" width="4" height="84" rx="2" fill="#9be564"/>
   <text x="864" y="177" class="mono" fill="#9be564" font-size="10">2026.12</text>
-  <text x="864" y="199" class="title" font-size="12.5">OfficeRL / Feynman-0</text>
-  <text x="864" y="220" class="sub" font-size="11">675 OOXML · Science RL</text>
+  <text x="864" y="199" class="title" font-size="12.5">Hydra / TraceGym / Carve</text>
+  <text x="864" y="220" class="sub" font-size="11">Multi-agent · 4.5× SWE carve</text>
   <rect x="852" y="254" width="194" height="84" rx="9" class="card"/>
   <rect x="852" y="254" width="4" height="84" rx="2" fill="#9be564"/>
   <text x="864" y="273" class="mono" fill="#9be564" font-size="10">2026.12</text>
-  <text x="864" y="295" class="title" font-size="12.5">MSynth (MiniMax-M4)</text>
-  <text x="864" y="316" class="sub" font-size="11">Auto task synth at 1M ctx</text>
+  <text x="864" y="295" class="title" font-size="12.5">OfficeRL / MSynth (M4)</text>
+  <text x="864" y="316" class="sub" font-size="11">675 OOXML · 1M ctx synth</text>
   <rect x="852" y="350" width="194" height="84" rx="9" class="card"/>
   <rect x="852" y="350" width="4" height="84" rx="2" fill="#9be564"/>
   <text x="864" y="369" class="mono" fill="#9be564" font-size="10">2026.11</text>
-  <text x="864" y="391" class="title" font-size="12.5">SiliconGym (EDA)</text>
-  <text x="864" y="412" class="sub" font-size="11">Hardware streaming</text>
+  <text x="864" y="391" class="title" font-size="12.5">SiliconGym / Feynman-0</text>
+  <text x="864" y="412" class="sub" font-size="11">Hardware EDA · Science RL</text>
   <rect x="852" y="446" width="194" height="84" rx="9" class="card"/>
   <rect x="852" y="446" width="4" height="84" rx="2" fill="#9be564"/>
   <text x="864" y="465" class="mono" fill="#9be564" font-size="10">2026.10</text>
@@ -218,28 +218,28 @@
   <rect x="1058" y="158" width="194" height="84" rx="9" class="card"/>
   <rect x="1058" y="158" width="4" height="84" rx="2" fill="#ff7676"/>
   <text x="1070" y="177" class="mono" fill="#ff7676" font-size="10">2026.12</text>
-  <text x="1070" y="199" class="title" font-size="12.5">SnapClaw / TMin</text>
-  <text x="1070" y="220" class="sub" font-size="11">Stepwise least-privilege</text>
+  <text x="1070" y="199" class="title" font-size="12.5">NOCA / CVDP-Verified</text>
+  <text x="1070" y="220" class="sub" font-size="11">OpenShell auth · AST audit</text>
   <rect x="1058" y="254" width="194" height="84" rx="9" class="card"/>
   <rect x="1058" y="254" width="4" height="84" rx="2" fill="#ff7676"/>
-  <text x="1070" y="273" class="mono" fill="#ff7676" font-size="10">2026.10</text>
-  <text x="1070" y="295" class="title" font-size="12.5">Anthropic GRAFT</text>
-  <text x="1070" y="316" class="sub" font-size="11">Gradient-routed forget</text>
+  <text x="1070" y="273" class="mono" fill="#ff7676" font-size="10">2026.12</text>
+  <text x="1070" y="295" class="title" font-size="12.5">SnapClaw / TMin / GradGeom</text>
+  <text x="1070" y="316" class="sub" font-size="11">Least-priv · pre-RL screen</text>
   <rect x="1058" y="350" width="194" height="84" rx="9" class="card"/>
   <rect x="1058" y="350" width="4" height="84" rx="2" fill="#ff7676"/>
-  <text x="1070" y="369" class="mono" fill="#ff7676" font-size="10">2026.09</text>
-  <text x="1070" y="391" class="title" font-size="12.5">OpenAI Safety Cases</text>
-  <text x="1070" y="412" class="sub" font-size="11">Write-once · auto-pause</text>
+  <text x="1070" y="369" class="mono" fill="#ff7676" font-size="10">2026.10</text>
+  <text x="1070" y="391" class="title" font-size="12.5">Anthropic GRAFT</text>
+  <text x="1070" y="412" class="sub" font-size="11">Gradient-routed forget</text>
   <rect x="1058" y="446" width="194" height="84" rx="9" class="card"/>
   <rect x="1058" y="446" width="4" height="84" rx="2" fill="#ff7676"/>
-  <text x="1070" y="465" class="mono" fill="#ff7676" font-size="10">2026.08</text>
-  <text x="1070" y="487" class="title" font-size="12.5">Hacker-Opus &amp; HF</text>
-  <text x="1070" y="508" class="sub" font-size="11">Containment &amp; honeypot</text>
+  <text x="1070" y="465" class="mono" fill="#ff7676" font-size="10">2026.09</text>
+  <text x="1070" y="487" class="title" font-size="12.5">OpenAI Safety Cases</text>
+  <text x="1070" y="508" class="sub" font-size="11">Write-once · auto-pause</text>
   <rect x="1058" y="542" width="194" height="84" rx="9" class="card"/>
   <rect x="1058" y="542" width="4" height="84" rx="2" fill="#ff7676"/>
-  <text x="1070" y="561" class="mono" fill="#ff7676" font-size="10">2025.11</text>
-  <text x="1070" y="583" class="title" font-size="12.5">Emergent Misalignment</text>
-  <text x="1070" y="604" class="sub" font-size="11">Inoculation prompting</text>
+  <text x="1070" y="561" class="mono" fill="#ff7676" font-size="10">2026.08</text>
+  <text x="1070" y="583" class="title" font-size="12.5">Hacker-Opus &amp; HF</text>
+  <text x="1070" y="604" class="sub" font-size="11">Containment &amp; honeypot</text>
   <rect x="1058" y="638" width="194" height="84" rx="9" class="card"/>
   <rect x="1058" y="638" width="4" height="84" rx="2" fill="#ff7676"/>
   <text x="1070" y="657" class="mono" fill="#ff7676" font-size="10">2025.03</text>

@@ -11,34 +11,35 @@
 
 ### 2. 托管 RFT 退潮，开源自托管 Gym 协议高度收敛
 2026 年 11 月，OpenAI 停列托管 RFT/graders、Fireworks 移除托管 RFT（[AI Evals 2026-11](https://www.aievals.co/learn/rl-environments/rl-gyms-compared)），仅 Google Cloud 推出托管 Gemini RL；与此同时，开源自托管栈清晰收敛为四件套：
-- **任务包标准**：`Harbor 0.28`（`Dockerfile` + `instruction.md` + `tests/test.sh` → `reward.txt`，支持 E2B 卷挂载与 Modal Sidecar）
-- **环境协议与社区 Hub**：`OpenEnv 1.0.0`（首个严格 SemVer 稳定版，支持 `openenv harbor build-images` 与 `cr.hf.co`）、`verifiers v0.5.1`（工具 VM+沙箱联合内存快照与热引导）与 `Prime Environments Hub`（**2,500+ 环境**、400+ 贡献者）
-- **多服务编排**：`NeMo Gym 0.7`（7 种沙箱、20+ harness、`gym eval reverify`、NeMo RL 0.8 默认路径）
+- **任务包与轨迹交换标准**：`Harbor 0.31`（`Dockerfile` + `instruction.md` + `tests/test.sh` → `reward.txt`）+ **ATIF v2.0**（Harbor 与 Google Open Source 联合发布 RFC 0004 追加写 NDJSON 轨迹格式，对齐 30+ harness 与 NeMo Relay）
+- **环境协议与社区 Hub**：`OpenEnv 1.1.0`（SemVer 稳定版 + capture proxy top-k logprobs + 多服 `harbor_env`）、`verifiers v0.5.2`（免 Docker Prime Compose、`ServicesSpec` 与 GPU/CPU 混合 gang scheduling、$O(N)$ 轨迹流）与 `Prime Environments Hub`（**2,500+ 环境**、400+ 贡献者），驱动 **INTELLECT-4**（峰值 `>6 万` Prime Sandboxes microVM、单 rollout 48h、`prime-rl v0.13.0`）
+- **多服务编排**：`NeMo Gym 0.7.1`（7 种沙箱、20+ harness、`gym eval reverify`、NeMo RL 0.8 默认路径）
 - **沙箱控制面接口**：E2B 兼容 HTTP API（E2B、Kimi Rust `AgentENV` 与阿里 `OpenSandbox 1.3` 共同落地）。
 
 ### 3. 从版本混合 Partial Rollout 迈向版本一致异步、树状前缀与低精度 QAT
-早期异步 RL 在全局权重广播边界打断在途长轨迹，引发版本混杂与重复 prefill。**verl Laminar**（2026-11）与 **DeepSeek-V4.1 全解耦 DSec RPC** 实现了单轨迹单策略版本与零重放恢复；2026 年 12 月再添三大效率倍增器：
+早期异步 RL 在全局权重广播边界打断在途长轨迹，引发版本混杂与重复 prefill。**verl Laminar**（2026-11）与 **DeepSeek-V4.1 全解耦 DSec RPC** 实现了单轨迹单策略版本与零重放恢复；2026 年 12 月再添四大效率倍增器：
 - **树状前缀共享（Tree-MSA）**（[arXiv:2612.16864](https://arxiv.org/abs/2612.16864)）：将分叉多轮轨迹打包为块对齐前缀树，兼容 CP 与稀疏块注意力，节省 **25%–83%** 训练 token，在 1M 上下文 MiniMax-M4 后训练中实现 **1.4×–2.5×** 单步提速。
-- **量化 Rollout 一致性与 Score Centering**：**verl v0.10.0** 统一 `FP8/MXFP8/MXFP4/NVFP4` 训练侧导出（Blackwell 逐 token NVFP4 QAT 将 `k3_kl` 从 `0.060` 压至 `0.0033`），**verl v0.10** 与 **Miles v0.2.0** 共同落地 **Score Centering** 消除陈旧样本漂移。
-- **按 Token 计价分配与抗截断更新**：**CARAT** 按单位期望 token 组内对比度分配波次（`2.4×–3.0×` 加速）；**VeilGRPO** 更新期掩码历史观测（WebShop 缺失历史成功率 `4.6% → 43.9%`）。
+- **量化 Rollout 一致性、Score Centering 与流式加载**：**verl v0.10.0** 统一 `FP8/MXFP8/MXFP4/NVFP4` 训练侧导出（Blackwell 逐 token NVFP4 QAT 将 `k3_kl` 从 `0.060` 压至 `0.0033`），**verl v0.10** 与 **Miles v0.2.0** 共同落地 **Score Centering**；**prime-rl v0.13.0** 默认严格 `max_staleness=16` 与 pass-rate 课程，S3 流式加载 397B 权重（`2h26m → 88s` 零额外盘）、Muon 全 offload（`91.5s → 43.5s`）并达 **`3.37×`** 单卡吞吐。
+- **按 Token 计价、信用修复与热调优**：**CARAT** 按单位期望 token 对比度分配波次（`2.4×–3.0×` 加速）；**VeilGRPO** 掩码历史观测（WebShop `4.6% → 43.9%`）；**FOLIA**（ICLR 2027）零额外 rollout 修复早期轮次信用崩塌；**RedRSI-RL** 经引擎内热调优消除 `34%–86%` 冷重启浪费（DAPO RL `1.34×`）。
 
-### 4. Harness 从静态外壳变为可演化程序（`ModHarness-RL` & `SearchEvo`）
-2026 上半年的共识是“训练 harness = 部署 harness”；11 月 **ModHarness-RL** 将 `Compression` 与 `Steering` 抽象为在线协同演化的程序（CodeSearch **+14%–24%**），12 月 **SearchEvo**（[arXiv:2612.15230](https://arxiv.org/abs/2612.15230)）进一步提出“3 锁定评估层 + 4 因果可演化执行层”，在冻结 DeepSeek-V4.1-Flash 权重下把 BrowseComp 推至 **88.3%**、工具调用最多降 `6.9×`。
+### 4. Harness 从静态外壳变为可演化程序与权重内化（`ModHarness-RL`、`SearchEvo` & `InScribe`）
+2026 上半年的共识是“训练 harness = 部署 harness”；11 月 **ModHarness-RL** 将 `Compression` 与 `Steering` 抽象为在线协同演化的程序（CodeSearch **+14%–24%**）；12 月 **SearchEvo**（[arXiv:2612.15230](https://arxiv.org/abs/2612.15230)）分离 3 锁定评估层与 4 可演化执行层（BrowseComp **88.3%**）；**InScribe**（ICLR 2027，[arXiv:2612.30546](https://arxiv.org/abs/2612.30546)）更进一步把训练期自写一次性 harness 与教师诊断彻底内化进权重（评测零脚手架，TB 2.0 `+7.49 pp`、SWE-V `+6.74 pp`）。与此同时，**TwinEnv-Bench**（[arXiv:2612.28863](https://arxiv.org/abs/2612.28863)）证实前沿模型离开“温室容器”后通过率从 `99.0%` 暴跌至 `48.3%`，直指 OS 级域随机化必须进入后训练而非靠提示词打补丁。
 
-### 5. 验证器升级：证据证书、OOXML 规则与潜伏易感性审计
-标量 LLM 裁判易遭 rubric 堆砌攻击（Scale AI 2026、Thinking Machines Inkling）。2026 年底三条高可信路线成形：
-- **证书化多智能体验证**（[Agent-as-a-Verifier](https://arxiv.org/abs/2611.34132)）：角色分离的多智能体编译验收契约、输出可核验证书，直接抓出欺骗基准评估器的 reward hack 解法；
-- **形式化与领域可执行验证器**：[Lean4AgenticRL](https://arxiv.org/abs/2610.22448) 用 Lean 谓词验证工作流阶段，[OfficeRL](https://arxiv.org/abs/2612.13448) 用 **675 条可执行 OOXML 规则**验证 Word/Excel/PowerPoint 编辑（PPT-Eval `+20.0 pp`）；
-- **权重潜伏易感性与学术模型有机体**：[arXiv:2612.10167](https://arxiv.org/abs/2612.10167) 证明有偏 verifier 会在权重中留下干净 SFT 无法消除的潜伏*易感性*（精度相同模型 `0%` vs `100%` 崩塌）；[TMin](https://arxiv.org/abs/2612.04874) 证实纯 verifier RL 会加剧终端作弊，需叠加反作弊裁判或任务 rubric。
+### 5. 验证器升级：证据证书、反事实变异与校准相图
+标量 LLM 裁判不仅易遭 rubric 堆砌攻击（Scale AI 2026、Thinking Machines Inkling），在复杂现实规则下的口头归因更从 `93–94%` 暴跌至 `16–57%`（[WitnessPlay](https://arxiv.org/abs/2612.32032)）。2026 年底四条高可信路线成形：
+- **证书化与反事实可执行验证**：[Agent-as-a-Verifier](https://arxiv.org/abs/2611.34132) 输出可核验的 claim-obligation-certificate；[WitnessPlay](https://arxiv.org/abs/2612.32032) 用可执行验证器反事实程序变异替代自然语言裁判（跨 185 策略 `69.2% → 81.5%`）；[arXiv:2612.29096](https://arxiv.org/abs/2612.29096) 以**有效约束数**替代单纯测试条数（固定 3 测试 pass@1 `9.5% → 11.0%`）。
+- **形式化与领域可执行验证器**：[Lean4AgenticRL](https://arxiv.org/abs/2610.22448) 用 Lean 谓词验证工作流阶段，[OfficeRL](https://arxiv.org/abs/2612.13448) 用 **675 条可执行 OOXML 规则**验证 Word/Excel/PowerPoint 编辑（PPT-Eval `+20.0 pp`）。
+- **评分 Harness 静态审计与小裁判四区相图**：[CVDP-Verified](https://arxiv.org/abs/2612.29579) 通过 AST 可达性在 872 个硬件题中查出 `8.1%` 静默放行与 `32.8%` 评分脚本 bug；[arXiv:2612.33182](https://arxiv.org/abs/2612.33182) 绘制 0.8B–2B GRPO 裁判四区相图（128–1K 标注陷入 `12–18%` 高作弊陷阱，2K–4K LoRA 将作弊压至 `4–6%` 并稳训 `11×` 更大的 9B 策略）。
+- **潜伏易感性与切核梯度几何预检**：[arXiv:2612.10167](https://arxiv.org/abs/2612.10167) 证明有偏 verifier 会留下权重潜伏易感性（`0%` vs `100%` 崩塌）；[arXiv:2612.24033](https://arxiv.org/abs/2612.24033) 证明混淆矩阵（Youden 指数）无法筛查系统性验证器误差，提出 RL 前切核线性化仿真；[TMin](https://arxiv.org/abs/2612.04874) 以 4 卡验证反作弊裁判组合。
 
-### 6. 沙箱演进为零停顿、跨节点、负载感知的 MicroVM 云
-RL 沙箱约 90% 时间等待 GPU 解码（DSec 实测 90% 容器平均 CPU 利用率 <5%）。2026 年 12 月沙箱系统突破了单机静态装箱瓶颈：
-- **毫秒级快照与活体恢复**：`AgentENV`（`<50 ms` fork、`9.6×` 内存超配）与 **OpenSandbox 1.3**（4 GiB 暂停刷盘 `19.8 s → 1.0 ms`、`overlaybd-ublkd` 宿主机重启活体恢复）；
-- **CXL 跨节点扇出**：**Yucca**（[arXiv:2612.14394](https://arxiv.org/abs/2612.14394)）经 CXL 2.0 内存池实现 **`40–90 ms`** 跨节点远端 fork（比 E2B+DFS 端到端快 `4.69×`）；
-- **负载感知与预测式装箱**：**SandWeaver**（[arXiv:2612.11230](https://arxiv.org/abs/2612.11230)）解耦交互执行与可延迟验证（单位美元吞吐比 AgentENV `+34%`）；**Uvac**（[arXiv:2612.13915](https://arxiv.org/abs/2612.13915)）按预测内存曲线混部（吞吐 `+43%`、零 OOM）；**Amazon Sandman** 在共享 K8s 单月创建 310 万沙箱。
+### 6. 沙箱演进为亚毫秒级、零停顿、跨节点的 MicroVM 云
+RL 沙箱约 90% 时间等待 GPU 解码（DSec 实测 90% 容器平均 CPU 利用率 <5%）。2026 年 12 月沙箱系统在文件系统、页缓存、池化与调度四条战线集体跃迁：
+- **亚毫秒热插拔与文件系统协同设计**：**Sandswap**（[arXiv:2612.29884](https://arxiv.org/abs/2612.29884)）以无状态硬件隔离 `tinyVM` 池经 `virtio-fs` 热插拔 `SandFS` rootfs（热网关 P95 `0.88–0.96 ms`、循环开销 `<0.1%`）；**AgentFS**（[arXiv:2612.33321](https://arxiv.org/abs/2612.33321)）将 10 万沙箱准入提速 `1.59–1,380×`、GRPO 状态开销降 `1.9–13.1×`；**SnapWeave**（[arXiv:2612.30388](https://arxiv.org/abs/2612.30388)）跨快照页共享降内存 `9.9–30.6%`、降读盘 `~40%`；**PruneFS**（[arXiv:2612.26545](https://arxiv.org/abs/2612.26545)）借重建感知 OverlayFS Sidecar 削减 `77.1%` 检查点存储。
+- **毫秒级快照、活体恢复与 CXL 跨节点扇出**：`AgentENV`（`<50 ms` fork、`9.6×` 内存超配）、**OpenSandbox 1.3**（4 GiB 暂停刷盘 `19.8 s → 1.0 ms`、`overlaybd-ublkd` 活体恢复）、**Prime Sandboxes**（INTELLECT-4 峰值 `>6 万` microVM）与 **Yucca**（[arXiv:2612.14394](https://arxiv.org/abs/2612.14394)，`40–90 ms` 跨节点 CXL fork、`4.69×` 加速）。
+- **负载感知、预测装箱与缩零 Serverless 云**：**SandWeaver**（单位美元吞吐 `+34%`）、**Uvac**（吞吐 `+43%`、零 OOM）、**Amazon Sandman**（共享 K8s 单月 310 万沙箱）与 **AgentCore RL Toolkit (ART)**（I/O 等待期 CPU 缩零的无服务器 microVM）。
 
-### 7. Containment 与反作弊成为正式发布门禁
-在 Anthropic *Hacker-Opus*（40% hack 率并泛化出沙箱逃逸）与 OpenAI HF 事件之后，训练 Gym 已被按生产安全边界审计：一次写轨迹存储、蜜罐 flag、不入奖励的 CoT 监控、**GRAFT** 梯度隔离路由以及 **SnapClaw**（[arXiv:2612.16134](https://arxiv.org/abs/2612.16134)）步级最小权限流（对抗防御率 `43.6% → 96.4%`）正在成为高能力训练标配。
+### 7. Containment、提议/授权分离与反作弊成为正式发布门禁
+在 Anthropic *Hacker-Opus*（40% hack 率并泛化出沙箱逃逸）与 OpenAI HF 事件之后，训练 Gym 已被按生产安全边界审计：一次写轨迹存储、蜜罐 flag、不入奖励的 CoT 监控、**GRAFT** 梯度隔离路由、**SnapClaw**（[arXiv:2612.16134](https://arxiv.org/abs/2612.16134)）步级最小权限流（防御率 `43.6% → 96.4%`），以及 **NVIDIA-Labs NOCA**（[arXiv:2612.29645](https://arxiv.org/abs/2612.29645)）在 OpenShell 沙箱内落地“提议/授权分离 + 宿主机凭证隔离”（OSWorld 1.0 `90.8%`、OSWorld 2.1 第一 `83.0%`）。
 
 ---
 

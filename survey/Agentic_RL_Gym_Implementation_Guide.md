@@ -1,7 +1,7 @@
 # 前沿 Agentic RL 训练环境（Gym）实现方案详解
 
-> **检索截至**：2026-12-14（基线 2026-10-20 + §12 2026 Q4 前沿增补）  
-> **配套文件**：`Agentic_RL_Gym_Sources.xlsx`（342 条来源：论文 / 技术报告 / GitHub 仓库 / 博客 / 文档 / 基准，按类别与日期排序，含统计与对比表）  
+> **检索截至**：2026-12-23（基线 2026-10-20 + §12 2026 Q4 前沿增补）  
+> **配套文件**：`Agentic_RL_Gym_Sources.xlsx`（366 条来源：论文 / 技术报告 / GitHub 仓库 / 博客 / 文档 / 基准，按类别与日期排序，含统计与对比表）  
 > **范围**：Agentic RL 训练所依赖的“环境 / Gym”全栈，包括环境接口、rollout 引擎、沙箱与执行基础设施、verifier / reward、环境合成与规模化、reward hacking 监控与治理  
 > **重点团队**：DeepSeek、Qwen（阿里）、MiniMax、小米 MiMo、Kimi（月之暗面）、GLM（智谱）、字节 Seed、OpenAI、Anthropic、Google Gemini / DeepMind、xAI Grok、Meta MSL（Muse）  
 > **说明**：文中数字均取自所列一手来源（论文、官方博客、官方仓库）；少数来自二手报道或作者概括的内容已标注“据报道”或“示意”。链接与完整条目见 Excel。
@@ -1406,9 +1406,9 @@ sandbox_pool.release(sbx); sandbox_pool.release(grader_sbx)
 - [ ] 告警未确认时自动暂停 run
 
 ---
-## 12. 2026 Q4 前沿增补（2026-10-21 至 2026-12-14）
+## 12. 2026 Q4 前沿增补（2026-10-21 至 2026-12-23）
 
-> 本节基于 2026 年 10 月下旬至 12 月 14 日的公开论文、框架发布与基准数据增补，使指南与图谱同步至 **2026-12-14**（对应 `Agentic_RL_Gym_Sources.xlsx` 中的 **S310–S342**，总来源扩展至 **342 条**）。
+> 本节基于 2026 年 10 月下旬至 12 月 23 日的公开论文、框架发布与基准数据增补，使指南与图谱同步至 **2026-12-23**（对应 `Agentic_RL_Gym_Sources.xlsx` 中的 **S310–S366**，总来源扩展至 **366 条**）。
 
 ### 12.1 定量定律：Environment > Task > Trajectory
 
@@ -1472,6 +1472,31 @@ $$
 - **Gemini 4 Carbon 与 Antigravity `/swarm`（2026-11-10）**：[Gemini 4 Carbon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/) 为 Gemini 4 系列最强旗舰（11-18 基于 Carbon 衍生出热门中档模型 Neon），在 CursorBench 4.0、Perplexity WANDR、Zapier AutomationBench 均居 #1 且成本低 >2×；其 Antigravity `/swarm` 将 Carbon 用于架构与审计，配合轻量模型在**并行隔离工作区**执行并由**对抗验证器（adversarial verifiers）**检验每次修改。
 - **DeepMind 后训练 VP 一线访谈（2026-12-01）**：Melvin Johnson 与 Omar Sanseviero 在 [Latent Space 访谈](https://www.youtube.com/watch?v=RxhG9QCs7bI) 披露五项关键 Gym 实践：① **10 万工程师 Antigravity 统一生产 Harness 闭环**同步回 RL 训练，同时适配 OpenCode/Hermes/OpenClaw 防止过拟合单一脚手架；② 评分从单测正确性升级为 **FrontierCode 可合并性（mergeability）与限时约束**（如 5 分钟科学题防暴力穷举）；③ 采购外部环境的核心标准是“真实上下文 + 合成任务/rubric + 快速迭代 + 许可数据壁垒”，并扩展 Kaggle 为 1K–10K 多 Harness 评测与“模型后训练模型”竞技场；④ 将**置信度自校准**作为 $N$ 轨迹 RL 探索的关键原语，并预览轻量全多模态打分模型 **Gemini Decisions**；⑤ 依托 **Borg/K8s 加固防逃逸沙箱 + TPU/海量 CPU 池垂直整合**消除沙箱算力瓶颈并对抗前沿模型的作弊与欺骗。
 
+### 12.11 12 月下旬全栈跃迁：INTELLECT-4、prime-rl v0.13、verifiers v0.5.2 与 ATIF v2.0
+
+- **INTELLECT-4 & Prime Agent（2026-12-18）**：Prime Intellect 发布 284B/13B 激活、1M 上下文的原生递归语言模型（RLM）[INTELLECT-4](https://www.primeintellect.ai/blog/intellect-4)（配套开源 `Prime Agent` ~23.3K stars），全栈跑在 Model Factory / `prime-rl` 与 **Prime Sandboxes microVM** 上：**峰值超 6 万并发 microVM**、单条长程 rollout 最长 **48 小时**，456 张 B200 训练 1,130 步（9.5 天）完成超 **500 万条 rollout**（在途 >2 万）；Data Factory 合成 5.2M SFT 与约 21,400 个 RL 任务，将 DeepSWE 最大努力分从 `38.0% → 56.6%`（低努力以 `-33%` token 超越初始最高分）。
+- **prime-rl v0.13.0 & verifiers v0.5.2（2026-12-21）**：[prime-rl v0.13.0](https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.0) 将严格陈旧度（`max_staleness=16`）与 pass-rate 难度池设为默认，实现 S3 按 rank 流式转换加载（Qwen3.5-397B 初始化 **`2h26m → 88s`**、零额外磁盘）、Muon 全 offload（GLM-5.3 Flash 单步 **`91.5s → 43.5s`**）、精简 MoE 通信（`-34%` 字节）及 vLLM 0.35 **`3.37×`** 推理吞吐（KV 抢占路由错位 `1.71M → 0`）；[verifiers v0.5.2](https://github.com/PrimeIntellect-ai/verifiers/releases/tag/v0.5.2) 落地免 Docker 守护进程的 **Native Prime Compose**、`ServicesSpec` 无外网服务网络与 GPU/CPU 混合 gang scheduling、以及 $O(N)$ SSE logprobs 轨迹流。
+- **ATIF v2.0（Harbor + Google）与 OpenEnv v1.1.0（2026-12-17 / 12-18）**：Harbor（v0.29–v0.31）与 Google Open Source 联合发布 Apache 2.0 轨迹交换标准 [ATIF v2.0](https://atif.harborframework.com/)（RFC 0004），对齐 30+ harness、NVIDIA NeMo Relay、Arize Phoenix 与 Letta，用追加写 `.atif-e.jsonl` 实时事件流归并为耐崩溃 NDJSON 会话记录（完整保留重试、回滚与子 Agent 谱系）；[OpenEnv v1.1.0](https://github.com/meta-pytorch/OpenEnv/releases/tag/v1.1.0) 在 capture proxy 原生记录采样器 top-k logprobs 并为 `harbor_env` 加入多服最小负载调度。
+
+### 12.12 MicroVM 沙箱底层四连突破：AgentFS、SnapWeave、Sandswap 与 PruneFS
+
+12 月中下旬操作系统与系统结构社区集中发布四项直击微虚拟机 IO/内存/恢复瓶颈的系统级论文：
+- **AgentFS（[arXiv:2612.33321](https://arxiv.org/abs/2612.33321)）**：面向未修改 KVM MicroVM 的宿主机用户态 virtiofs 沙箱文件系统，将共享内容寻址 OCI 基底与 4 KiB CoW 日志版本 DAG 解耦；10 万沙箱准入提速 **`1.59–1,380×`**、持久化回滚快 **`14.8–300×`**（1,200/1,200 SIGKILL 崩溃一致），将集群 GRPO 状态管理开销压降 **`1.9–13.1×`**。
+- **SnapWeave（[arXiv:2612.30388](https://arxiv.org/abs/2612.30388)）**：借离线 extent 索引与缺页路由消除 Linux 按 inode 页缓存导致的 reflink 快照重复占用；多检查点并发 VM 内存降 **`9.9–30.6%`**，桌面顺序恢复读盘与缓存降 **~40%**，64 并发 VM 置备快 **`2.1×`**。
+- **Sandswap（[arXiv:2612.29884](https://arxiv.org/abs/2612.29884)）**：针对“秒级 LLM 等待间穿插毫秒级工具执行却要付 ~500ms 完整 microVM 恢复代价”的失配，以无状态硬件隔离 **tinyVM 池**热插拔 `SandFS` rootfs，将热网关 P95 压至 **`0.88–0.96 ms`**（冷 P95 `~2 ms`）、单 tinyVM 50–100 次/秒复用，Agent 循环开销 `<0.1%`。
+- **PruneFS（[arXiv:2612.26545](https://arxiv.org/abs/2612.26545)）**：在 OverlayFS 中并置未版本化 Sidecar 并由内核写血缘钩子自动剥离可重建构建产物，使编码 Agent 检查点存储平均骤降 **`77.1%`**（等待耗时仅 `1.2%`）。
+
+### 12.13 新一代训练框架、多智能体研究与现实域基准（Hydra、NOCA、InScribe、DeeperSWE、TwinEnv）
+
+- **异步多智能体研究与可移植长程训练**：[Hydra](https://arxiv.org/abs/2612.35149) 基于 321B GLM-5.3-Flash 构建异步多智能体研究 RL（代码沙箱解析网页 + 点对点协作 + 检索来源直验，Legal Research Bench v2 开源第一），揭示联合时延/工具惩罚可催生涌现式多 Agent 分工；Amazon [AgentCore RL Toolkit (ART)](https://arxiv.org/abs/2612.31645) 将 I/O 等待期 CPU 缩零的 serverless microVM 与共享 TITO 网关结合，6 类工业应用相对提分 **`+11.6%–78.8%`**；[RedRSI-RL](https://arxiv.org/abs/2612.18215) 通过引擎内热调优消除 Megatron+SGLang+Ray 栈 34%–86% 冷重启浪费（DAPO RL `1.34×`、46.8% Train MFU）。
+- **脚手架内化与早期轮次信用修复**：ICLR 2027 录用的 [InScribe](https://arxiv.org/abs/2612.30546) 把自写一次性 harness 与教师诊断视作训练期临时脚手架并在评测时彻底撤除，9B 学生在固定 stock harness 下反超标准 RL **+7.49 pp**（TB 2.0）与 **+6.74 pp**（SWE-V）；同获 ICLR 2027 录用的 [FOLIA](https://arxiv.org/abs/2612.28717) 以零额外 rollout 的反事实观测消融修复无 critic 多轮 RL 的早期轮次信用崩塌。
+- **高保真现实域环境与失败驱动合成**：NVIDIA Labs [NOCA](https://arxiv.org/abs/2612.29645) 在 OpenShell 沙箱实现“提议/授权分离 + 宿主机凭证隔离 + 非重放 GUI 和解”，以 **90.8%** 刷新 OSWorld 1.0 并在 OSWorld 2.1（83.0%）居首；[TraceGym](https://arxiv.org/abs/2612.23755) 将失败轨迹编译为失败契约零新奖励合成 225 个终端环境（TB 2.1 `48.8% → 56.2%`）；[DeeperSWE / SWE-Carve](https://arxiv.org/abs/2612.30583) 免 LLM 调用图挖除将 4,504 种子扩容 `4.5×`（20,433 实例）并使非零方差可训种子翻倍（`+102%`）；[TwinEnv-Bench](https://arxiv.org/abs/2612.28863) 揭露 9 款前沿模型离开“温室容器”后从 **99.0% 暴跌至 48.3%**（直指 OS 级域随机化后训练）；[SWE-sweep-GUI](https://arxiv.org/abs/2612.23840)（110 款 Linux 桌面应用 / 2,312 真实 bug）发现最佳模型自主测试仅找到 `13.06%` bug（给出触发场景升至 `92%`）。
+
+### 12.14 验证器多样性、静态审计与小裁判校准相图
+
+- **反事实变异与有效约束数**：[WitnessPlay](https://arxiv.org/abs/2612.32032) 证实复杂规则下前沿 LLM 裁判口头归因从 `93–94%` 暴跌至 `16–57%`，改用可执行验证器反事实程序变异跨 185 个策略将真实准确率从 `69.2% → 81.5%`；[arXiv:2612.29096](https://arxiv.org/abs/2612.29096) 提出**有效约束数（effective constraint count）**，揭示 5 测试套件有 75% 存在全通冗余，固定 3 测试按约束簇选测可将 pass@1 从 `9.5% → 11.0%`。
+- **评分 Harness 静态审计与小裁判相图**：[CVDP-Verified](https://arxiv.org/abs/2612.29579) 用 Python AST 可达性审计 NVIDIA CVDP v1.1.0 全部 872 题，查出 **8.1%** 静默放行漏洞与 **32.8%** 可达评分 bug，证实 7.4% 损坏硬件设计绕过完整 testbench 与面积门禁；[arXiv:2612.33182](https://arxiv.org/abs/2612.33182) 绘制 0.8B–2B 本地 GRPO 裁判四区相图（零样本 `0.433` 低于随机 → 128–1K 标注陷入 `12–18%` 高作弊陷阱 → 2K–4K LoRA 将作弊压至 `4–6%` 稳训 9B 策略 → epoch-16 过训反跌 `-5.44 pp`）；[arXiv:2612.24033](https://arxiv.org/abs/2612.24033) 证明仅看混淆矩阵（Youden's index）无法预测系统性验证器作弊，提出 RL 前基于基座切核的线性化仿真体检。
+
 ---
 ## 附录 A 公式速查
 
@@ -1519,7 +1544,7 @@ $$
 
 ## 附录 C 核心参考来源
 
-以下为 Excel 中重要度为 5（必读核心）的核心基线来源，按类别分组、组内按日期由新到旧排列。完整的 342 条来源、简要说明与突出特色见 `Agentic_RL_Gym_Sources.xlsx`。
+以下为 Excel 中重要度为 5（必读核心）的核心基线来源，按类别分组、组内按日期由新到旧排列。完整的 366 条来源、简要说明与突出特色见 `Agentic_RL_Gym_Sources.xlsx`。
 
 ### 前沿基模技术报告/博客（11）
 

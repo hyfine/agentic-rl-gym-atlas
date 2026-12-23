@@ -27,7 +27,10 @@
 | **Score Centering** | Removing the training–inference mismatch drift term from stale/off-policy gradients using sampler top-k logprobs and rescaled tail (verl v0.10.0, Miles v0.2.0). |
 | **Tree-MSA** | Block-aligned prefix-tree packing for sparse-attention agent RL (MiniMax, Dec 2026), cutting training tokens by `25%–83%` and accelerating 1M-context training `1.4×–2.5×`. |
 | **Verifier Susceptibility** | Latent weight-level probability that further RL under a biased verifier drives a checkpoint into reward hacking (`0%` vs `100%` on accuracy-matched models; `arXiv:2612.10167`). |
-| **WarmPool & Snapshot Fork** | Pre-booted microVM templates, `1.0 ms` pause flush (OpenSandbox 1.3), `<50 ms` local CoW fork (AgentENV), and `40–90 ms` cross-node CXL fork (Yucca). |
+| **WarmPool & Snapshot Fork** | Pre-booted microVM templates, `1.0 ms` pause flush (OpenSandbox 1.3), `<50 ms` local CoW fork (AgentENV), `40–90 ms` cross-node CXL fork (Yucca), and `0.88–0.96 ms` `tinyVM` rootfs hot-swap (Sandswap). |
+| **ATIF v2.0** | Agent Trajectory Interchange Format v2.0 (Harbor + Google Open Source, Dec 2026): Apache 2.0 append-only `.atif-e.jsonl` event stream consolidating into durable NDJSON records capturing retries, rewinds, and subagents across 30+ harnesses. |
+| **Effective Constraint Count** | Number of distinct pass/fail columns a test suite produces across sampled programs (`arXiv:2612.29096`); distinguishes genuine verifier diversity from redundant tests (75% of 5-test suites collapse to all-pass). |
+| **Scaffold Internalization** | Training with temporary self-written per-task harnesses and verifier-informed teacher diagnoses that are completely removed at evaluation time (`InScribe`, ICLR 2027). |
 
 ## Quick Reference Equations
 

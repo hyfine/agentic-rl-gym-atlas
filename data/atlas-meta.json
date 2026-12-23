@@ -1,7 +1,7 @@
 {
   "title": "Agentic RL Gym Atlas",
-  "cutoff_date": "2026-12-14",
-  "version": "2026.12.14",
+  "cutoff_date": "2026-12-23",
+  "version": "2026.12.23",
   "baseline_cutoff": "2026-10-20",
   "baseline_count": 309,
   "edition_label_en": "WORLD-ENGINE FIELD GUIDE · 2026.12",
@@ -12,6 +12,7 @@
     "NVIDIA-NeMo/Gym",
     "PrimeIntellect-ai/verifiers",
     "PrimeIntellect-ai/prime-rl",
+    "PrimeIntellect-ai/prime-agent",
     "verl-project/verl",
     "kvcache-ai/AgentENV",
     "e2b-dev/E2B",

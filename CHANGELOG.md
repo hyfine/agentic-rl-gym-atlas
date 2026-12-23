@@ -2,6 +2,21 @@
 
 All notable corpus updates, architectural refactors, and tooling additions to **Agentic RL Gym Atlas** are documented here.
 
+## [2026.12.23] — 2026-12-23
+
+### Frontier Corpus Additions (`S343–S366`, 342 → 366 Sources)
+- **Prime Intellect Full-Stack RLM Release (`S343–S345`):** Added **INTELLECT-4** (284B/13B native RLM co-designed with `Prime Agent`, trained across `>60,000` peak Prime Sandboxes microVMs, 48h max rollout, 456 B200 GPUs, `>5M` rollouts, DeepSWE `38.0% → 56.6%`), **prime-rl v0.13.0** (strict `max_staleness=16` & pass-rate curriculum default, S3 streaming 397B weight load `2h26m → 88s`, Muon full offload `91.5s → 43.5s`, `3.37×` output/GPU), and **verifiers v0.5.2** (Dockerless Prime Compose, `ServicesSpec` + GPU/CPU gang scheduling, `O(N)` SSE logprobs).
+- **Open Trajectory & Protocol Standards (`S346–S347`):** Added **ATIF v2.0 & Harbor v0.29–v0.31** (Google Open Source + Harbor RFC 0004 append-only NDJSON trajectory interchange across 30+ harnesses, aligned with NeMo Relay) and **OpenEnv v1.1.0** (capture proxy top-k logprobs + multi-server `harbor_env` least-loaded scheduling).
+- **MicroVM Sandbox OS Wave (`S348–S351`):** Added **AgentFS** (host-userspace KVM/virtiofs CoW journal DAG, `1.59–1,380×` 100K admission, `1.9–13.1×` less GRPO state overhead), **SnapWeave** (cross-snapshot extent page sharing, `-9.9–30.6%` concurrent VM RAM, `-40%` snapshot I/O), **Sandswap** (compute-disk decoupled `tinyVM` pooling, `0.88–0.96 ms` warm P95, `<0.1%` loop overhead), and **PruneFS** (OverlayFS regeneration-aware Sidecar, `-77.1%` checkpoint storage).
+- **Training Engines, Multi-Agent RL & Credit Assignment (`S352–S356`):** Added **Hydra** (321B GLM-5.3-Flash async multi-agent research RL, `#1` open-weight Legal Research Bench v2), **AgentCore RL Toolkit (ART)** (AWS serverless scale-to-zero microVMs + shared TITO gateway, `+11.6%–78.8%` across 6 apps), **RedRSI-RL** (in-engine hot-tuning eliminating `34%–86%` cold-restart waste, `1.34×` DAPO RL), **InScribe** (ICLR 2027 scaffold internalization, `+7.49 pp` TB 2.0 & `+6.74 pp` SWE-V under stock harnesses), and **FOLIA** (ICLR 2027 rollout-free early-turn credit reattribution).
+- **High-Fidelity Domain Gyms & Synthesis (`S357–S359`, `S365–S366`):** Added **NVIDIA-Labs NOCA** (OpenShell proposal/authority separation, `90.8%` OSWorld 1.0, `#1` OSWorld 2.1 `83.0%`), **TraceGym** (failure-contract synthesis, `48.8% → 56.2%` TB 2.1), **DeeperSWE / SWE-Carve** (`4.5×` LLM-free expansion to `20,433` instances, `+102%` nonzero-variance RL seeds), **TwinEnv-Bench** (`99.0% → 48.3%` collapse outside greenhouse containers), and **SWE-sweep-GUI** (`110` Linux apps / `2,312` real bugs).
+- **Verifier Science & Reward-Hacking Defenses (`S360–S364`):** Added **WitnessPlay** (counterfactual executable verifier mutation beating frontier judges across 185 policies, `69.2% → 81.5%`), **Effective Constraint Count** (`75%` 5-test redundancy; diverse 3-test pass@1 `9.5% → 11.0%`), **CVDP-Verified** (`8.1%` silent-pass & `32.8%` grading bugs in 872 Verilog tasks), **Small GRPO Judge 4-Regime Phase Diagram** (128–1K label `12%–18%` hacking trap vs 2K–4K LoRA safe regime), and **Gradient-Geometry Pre-RL Hacking Prediction** (`arXiv:2612.24033`).
+
+### Repository Refactor & Engineering Improvements
+- **Dynamic Timeline Scaling (`scripts/generate_visuals.py`):** Replaced hardcoded `(0, 20, 40, 60)` Y-axis ticks in `timeline-trajectory.svg` with automatic dynamic ticks so high-velocity quarters never clip or overflow.
+- **Tightened SSOT Drift Checks (`scripts/export_data.py`, `scripts/check.mjs`):** Removed dead duplicate sorting code in `export_data.py`, added `PrimeIntellect-ai/prime-agent` to `watched_repos`, and extended `check.mjs` to enforce count and cutoff-date parity on `index.html` and `survey/Agentic_RL_Gym_Implementation_Guide.md`.
+- **Web Atlas UX & Bilingual Parity (`assets/app.mjs`, `index.html`):** Fixed simulator range-slider focus loss during keyboard/mouse dragging by updating simulator telemetry in-place, added complete Chinese Era descriptions (`ERAS_INFO`), refreshed `PILLARS_INFO`/`ERAS_INFO` with late-December milestones, and added `Escape` clear/blur behavior to search inputs.
+
 ## [2026.12.14] — 2026-12-14
 
 ### Frontier Corpus Additions (`S322–S342`, 321 → 342 Sources)

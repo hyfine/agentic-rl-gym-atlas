@@ -227,14 +227,8 @@ def rebuild_sources_and_tables() -> dict:
             ])
         rewrite_sheet_rows(ws_all, all_rows, table_name="tblSources", end_col_idx=19)
 
-        # Frontier Labs view (lab != Other, sorted by lab then date desc)
+        # Frontier Labs view (lab != Other, sorted by lab asc then date desc)
         ws_fl = wb["前沿团队视图 Frontier Labs"]
-        fl_items = sorted(
-            [s for s in sources_sorted if s["lab"] != "Other"],
-            key=lambda x: (x["lab"], x["date"], x["id"]),
-            reverse=False,
-        )
-        # Preserve descending date within each lab
         fl_items = sorted(
             [s for s in sources_sorted if s["lab"] != "Other"],
             key=lambda x: (x["lab"], -int(re.sub(r"\D", "", (x["date"] + "00000000")[:10]) or 0)),

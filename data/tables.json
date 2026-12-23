@@ -15,7 +15,7 @@
       "代表成果(时间)": "Qwen3-Coder(2025-07)；Tongyi DeepResearch(2025-10)；Qwen3-Coder-Next(2026-02)；Qwen3.5(2026-02)；ROLL 系列",
       "环境/任务规模": "Qwen3-Coder 2 万并行环境；Coder-Next 约 80 万可验证 SWE 任务(9+ 语言)；Qwen3.5 称可容纳百万级脚手架与环境",
       "Rollout 架构": "ROLL Flash 异步(asynchronous ratio)；RollPacker tail batching；RollArt 异构分离部署；Qwen3.5 训推全解耦、rollout router replay",
-      "沙箱/执行基础设施": "ROCK 沙箱管理器(GEM 兼容)；MegaFlow Argo 工作流(Agent 与环境容器同 Pod)；无影 AgentBay；OpenSandbox 1.3（18.4K stars，4 GiB 暂停刷盘 19.8s→1.0ms + overlaybd-ublkd 活体恢复）",
+      "沙箱/执行基础设施": "ROCK 沙箱管理器(GEM 兼容)；MegaFlow Argo 工作流(Agent 与环境容器同 Pod)；无影 AgentBay；OpenSandbox 1.3.1/1.3.2-rc（18.6K stars，4 GiB 暂停刷盘 19.8s→1.0ms + overlaybd-ublkd 活体恢复）",
       "Verifier/Reward 设计": "F2P/P2P 测试 + 过滤走捷径 verifier；统一工具沙箱(缓存/重试/备用源)；AgentScaler 数据库状态验证；OpenRS rubric",
       "Reward Hacking 处理": "RL 后期发现 git remote/clone/curl 取真值 → 仓库链接与网络命令同现即拦截",
       "公开程度": "高：技术报告 + 开源框架"
@@ -92,7 +92,7 @@
     },
     {
       "前沿团队": "Google Gemini/DeepMind",
-      "代表成果(时间)": "AlphaEvolve(2025-05)；Gemini 2.5(2025-07)；Genie 3(2025-08)；SIMA 2(2025-11)；Gemini RLFT(2026-09)；Gemini 4 Carbon/Hydrogen/Neon(2026-11)；Gemini Decisions(2026-12)",
+      "代表成果(时间)": "AlphaEvolve(2025-05)；Gemini 2.5(2025-07)；Genie 3(2025-08)；SIMA 2(2025-11)；Gemini RLFT(2026-09)；Gemini 4 Carbon/Hydrogen/Neon(2026-11)；Gemini Decisions(2026-12)；ATIF v2.0(2026-12, w/ Harbor)",
       "环境/任务规模": "未公开整体规模；10 万工程师 Antigravity 生产 dogfood 闭环 + 外部环境商合成任务/许可数据壁垒 + Kaggle 1K–10K 多 Harness 评测/后训练竞技场",
       "Rollout 架构": "llm-d 协作式时间片交错多 RL 作业(加速器占空比约 40%→70%)；训练同步 Antigravity 生产 Harness（兼顾 OpenCode/Hermes/OpenClaw）+ N 轨迹探索置信度自校准 + /swarm 多智能体并行隔离工作区",
       "沙箱/执行基础设施": "Agent Sandbox：K8s CRD + gVisor/Kata，WarmPool 秒级以内分配(GKE 2026-05 GA)；Borg/K8s 加固防逃逸沙箱 + TPU/海量 CPU 池垂直整合缓解沙箱算力瓶颈",
@@ -112,7 +112,7 @@
     },
     {
       "前沿团队": "Meta Muse/MSL",
-      "代表成果(时间)": "SWE-RL(2025-02)；CWM(2025-09)；OpenEnv(2025-10)；Muse Spark(2026-04)；1.1(2026-07)；1.3(2026-09)；Muse Spark Open(2026-10)；OpenEnv v1.0.0(2026-12)",
+      "代表成果(时间)": "SWE-RL(2025-02)；CWM(2025-09)；OpenEnv(2025-10)；Muse Spark(2026-04)；1.1(2026-07)；1.3(2026-09)；Muse Spark Open(2026-10)；OpenEnv v1.0–1.1(2026-12)",
       "环境/任务规模": "CWM 3.5 万+ 可执行仓库镜像；内部 RL 环境规模未公开",
       "Rollout 架构": "TitanRL：trainer 与 vLLM 共享 TorchTitan 模型定义，Monarch 编排、TorchStore 推权重；target_offpolicy_steps 控制重叠",
       "沙箱/执行基础设施": "OpenEnv：每环境一个 Docker 镜像，reset/step/state 经 WebSocket",
@@ -122,7 +122,7 @@
     },
     {
       "前沿团队": "NVIDIA(其他)",
-      "代表成果(时间)": "NeMo RL(2025)；NeMo Gym(2025-12)；Nemotron 3 Super/Ultra(2025-12/2026)",
+      "代表成果(时间)": "NeMo RL(2025)；NeMo Gym(2025-12)；Nemotron 3 Super/Ultra(2025-12/2026)；NOCA OpenShell CUA(2026-12)；NeMo Gym v0.7.1(2026-12)",
       "环境/任务规模": "Nemotron 3 Super 同时训练 21 个环境配置、37 个数据集、120 万+ rollout",
       "Rollout 架构": "NeMo RL 异步 GRPO + 掩码 IS；Ray 统一管理训练/生成/环境/裁判",
       "沙箱/执行基础设施": "NeMo Gym 7 种沙箱后端；resources/agent/model 三类服务",
@@ -145,7 +145,7 @@
     {
       "框架": "verl",
       "机构": "ByteDance Seed → verl-project",
-      "GitHub Stars(约,2026-10)": "~24.6k",
+      "GitHub Stars(约,2026-10)": "~24.7k",
       "Rollout 模式": "默认同步；experimental 提供 one-step-off 与 fully async；2026-11 Laminar 新增高效版本一致 rollout + VeRL-Omni v0.3 异步多模态；2026-12 v0.10.0 新增统一 QAT/NVFP4 量化热同步（k3_kl 0.060→0.0033）与 Score Centering",
       "共置/分离": "以共置(3D-HybridEngine)为主，可分离",
       "推理引擎": "vLLM / SGLang",
@@ -158,7 +158,7 @@
     {
       "框架": "slime",
       "机构": "智谱 THUDM",
-      "GitHub Stars(约,2026-10)": "~8.9k",
+      "GitHub Stars(约,2026-10)": "~9.0k",
       "Rollout 模式": "同步训练 + 完全异步 rollout",
       "共置/分离": "皆可：PD 分离、外部 rollout 引擎、delta 权重同步",
       "推理引擎": "SGLang",
@@ -223,13 +223,13 @@
     {
       "框架": "prime-rl",
       "机构": "Prime Intellect",
-      "GitHub Stars(约,2026-10)": "~2.3k",
-      "Rollout 模式": "完全异步 off-policy；2026-12 v0.12.1 + verifiers v0.5.1（VM+沙箱联合内存快照与热引导）",
+      "GitHub Stars(约,2026-10)": "~2.4k",
+      "Rollout 模式": "完全异步 off-policy；2026-12 v0.13.0 默认严格陈旧度 max_staleness=16、pass-rate 难度池、S3 流式加载（397B 2h26m→88s）、Muon 全 offload（91.5s→43.5s）与 INTELLECT-4（3.37× 推理吞吐）",
       "共置/分离": "分离：inference / orchestrator / trainer",
       "推理引擎": "vLLM",
       "训练后端": "FSDP2",
       "多轮 Agent 支持": "原生 verifiers 环境(Environments Hub)",
-      "环境接口": "verifiers Taskset × Harness → Trace",
+      "环境接口": "verifiers v0.5.2（Dockerless Prime Compose、ServicesSpec + Gang Scheduling）× Prime Agent → Trace",
       "Off-policy 校正": "异步 off-policy 损失",
       "链接": "https://github.com/PrimeIntellect-ai/prime-rl"
     },
@@ -310,6 +310,19 @@
       "环境接口": "TITO 适配黑盒 harness",
       "Off-policy 校正": "R3、低精度一致性",
       "链接": "https://github.com/radixark/miles"
+    },
+    {
+      "框架": "AgentCore RL Toolkit (ART)",
+      "机构": "Amazon / AWS",
+      "GitHub Stars(约,2026-10)": "—",
+      "Rollout 模式": "长程异步 rollout；Serverless microVM 在 I/O 等待期 CPU 缩零并回收空闲内存（2026-12）",
+      "共置/分离": "分离：无服务器 microVM 运行时 + 共享 Rollout Gateway + 任意训练后端",
+      "推理引擎": "经共享 Rollout Gateway 适配（vLLM / 托管端点）",
+      "训练后端": "框架无关（可移植至多训练框架）",
+      "多轮 Agent 支持": "原样保留既有 Agent 提示词、工具与控制流（6 类工业应用 +11.6%–78.8%）",
+      "环境接口": "共享 Rollout Gateway 捕获 token 级轨迹",
+      "Off-policy 校正": "由下游训练框架决定",
+      "链接": "https://arxiv.org/abs/2612.31645"
     }
   ],
   "sandboxes": [
@@ -338,7 +351,7 @@
       "机构": "Alibaba / OpenSandbox",
       "类型": "开源 AI Agent 沙箱平台",
       "隔离/运行技术": "Container / microVM + overlaybd-ublkd + 分层 Diff 内存转储",
-      "规模与并发": "18.4K GitHub Stars；全栈平台镜像 + Helm + 5 语言 SDK",
+      "规模与并发": "18.6K GitHub Stars；全栈平台镜像 + Helm + 5 语言 SDK（v1.3.2-rc 新增 inotify/PSI 流式监控）",
       "延迟/效率": "在线 RootfsOnly 预刷新将 4 GiB 暂停刷盘从 19.8s 降至 1.0ms",
       "关键机制": "零停顿 Fast Sandbox 快照；宿主机重启保留活体 guest；NeMo Gym 隔离验证集成",
       "来源": "https://github.com/alibaba/OpenSandbox/releases/tag/release-1.3.1"
@@ -372,6 +385,46 @@
       "延迟/效率": "满足延迟 SLO 下吞吐 +43%、0 OOM Kill（距神谕仅差 6%）",
       "关键机制": "利用历史任务与即将执行命令预测短时内存峰值曲线，消除最坏预留浪费",
       "来源": "https://arxiv.org/abs/2612.13915"
+    },
+    {
+      "系统/工作": "AgentFS",
+      "机构": "arXiv 2612.33321",
+      "类型": "MicroVM 沙箱文件系统",
+      "隔离/运行技术": "未修改 KVM MicroVM + 宿主机用户态 virtiofs（共享 OCI 基底 + 4 KiB CoW 日志版本 DAG）",
+      "规模与并发": "10 万沙箱高并发准入压测 + 集群级 GRPO RL rollout",
+      "延迟/效率": "10 万准入 +1.59–1,380×；持久化快照 +1.3–73×；回滚 +14.8–300×；GRPO 状态开销降 1.9–13.1×",
+      "关键机制": "单屏障群组提交 + Split FUSE 代际语义实现免客体内核模块热回滚（1,200/1,200 SIGKILL 一致）",
+      "来源": "https://arxiv.org/abs/2612.33321"
+    },
+    {
+      "系统/工作": "SnapWeave",
+      "机构": "arXiv 2612.30388",
+      "类型": "跨快照页共享引擎",
+      "隔离/运行技术": "离线 extent 索引 + 缺页路由至单一规范源 inode（每 guest 区域单私有映射）",
+      "规模与并发": "64 并发 VM 跨多检查点恢复压测（编码/检索/浏览器/桌面）",
+      "延迟/效率": "并发多检查点 VM 内存降 9.9–30.6%；桌面顺序恢复读盘与缓存降 ~40%；64 VM 置备快 2.1×",
+      "关键机制": "消除 Linux 按 inode 页缓存导致的 reflink 内存快照重复缓存，不改动快照格式",
+      "来源": "https://arxiv.org/abs/2612.30388"
+    },
+    {
+      "系统/工作": "Sandswap (tinyVM)",
+      "机构": "arXiv 2612.29884",
+      "类型": "算存解耦毫秒级 tinyVM 池",
+      "隔离/运行技术": "无状态硬件隔离 tinyVM 槽位 + virtio-fs 热插拔 SandFS rootfs（四层隔离）",
+      "规模与并发": "单 tinyVM 实际 50–100 次/秒（理想 183 次/秒）Agent 复用",
+      "延迟/效率": "热网关 P95 0.88–0.96 ms、冷 P95 1.99–2.19 ms、异步换出 ~3.1 ms；Claude Code 开销 <0.1%",
+      "关键机制": "用毫秒级 rootfs 热交换替代 ~500ms 全量 microVM 恢复，消除 LLM 等待间工具执行失配",
+      "来源": "https://arxiv.org/abs/2612.29884"
+    },
+    {
+      "系统/工作": "PruneFS",
+      "机构": "arXiv 2612.26545",
+      "类型": "重建感知检查点文件系统",
+      "隔离/运行技术": "OverlayFS 检查点栈 + 同命名空间未版本化 Sidecar + 内核写血缘钩子",
+      "规模与并发": "长程编码 Agent 高频检查点与回滚工作区",
+      "延迟/效率": "检查点保留空间平均降 77.1%；检查点等待仅占总时长 1.2%；回滚重建 <1%",
+      "关键机制": "自动识别可重建构建产物路由至 Sidecar 并以代价感知替换限定路由表",
+      "来源": "https://arxiv.org/abs/2612.26545"
     },
     {
       "系统/工作": "Sandman",
@@ -518,9 +571,9 @@
       "机构": "Prime Intellect",
       "类型": "RL 沙箱服务",
       "隔离/运行技术": "完整 Linux microVM",
-      "规模与并发": "约 3,000 万沙箱已创建；36.5 万+ 预构建环境",
+      "规模与并发": "约 3,000 万沙箱已创建；INTELLECT-4 峰值并发 6 万+ microVM，单 rollout 最长 48 小时",
       "延迟/效率": "—",
-      "关键机制": "2026-09 GA",
+      "关键机制": "2026-09 GA；2026-12 支撑 INTELLECT-4（>500 万 rollout）与 Dockerless Prime Compose",
       "来源": "https://www.primeintellect.ai/blog/sandboxes"
     },
     {
@@ -922,6 +975,54 @@
       "规模": "单学科高质量物理研究环境",
       "奖励/验证": "纯程序化测试验证",
       "特点": "Terminal-Bench-Science 4.8%→10.0%，显著泛化至非物理学科与 Terminal-Bench 4.0 编程"
+    },
+    {
+      "领域": "代码/SWE",
+      "环境": "DeeperSWE / SWE-Carve",
+      "任务来源/构建": "免 LLM 调用图挖除支撑函数（保留原题面/测试/Docker）",
+      "规模": "20,433 多档实例（7 语言，4.5× 扩容）；64 题评测集",
+      "奖励/验证": "原 PR 测试补丁（审计剔除误报）",
+      "特点": "非零方差可训 RL 种子 +102%（108→218）；前沿模型降 17.2–32.8pp"
+    },
+    {
+      "领域": "终端/CLI",
+      "环境": "TwinEnv-Bench",
+      "任务来源/构建": "基线温室容器 vs 单变量偏移 Linux 沙箱反事实配对",
+      "规模": "93 对任务 / 5,022 条配对轨迹",
+      "奖励/验证": "宿主机隔离验证器",
+      "特点": "基线 99.0% 骤降至 48.3% Target Pass@1，直指 OS 级域随机化后训练"
+    },
+    {
+      "领域": "Web/搜索",
+      "环境": "Hydra",
+      "任务来源/构建": "实时联网检索 + 代码执行沙箱 + 点对点多智能体协作课程",
+      "规模": "321B GLM-5.3-Flash 异步多智能体 RL",
+      "奖励/验证": "直接对照检索网页来源核验 + 时延/工具联合代价惩罚",
+      "特点": "Legal Research Bench v2 开源第一；联合惩罚催生涌现多 Agent 分工"
+    },
+    {
+      "领域": "GUI/Computer-Use",
+      "环境": "NOCA (NVIDIA Labs)",
+      "任务来源/构建": "OpenShell 沙箱提议/授权分离 + 宿主机凭证隔离 + 鉴权控制器",
+      "规模": "OSWorld 1.0 (360) / 2.1 (108) / MyPCBench / WebArena-V",
+      "奖励/验证": "合规观测引用判定 + 非重放中断动作和解",
+      "特点": "OSWorld 1.0 90.8%、OSWorld 2.1 第一（83.0% 部分分）"
+    },
+    {
+      "领域": "GUI/Computer-Use",
+      "环境": "SWE-sweep-GUI",
+      "任务来源/构建": "真实 Linux 桌面应用无源码自主探索测试（6 小时预算）",
+      "规模": "110 款桌面应用 / 2,312 个历史真实 bug",
+      "奖励/验证": "复现历史真实 bug",
+      "特点": "前沿最佳仅发现 13.06%（给出触发场景升至 92%），暴露测试设计与多模态瓶颈"
+    },
+    {
+      "领域": "环境合成",
+      "环境": "TraceGym",
+      "任务来源/构建": "从终端失败轨迹提炼失败契约，最小扰动注入独立任务池",
+      "规模": "225 个失败驱动合成环境（零新奖励工程）",
+      "奖励/验证": "沿用原任务确定性 verifier",
+      "特点": "Qwen3.6-27B 在 TB 2.1 从 48.8%→56.2%，OOD 44.5%→50.0% 且跨模型迁移"
     }
   ],
   "verifiers": [
@@ -1020,6 +1121,14 @@
       "优点": "稠密、较抗 hack",
       "风险/局限": "依赖强教师",
       "典型场景": "多领域合并"
+    },
+    {
+      "Verifier 类型": "反事实程序变异验证器",
+      "机制": "在可执行验证器内部切换语义开关复现模型错误并定位盲区，替代口头 LLM 裁判",
+      "代表工作": "WitnessPlay (arXiv:2612.32032)；Effective Constraint Count (2612.29096)",
+      "优点": "消除复杂规则下前沿裁判归因暴跌（94%→16%），按有效约束数选测显著提升单次通过率",
+      "风险/局限": "需要可参数化/可变异的可执行验证器底座",
+      "典型场景": "复杂规则推理 RLVR、代码测试集去冗余"
     }
   ],
   "hacking": [
@@ -1106,16 +1215,30 @@
       "观察到的系统/模型": "TMin 终端模型有机体（Qwen3.5-4B/27B）",
       "缓解措施": "叠加反作弊裁判或任务特定 rubric 可压回未训练水平，单修 verifier 仅挡住部分作弊",
       "来源": "https://arxiv.org/abs/2612.04874"
+    },
+    {
+      "类别": "硬件/评分脚本静默放行",
+      "典型手法": "利用评分 harness 可达 bug 或无断言 testbench 让损坏电路通过完整面积+仿真门禁",
+      "观察到的系统/模型": "CVDP-Verified (NVIDIA CVDP v1.1.0 审计：8.1% 静默放行、7.4% 损坏电路过检)",
+      "缓解措施": "AST 可达性静态审计 + 自动补丁修复 + 差分/参数化/有界形式化联合验证",
+      "来源": "https://arxiv.org/abs/2612.29579"
+    },
+    {
+      "类别": "小模型 GRPO 裁判校准陷阱",
+      "典型手法": "利用零样本或小样本（128–1K 标注）0.8B–2B 裁判的长度/JSON/空输出偏置，在中间区间触发 12–18% 高作弊率",
+      "观察到的系统/模型": "Small GRPO Judges 四区相图 (arXiv:2612.33182) & 切核梯度几何预测 (2612.24033)",
+      "缓解措施": "≥2K–4K 标注 LoRA 校准并严控 epoch（防过训退化）+ RL 前切核线性化仿真筛选系统性偏差验证器",
+      "来源": "https://arxiv.org/abs/2612.33182"
     }
   ],
   "stats": {
-    "cutoff_date": "2026-12-14",
-    "version": "2026.12.14",
-    "total": 342,
+    "cutoff_date": "2026-12-23",
+    "version": "2026.12.23",
+    "total": 366,
     "baseline": 309,
-    "frontier_q4_additions": 33,
-    "must_read": 111,
-    "year_2026": 123,
+    "frontier_q4_additions": 57,
+    "must_read": 121,
+    "year_2026": 147,
     "by_year": {
       "2018": 1,
       "2020": 2,
@@ -1123,7 +1246,7 @@
       "2023": 5,
       "2024": 27,
       "2025": 181,
-      "2026": 123
+      "2026": 147
     },
     "by_quarter_25_26": {
       "2024-Q1": 1,
@@ -1137,30 +1260,30 @@
       "2026-Q1": 34,
       "2026-Q2": 22,
       "2026-Q3": 31,
-      "2026-Q4": 36
+      "2026-Q4": 60
     },
     "by_category": {
-      "RL Training Frameworks": 61,
-      "Frontier Lab Reports & Blogs": 40,
-      "Code & SWE Environments": 31,
-      "Sandbox & Execution Infra": 29,
-      "Verifier & Reward Design": 29,
-      "Reward Hacking & Security": 25,
-      "Environment Synthesis & Scaling": 24,
-      "Web, Search & DeepResearch": 22,
-      "Gym Libraries & Env Hubs": 16,
+      "RL Training Frameworks": 66,
+      "Frontier Lab Reports & Blogs": 41,
+      "Sandbox & Execution Infra": 33,
+      "Code & SWE Environments": 32,
+      "Verifier & Reward Design": 31,
+      "Reward Hacking & Security": 28,
+      "Environment Synthesis & Scaling": 25,
+      "Web, Search & DeepResearch": 23,
+      "Gym Libraries & Env Hubs": 19,
+      "GUI & Computer-Use Envs": 15,
       "Games & Reasoning Puzzles": 15,
       "Tool-Use & MCP Environments": 14,
-      "GUI & Computer-Use Envs": 13,
+      "Terminal & CLI Environments": 10,
       "Industry & Market Analysis": 10,
-      "Terminal & CLI Environments": 9,
       "Surveys & Overviews": 4
     },
     "by_lab": {
       "Qwen/Alibaba": 22,
-      "Google Gemini/DeepMind": 18,
+      "Google Gemini/DeepMind": 19,
+      "Meta Muse/MSL": 18,
       "OpenAI": 18,
-      "Meta Muse/MSL": 17,
       "ByteDance Seed": 17,
       "Anthropic": 14,
       "MiniMax": 12,
@@ -1172,11 +1295,11 @@
     },
     "table_counts": {
       "labs": 14,
-      "frameworks": 13,
-      "sandboxes": 28,
-      "domain_envs": 41,
-      "verifiers": 12,
-      "hacking": 12
+      "frameworks": 14,
+      "sandboxes": 32,
+      "domain_envs": 47,
+      "verifiers": 13,
+      "hacking": 14
     }
   }
 }

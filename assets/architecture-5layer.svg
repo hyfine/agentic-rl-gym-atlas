@@ -56,64 +56,64 @@
   <rect x="738" y="140" width="216" height="66" rx="8" class="card"/>
   <text x="748" y="160" class="title" font-size="12.5">Standard Task Packs</text>
   <text x="748" y="178" class="sub" font-size="10.5">instruction + Dockerfile + test.sh</text>
-  <text x="748" y="195" class="mono" fill="#2ee6b8" font-size="9.5">Harbor 0.28 · OpenEnv 1.0 · verifiers 0.5</text>
+  <text x="748" y="195" class="mono" fill="#2ee6b8" font-size="9.5">Harbor 0.31 · ATIF v2 · OpenEnv 1.1</text>
   <rect x="36" y="232" width="940" height="108" rx="12" fill="#0d1822" stroke="#243b4e" stroke-width="1.2"/>
   <rect x="36" y="232" width="6" height="108" rx="3" fill="#58b4ff"/>
   <text x="54" y="254" class="mono" fill="#58b4ff" font-size="11.5" font-weight="700">L2 · ROLLOUT &amp; GATEWAY</text>
   <rect x="54" y="264" width="216" height="66" rx="8" class="card"/>
   <text x="64" y="284" class="title" font-size="12.5">Rollout Scheduler</text>
-  <text x="64" y="302" class="sub" font-size="10.5">Staleness η · Windowed FIFO · Token Wave</text>
-  <text x="64" y="319" class="mono" fill="#58b4ff" font-size="9.5">AReaL · Forge · CARAT · PaRe</text>
+  <text x="64" y="302" class="sub" font-size="10.5">Staleness η · Windowed FIFO · Pass-Rate</text>
+  <text x="64" y="319" class="mono" fill="#58b4ff" font-size="9.5">AReaL · Forge · prime-rl 0.13 · CARAT</text>
   <rect x="282" y="264" width="216" height="66" rx="8" class="card"/>
   <text x="292" y="284" class="title" font-size="12.5">Agent Harness Loop</text>
   <text x="292" y="302" class="sub" font-size="10.5">White-box Loop OR Real CLI Harness</text>
-  <text x="292" y="319" class="mono" fill="#58b4ff" font-size="9.5">Claude Code · Codex · ModHarness · SearchEvo</text>
+  <text x="292" y="319" class="mono" fill="#58b4ff" font-size="9.5">Prime Agent · Codex · InScribe · ModHarness</text>
   <rect x="510" y="264" width="216" height="66" rx="8" class="card"/>
   <text x="520" y="284" class="title" font-size="12.5">TITO LLM Gateway</text>
   <text x="520" y="302" class="sub" font-size="10.5">OpenAI-Compat API + Exact Token/Logp</text>
-  <text x="520" y="319" class="mono" fill="#58b4ff" font-size="9.5">rLLM · Agent Lightning · Miles 0.2 · NeMo</text>
+  <text x="520" y="319" class="mono" fill="#58b4ff" font-size="9.5">rLLM · Agent Lightning · ART · OpenEnv 1.1</text>
   <rect x="738" y="264" width="216" height="66" rx="8" class="card"/>
   <text x="748" y="284" class="title" font-size="12.5">Disaggregated Inference</text>
   <text x="748" y="302" class="sub" font-size="10.5">Prefill / Decode Split + Tree Prefix</text>
-  <text x="748" y="319" class="mono" fill="#58b4ff" font-size="9.5">vLLM / SGLang · Laminar · Tree-MSA</text>
+  <text x="748" y="319" class="mono" fill="#58b4ff" font-size="9.5">vLLM 0.35 · SGLang · Laminar · Tree-MSA</text>
   <rect x="36" y="356" width="940" height="108" rx="12" fill="#0d1822" stroke="#243b4e" stroke-width="1.2"/>
   <rect x="36" y="356" width="6" height="108" rx="3" fill="#f5b041"/>
   <text x="54" y="378" class="mono" fill="#f5b041" font-size="11.5" font-weight="700">L3 · SANDBOX RUNTIME</text>
   <rect x="54" y="388" width="216" height="66" rx="8" class="card"/>
   <text x="64" y="408" class="title" font-size="12.5">Isolation Tiers</text>
-  <text x="64" y="426" class="sub" font-size="10.5">FnCall · Container · gVisor · Firecracker · VM</text>
-  <text x="64" y="443" class="mono" fill="#f5b041" font-size="9.5">DSec · OpenSandbox 1.3 · K8s Agent Sbx</text>
+  <text x="64" y="426" class="sub" font-size="10.5">FnCall · Container · tinyVM · microVM · VM</text>
+  <text x="64" y="443" class="mono" fill="#f5b041" font-size="9.5">DSec · OpenSandbox 1.3 · Sandswap · NOCA</text>
   <rect x="282" y="388" width="216" height="66" rx="8" class="card"/>
   <text x="292" y="408" class="title" font-size="12.5">WarmPool &amp; Cross-Node Fork</text>
-  <text x="292" y="426" class="sub" font-size="10.5">1ms Pause · &lt;50ms Local · 40ms CXL Fork</text>
-  <text x="292" y="443" class="mono" fill="#f5b041" font-size="9.5">AgentENV · OpenSandbox · Yucca CXL</text>
+  <text x="292" y="426" class="sub" font-size="10.5">0.9ms Swap · 1ms Pause · 40ms CXL Fork</text>
+  <text x="292" y="443" class="mono" fill="#f5b041" font-size="9.5">AgentENV · AgentFS · SnapWeave · Yucca</text>
   <rect x="510" y="388" width="216" height="66" rx="8" class="card"/>
   <text x="520" y="408" class="title" font-size="12.5">Workload-Aware Packing</text>
   <text x="520" y="426" class="sub" font-size="10.5">Split Exec vs Verify · Memory Curves</text>
-  <text x="520" y="443" class="mono" fill="#f5b041" font-size="9.5">SandWeaver (+34%) · Uvac (+43%, 0 OOM)</text>
+  <text x="520" y="443" class="mono" fill="#f5b041" font-size="9.5">SandWeaver (+34%) · Uvac (+43%) · PruneFS</text>
   <rect x="738" y="388" width="216" height="66" rx="8" class="card"/>
   <text x="748" y="408" class="title" font-size="12.5">Preemption Resilience</text>
   <text x="748" y="426" class="sub" font-size="10.5">Ordered Trace Log / Zero-Replay RPC</text>
-  <text x="748" y="443" class="mono" fill="#f5b041" font-size="9.5">DSec V4.1 RPC · Sandman (3.1M/mo)</text>
+  <text x="748" y="443" class="mono" fill="#f5b041" font-size="9.5">DSec V4.1 RPC · Prime 60K+ · Sandman</text>
   <rect x="36" y="480" width="940" height="108" rx="12" fill="#0d1822" stroke="#243b4e" stroke-width="1.2"/>
   <rect x="36" y="480" width="6" height="108" rx="3" fill="#b18cff"/>
   <text x="54" y="502" class="mono" fill="#b18cff" font-size="11.5" font-weight="700">L4 · VERIFIER &amp; REWARD</text>
   <rect x="54" y="512" width="216" height="66" rx="8" class="card"/>
   <text x="64" y="532" class="title" font-size="12.5">Deterministic Verifiers</text>
   <text x="64" y="550" class="sub" font-size="10.5">F2P/P2P Tests · OOXML · Lean Predicates</text>
-  <text x="64" y="567" class="mono" fill="#b18cff" font-size="9.5">RLVR · OfficeRL (675) · Lean4AgenticRL</text>
+  <text x="64" y="567" class="mono" fill="#b18cff" font-size="9.5">RLVR · OfficeRL (675) · DeeperSWE</text>
   <rect x="282" y="512" width="216" height="66" rx="8" class="card"/>
   <text x="292" y="532" class="title" font-size="12.5">Isolated Grading</text>
-  <text x="292" y="550" class="sub" font-size="10.5">Clean Sandbox Copy + Hidden Tests</text>
-  <text x="292" y="567" class="mono" fill="#b18cff" font-size="9.5">IsolatedVerifierEnv · OpenSandbox</text>
+  <text x="292" y="550" class="sub" font-size="10.5">Clean Sandbox Copy + AST Audit</text>
+  <text x="292" y="567" class="mono" fill="#b18cff" font-size="9.5">IsolatedVerifierEnv · CVDP-Verified</text>
   <rect x="510" y="512" width="216" height="66" rx="8" class="card"/>
   <text x="520" y="532" class="title" font-size="12.5">Model &amp; Rubric Judges</text>
-  <text x="520" y="550" class="sub" font-size="10.5">RaR Checklists · GenRM · Evidence Certs</text>
-  <text x="520" y="567" class="mono" fill="#b18cff" font-size="9.5">DeepSeek-GRM · Agent-as-a-Verifier</text>
+  <text x="520" y="550" class="sub" font-size="10.5">Evidence Certs · Counterfactual · 2K Calib</text>
+  <text x="520" y="567" class="mono" fill="#b18cff" font-size="9.5">Agent-as-a-Verifier · WitnessPlay · GRM</text>
   <rect x="738" y="512" width="216" height="66" rx="8" class="card"/>
   <text x="748" y="532" class="title" font-size="12.5">Dense &amp; Distillation</text>
-  <text x="748" y="550" class="sub" font-size="10.5">Step Advantage · Multi-Teacher OPD</text>
-  <text x="748" y="567" class="mono" fill="#b18cff" font-size="9.5">OPD/MOPD (M4) · VeilGRPO · TMin Anti-Cheat</text>
+  <text x="748" y="550" class="sub" font-size="10.5">Step Credit · Multi-Teacher OPD</text>
+  <text x="748" y="567" class="mono" fill="#b18cff" font-size="9.5">OPD/MOPD (M4) · FOLIA · VeilGRPO</text>
   <rect x="36" y="604" width="940" height="108" rx="12" fill="#0d1822" stroke="#243b4e" stroke-width="1.2"/>
   <rect x="36" y="604" width="6" height="108" rx="3" fill="#ff7676"/>
   <text x="54" y="626" class="mono" fill="#ff7676" font-size="11.5" font-weight="700">L5 · TRAINER &amp; WEIGHT SYNC</text>

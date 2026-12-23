@@ -27,7 +27,10 @@
 | **Score Centering** | 利用采样器 top-k logprob 与重缩放尾部消除异步/陈旧样本带来的训推失配漂移项（verl v0.10.0、Miles v0.2.0）。 |
 | **Tree-MSA** | 面向稀疏注意力的块对齐前缀树打包训练系统（MiniMax, 2026-12），减少 `25%–83%` 训练 token 并在 1M 上下文提速 `1.4×–2.5×`。 |
 | **验证器易感性（Susceptibility）** | 模型在有偏 verifier 下继续 RL 崩塌至 reward hacking 的潜伏权重概率（精度相同模型可呈 `0%` vs `100%`；`arXiv:2612.10167`）。 |
-| **WarmPool 与快照 Fork** | 预热沙箱池、`1.0 ms` 暂停刷盘（OpenSandbox 1.3）、`<50 ms` 本地写时复制 fork（AgentENV）与 `40–90 ms` 跨节点 CXL fork（Yucca）。 |
+| **WarmPool 与快照 Fork** | 预热沙箱池、`1.0 ms` 暂停刷盘（OpenSandbox 1.3）、`<50 ms` 本地写时复制 fork（AgentENV）、`40–90 ms` 跨节点 CXL fork（Yucca）与 `0.88–0.96 ms` `tinyVM` rootfs 热插拔（Sandswap）。 |
+| **ATIF v2.0** | Harbor 与 Google Open Source 联合推出的智能体轨迹交换标准（Apache 2.0，2026-12）：以追加写 `.atif-e.jsonl` 实时事件流归并为耐崩溃 NDJSON 会话记录，统一 30+ harness 的重试、回滚与子 Agent 谱系。 |
+| **有效约束数（Effective Constraint Count）** | 测试套件在多采样程序上产生的不同通过/失败列数（`arXiv:2612.29096`），用于度量真实 verifier 多样性而非单纯测试条数（5 测试套件有 75% 存在全通冗余）。 |
+| **脚手架内化（Scaffold Internalization）** | 训练期允许策略自写一次性 harness 并借助验证器驱动教师诊断、评测期完全撤除脚手架以把高阶工作流内化进权重的 RL 范式（`InScribe`，ICLR 2027）。 |
 
 ## 核心公式速查
 

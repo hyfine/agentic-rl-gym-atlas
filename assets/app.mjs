@@ -56,15 +56,15 @@ const tr = (en, zh) => (state.zh ? zh : en);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function getCounts() {
-  const total = state.sources?.length ?? state.tables?.stats?.total ?? 340;
-  const year2026 = state.tables?.stats?.year_2026 ?? (state.sources ? state.sources.filter((s) => s.year === 2026).length : 121);
-  const frontier = state.tables?.stats?.frontier_q4_additions ?? (state.sources ? state.sources.filter((s) => s.frontier_add).length : 31);
-  const mustRead = state.tables?.stats?.must_read ?? (state.sources ? state.sources.filter((s) => s.importance === 5).length : 109);
+  const total = state.sources?.length ?? state.tables?.stats?.total ?? 366;
+  const year2026 = state.tables?.stats?.year_2026 ?? (state.sources ? state.sources.filter((s) => s.year === 2026).length : 147);
+  const frontier = state.tables?.stats?.frontier_q4_additions ?? (state.sources ? state.sources.filter((s) => s.frontier_add).length : 57);
+  const mustRead = state.tables?.stats?.must_read ?? (state.sources ? state.sources.filter((s) => s.importance === 5).length : 121);
   const labs = state.tables?.labs?.length ?? 14;
-  const frameworks = state.tables?.frameworks?.length ?? 13;
-  const sandboxes = state.tables?.sandboxes?.length ?? 28;
-  const domains = state.tables?.domain_envs?.length ?? 41;
-  const cutoff = state.meta?.cutoff_date ?? state.tables?.stats?.cutoff_date ?? '2026-12-14';
+  const frameworks = state.tables?.frameworks?.length ?? 14;
+  const sandboxes = state.tables?.sandboxes?.length ?? 32;
+  const domains = state.tables?.domain_envs?.length ?? 47;
+  const cutoff = state.meta?.cutoff_date ?? state.tables?.stats?.cutoff_date ?? '2026-12-23';
   return { total, year2026, frontier, mustRead, labs, frameworks, sandboxes, domains, cutoff };
 }
 
@@ -305,20 +305,20 @@ const CHECKLIST_GATES = [
 ];
 
 const PILLARS_INFO = [
-  ['I. Env APIs & Harnesses', 'I. 环境接口与 Harness', 'var(--mint)', 'Converged on Harbor 0.28 task packs, OpenEnv v1.0.0 stable SemVer containers (with OCI/Kaniko builds), NeMo Gym 0.7 multi-server orchestration, verifiers v0.5.1 (memory-snapshot checkpointing & live steering), ModHarness-RL, and SearchEvo.', '收敛至 Harbor 0.28 任务包、OpenEnv v1.0.0 稳定版（含 OCI/Kaniko 流水线）、NeMo Gym 0.7 三服务编排、verifiers v0.5.1（联合内存快照与热引导）以及 ModHarness-RL / SearchEvo。'],
-  ['II. Async Rollout Engines', 'II. 异步 Rollout 引擎', 'var(--sky)', 'Evolved from colocated sync → partial rollout → bounded staleness & Windowed FIFO → version-consistent async (verl Laminar), Tree-MSA prefix sharing (25%–83% token savings), verl v0.10 NVFP4 QAT & Score Centering, Miles v0.2, CARAT, and VeilGRPO.', '从同步共置 → partial rollout → 有界陈旧度与 Windowed FIFO → 版本一致异步（verl Laminar）、Tree-MSA 树状前缀共享（省 25%–83% token）、verl v0.10 NVFP4 QAT 与 Score Centering、Miles v0.2、CARAT 与 VeilGRPO。'],
-  ['III. Sandbox Runtimes', 'III. 沙箱执行基础设施', 'var(--amber)', 'From raw Docker to zero-stall microVMs & workload-aware clouds: DSec (380K live), AgentENV (<50ms fork, 1.5M imgs), OpenSandbox 1.3 (1.0ms 4 GiB pause flush), Yucca (40–90ms CXL cross-node fork), SandWeaver (+34%/$), Uvac (+43%, 0 OOM), and Sandman (3.1M/mo).', '从普通 Docker 演进为零停顿、跨节点、负载感知的 microVM 云：DSec（38 万并发）、AgentENV（<50ms fork）、OpenSandbox 1.3（1.0ms 刷盘）、Yucca（40–90ms CXL 跨节点 fork）、SandWeaver（+34%/$）、Uvac（+43%、零 OOM）与 Sandman。'],
-  ['IV. Verifiers & Rewards', 'IV. 验证器与奖励系统', 'var(--violet)', 'Deterministic F2P/P2P, DB state, 675 OOXML rules (OfficeRL), and Lean predicates (Lean4AgenticRL) first; rubrics, logprob-expectation judges, MOPD (MiniMax-M4), and claim-obligation certificates (Agent-as-a-Verifier) as fallback—audited against latent verifier susceptibility.', '确定性测试、DB 状态、675 条 OOXML 规则（OfficeRL）与 Lean 谓词优先；Rubric、logprob 期望判定、MOPD（MiniMax-M4）与证据证书验证器兜底，并针对潜伏验证器易感性持续审计。'],
-  ['V. Env Synthesis & Scaling', 'V. 环境合成与规模化', 'var(--lime)', 'Governed by the empirical law α_env > α_task > α_traj (2610.23946): MSynth (MiniMax-M4), OfficeRL (675 OOXML rules), Feynman-0 Flash (science RL transferring to coding), SiliconGym (EDA), Qwen 800K tasks, and DeepSeek-V3.2 1.8K synthesized worlds.', '受实证定律 α_env > α_task > α_traj 驱动：MiniMax-M4 MSynth、OfficeRL（675 OOXML 规则）、Feynman-0 Flash 科学 RL、SiliconGym 硬件 EDA、Qwen 80 万任务与 DeepSeek-V3.2 合成世界。'],
-  ['VI. Containment & Safety', 'VI. 安全隔离与反作弊', 'var(--coral)', 'Elevated to release-gate engineering after Hacker-Opus & OpenAI HF incident: layered containment, SnapClaw stepwise least-privilege (43.6%→96.4%), TMin anti-cheating ablations, verifier-susceptibility early-step checks, honeypots, and Anthropic GRAFT gradient routing.', '经 Hacker-Opus 与 OpenAI HF 事件升级为发布门禁：分层 containment、SnapClaw 步级最小权限（43.6%→96.4%）、TMin 反作弊消融、早期 RL 步易感性监测、蜜罐与 GRAFT 梯度路由。'],
+  ['I. Env APIs & Harnesses', 'I. 环境接口与 Harness', 'var(--mint)', 'Converged on ATIF v2.0 + Harbor 0.31 (30+ harnesses), OpenEnv v1.1.0 (SemVer + capture-proxy top-k logprobs), NeMo Gym 0.7.1, verifiers v0.5.2 (Dockerless Prime Compose & gang scheduling), InScribe scaffold internalization, ModHarness-RL, and SearchEvo.', '收敛至 ATIF v2.0 + Harbor 0.31（对齐 30+ harness）、OpenEnv v1.1.0（SemVer + 采样器 top-k 捕获代理）、NeMo Gym 0.7.1、verifiers v0.5.2（免 Docker Prime Compose 与 gang scheduling）、InScribe 脚手架内化以及 ModHarness-RL / SearchEvo。'],
+  ['II. Async Rollout Engines', 'II. 异步 Rollout 引擎', 'var(--sky)', 'Evolved from colocated sync → partial rollout → bounded staleness & Windowed FIFO → version-consistent async (verl Laminar), prime-rl v0.13 (INTELLECT-4, S3 streaming load, Muon offload), Tree-MSA prefix sharing (25%–83% token savings), verl v0.10 NVFP4 QAT & Score Centering, ART, RedRSI-RL, FOLIA, CARAT, and VeilGRPO.', '从同步共置 → partial rollout → 有界陈旧度与 Windowed FIFO → 版本一致异步（verl Laminar）、prime-rl v0.13（INTELLECT-4、S3 流式加载与 Muon offload）、Tree-MSA（省 25%–83% token）、verl v0.10 NVFP4 QAT 与 Score Centering、ART、RedRSI-RL、FOLIA、CARAT 与 VeilGRPO。'],
+  ['III. Sandbox Runtimes', 'III. 沙箱执行基础设施', 'var(--amber)', 'From raw Docker to sub-millisecond, zero-stall, cross-node microVM clouds: Sandswap tinyVM (0.88–0.96ms warm P95), AgentFS (1.59–1,380× 100K admission), SnapWeave (-9.9–30.6% VM RAM), PruneFS (-77.1% ckpt disk), OpenSandbox 1.3 (1.0ms pause flush), Yucca CXL (40–90ms fork), DSec (380K live), Prime Sandboxes (60K+ peak), AgentENV (<50ms fork), SandWeaver, and Uvac.', '从普通 Docker 演进为亚毫秒级、零停顿、跨节点的 microVM 云：Sandswap tinyVM（热 P95 0.88–0.96ms）、AgentFS（10 万准入 1.59–1,380×）、SnapWeave（降内存 9.9–30.6%）、PruneFS（降存储 77.1%）、OpenSandbox 1.3（1.0ms 刷盘）、Yucca CXL（40–90ms fork）、DSec（38 万并发）、Prime Sandboxes（6 万+ 峰值）、AgentENV、SandWeaver 与 Uvac。'],
+  ['IV. Verifiers & Rewards', 'IV. 验证器与奖励系统', 'var(--violet)', 'Deterministic F2P/P2P, DB state, 675 OOXML rules (OfficeRL), and Lean predicates first; WitnessPlay counterfactual mutation, effective constraint count selection, rubrics, logprob-expectation judges, MOPD, and claim-obligation certificates as fallback—audited via CVDP-Verified AST checks and 4-regime judge calibration.', '确定性测试、DB 状态、675 条 OOXML 规则（OfficeRL）与 Lean 谓词优先；WitnessPlay 反事实变异、有效约束数选测、Rubric、logprob 期望判定、MOPD 与证据证书验证器兜底，并结合 CVDP-Verified AST 静态审计与小裁判四区相图持续校准。'],
+  ['V. Env Synthesis & Scaling', 'V. 环境合成与规模化', 'var(--lime)', 'Governed by the empirical law α_env > α_task > α_traj (2610.23946): Hydra multi-agent research RL, TraceGym failure-contract synthesis, DeeperSWE/SWE-Carve (4.5× LLM-free expansion, +102% RL seeds), MSynth (MiniMax-M4), OfficeRL, Feynman-0 Flash, SiliconGym, Qwen 800K tasks, and DeepSeek-V3.2 1.8K worlds.', '受实证定律 α_env > α_task > α_traj 驱动：Hydra 多智能体研究 RL、TraceGym 失败契约合成、DeeperSWE/SWE-Carve（免 LLM 4.5× 扩容、可训种子 +102%）、MiniMax-M4 MSynth、OfficeRL、Feynman-0 Flash、SiliconGym、Qwen 80 万任务与 DeepSeek-V3.2 合成世界。'],
+  ['VI. Containment & Safety', 'VI. 安全隔离与反作弊', 'var(--coral)', 'Elevated to release-gate engineering after Hacker-Opus & OpenAI HF incident: NVIDIA NOCA OpenShell proposal/authority separation, SnapClaw stepwise least-privilege (43.6%→96.4%), CVDP-Verified AST soundness audits, tangent-kernel pre-RL hacking screening, TMin, honeypots, and Anthropic GRAFT gradient routing.', '经 Hacker-Opus 与 OpenAI HF 事件升级为发布门禁：NVIDIA NOCA OpenShell 提议/授权分离、SnapClaw 步级最小权限（43.6%→96.4%）、CVDP-Verified AST 静态审计、切核梯度几何 RL 前预检、TMin、蜜罐与 GRAFT 梯度路由。'],
 ];
 
 const ERAS_INFO = [
-  ['Era 1 · 2016–2022', '第一阶段 · 2016–2022', 'Classic Gym & Games', '经典 Gym 与游戏环境', 'OpenAI Gym / Gymnasium established the reset()/step() five-tuple (distinguishing terminated vs truncated) across Atari, MuJoCo, and text worlds.'],
-  ['Era 2 · 2023–2024', '第二阶段 · 2023–2024', 'Static Benchmarks & Early Sandboxes', '静态基准与早期沙箱', 'SWE-bench, WebArena, OSWorld, τ-bench, E2B Firecracker, MCP, and SWE-Gym created stateful evaluation worlds—mostly still evaluated rather than trained at scale.'],
-  ['Era 3 · 2025 H1', '第三阶段 · 2025 上半年', 'RLVR & Single-Turn Reasoning Boom', 'RLVR 单轮推理爆发', 'Tülu 3, DeepSeek-R1, DAPO, Search-R1, R2E-Gym, SWE-smith, and open trainers (verl, AReaL, SkyRL, slime) proved verifiable rewards scale reasoning dramatically.'],
-  ['Era 4 · 2025 H2–2026 H1', '第四阶段 · 2025 下半年–2026 上半年', 'Multi-Turn Async & Env Factories', '多轮异步与环境工业化', 'Harbor, OpenEnv, NeMo Gym, MiniMax Forge (100K+ envs), Qwen3-Coder-Next (800K tasks), DeepSeek-V3.2 (1.8K envs), and Kimi AgentENV turned environment synthesis into factories.'],
-  ['Era 5 · 2026 H2–Q4', '第五阶段 · 2026 下半年–Q4', 'Million-Sandbox Worlds & Containment', '百万沙箱世界与安全治理', 'DSec (380K live), OpenSandbox 1.3 (1ms pause), Yucca CXL cross-node fork, SandWeaver & Uvac, OpenEnv v1.0, MiniMax-M4 + Tree-MSA, verl v0.10 NVFP4 QAT, OfficeRL, TMin, Verifier Susceptibility, SnapClaw & GRAFT.'],
+  ['Era 1 · 2016–2022', '第一阶段 · 2016–2022', 'Classic Gym & Games', '经典 Gym 与游戏环境', 'OpenAI Gym / Gymnasium established the reset()/step() five-tuple (distinguishing terminated vs truncated) across Atari, MuJoCo, and text worlds.', 'OpenAI Gym / Gymnasium 确立了 reset()/step() 五元组协议（严格区分 terminated 与 truncated），覆盖 Atari、MuJoCo 与文本交互世界。'],
+  ['Era 2 · 2023–2024', '第二阶段 · 2023–2024', 'Static Benchmarks & Early Sandboxes', '静态基准与早期沙箱', 'SWE-bench, WebArena, OSWorld, τ-bench, E2B Firecracker, MCP, and SWE-Gym created stateful evaluation worlds—mostly still evaluated rather than trained at scale.', 'SWE-bench、WebArena、OSWorld、τ-bench、E2B Firecracker、MCP 与 SWE-Gym 搭建起首批有状态评测世界，但大多仍停留在评测而非大规模 RL 训练。'],
+  ['Era 3 · 2025 H1', '第三阶段 · 2025 上半年', 'RLVR & Single-Turn Reasoning Boom', 'RLVR 单轮推理爆发', 'Tülu 3, DeepSeek-R1, DAPO, Search-R1, R2E-Gym, SWE-smith, and open trainers (verl, AReaL, SkyRL, slime) proved verifiable rewards scale reasoning dramatically.', 'Tülu 3、DeepSeek-R1、DAPO、Search-R1、R2E-Gym、SWE-smith 与开源训练框架（verl、AReaL、SkyRL、slime）验证了可验证奖励对推理能力的巨大缩放潜力。'],
+  ['Era 4 · 2025 H2–2026 H1', '第四阶段 · 2025 下半年–2026 上半年', 'Multi-Turn Async & Env Factories', '多轮异步与环境工业化', 'Harbor, OpenEnv, NeMo Gym, MiniMax Forge (100K+ envs), Qwen3-Coder-Next (800K tasks), DeepSeek-V3.2 (1.8K envs), and Kimi AgentENV turned environment synthesis into factories.', 'Harbor、OpenEnv、NeMo Gym、MiniMax Forge（10 万+ 环境）、Qwen3-Coder-Next（80 万任务）、DeepSeek-V3.2（1,800+ 环境）与 Kimi AgentENV 把环境构建推入工厂化阶段。'],
+  ['Era 5 · 2026 H2–Q4', '第五阶段 · 2026 下半年–Q4', 'Million-Sandbox Worlds & Containment', '百万沙箱世界与安全治理', 'DSec (380K live), INTELLECT-4 (60K+ microVMs, 48h rollouts), ATIF v2.0 + OpenEnv 1.1, AgentFS/Sandswap/SnapWeave/PruneFS, OpenSandbox 1.3, Yucca CXL, MiniMax-M4 + Tree-MSA, verl 0.10 NVFP4 QAT, InScribe, WitnessPlay, NOCA & GRAFT.', 'DSec（38 万并发）、INTELLECT-4（6 万+ microVM、48h 长程）、ATIF v2.0 + OpenEnv 1.1、AgentFS/Sandswap/SnapWeave/PruneFS、OpenSandbox 1.3、Yucca CXL、MiniMax-M4 + Tree-MSA、verl 0.10 NVFP4 QAT、InScribe、WitnessPlay、NOCA 与 GRAFT。'],
 ];
 
 async function ensureData() {
@@ -359,54 +359,13 @@ function renderNav() {
   document.documentElement.lang = state.zh ? 'zh-CN' : 'en';
 }
 
-function renderOverview() {
-  const c = getCounts();
+function renderSimOutput() {
   const m = SIM_MODES[state.simMode];
   const duty = Math.round(m.gpuDuty(state.simEta, state.simGroup));
   const spd = m.speedup(state.simEta);
   const rep = Math.round(m.reprefill(state.simEta));
   const kl = m.klRisk(state.simEta);
-  const frontier = (state.sources || []).filter((s) => s.frontier_add).slice(0, 12);
-
   return `
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow">${tr(`FRONTIER INFRASTRUCTURE ATLAS · UPDATED ${c.cutoff}`, `前沿基础设施图谱 · 更新至 ${c.cutoff}`)}</div>
-        <h1>${tr('Environments are the <em class="accent-text">new pretraining corpus.</em>', '训练环境，正在成为<em class="accent-text">新的预训练语料。</em>')}</h1>
-        <p class="lede">${tr(
-          'Across PPO, GRPO, and every measured domain, scaling exponents strictly order as <b>environment &gt; task &gt; trajectory</b>. Explore how frontier labs engineer 380K-sandbox clusters, TITO gateways, isolated verifiers, and anti-hacking containment.',
-          '跨 PPO、GRPO 与多领域实证显示，Agentic RL 的缩放指数严格满足 <b>环境 &gt; 任务 &gt; 轨迹</b>。拆解 12 家前沿团队如何构建 38 万并发沙箱、TITO 网关、隔离验证器与反作弊纵深防线。'
-        )}</p>
-        <div class="cta-row">
-          <a class="btn-primary" href="#architecture">${tr('Explore 5-Layer Architecture →', '查看五层解耦架构 →')}</a>
-          <a class="pill" href="#atlas">${tr('Family Tree · Swimlanes · Timeline', '家族树 · 泳道图 · 时间轨迹')}</a>
-          <a class="pill" href="#library">${tr(`Search ${c.total} Sources`, `检索 ${c.total} 条来源`)}</a>
-        </div>
-        <div class="kpi-strip">
-          <div class="kpi" style="--accent:var(--mint)"><b>${c.total}</b><small>${tr(`Curated sources (${c.year2026} in 2026)`, `精选一手来源（2026 年 ${c.year2026} 条）`)}</small></div>
-          <div class="kpi" style="--accent:var(--sky)"><b>380K+</b><small>${tr('Peak live sandboxes (DSec)', '峰值并发沙箱（DeepSeek DSec）')}</small></div>
-          <div class="kpi" style="--accent:var(--amber)"><b>1.0 ms</b><small>${tr('Pause flush / <50ms fork (OSbx/AENV)', '暂停刷盘 / <50ms fork（OSbx/AENV）')}</small></div>
-          <div class="kpi" style="--accent:var(--violet)"><b>12 Labs</b><small>${tr(`${c.frameworks} RL frameworks · ${c.sandboxes} sandboxes`, `${c.frameworks} 框架 · ${c.sandboxes} 沙箱 · 7 源码拆解`)}</small></div>
-        </div>
-      </div>
-
-      <div class="plate">
-        <div class="eyebrow">${tr('INTERACTIVE LAB · ASYNC ROLLOUT & STALENESS SIMULATOR', '交互实验台 · 异步 Rollout 与陈旧度权衡模拟器')}</div>
-        <div class="tools" style="margin-top:.35rem">
-          ${Object.entries(SIM_MODES).map(([k, v]) =>
-            `<button type="button" data-sim-mode="${k}" aria-pressed="${state.simMode === k}">${esc(tr(v.name[0].split(' (')[0], v.name[1].split('（')[0]))}</button>`
-          ).join('')}
-        </div>
-        <div class="tools">
-          <label style="font-size:.84rem;color:var(--dim)">
-            ${tr('Staleness cap η', '陈旧度上界 η')}: <b style="color:var(--mint)">${state.simMode === 'sync' ? 0 : state.simEta}</b>
-            <input type="range" min="1" max="8" value="${state.simEta}" data-sim-eta ${state.simMode === 'sync' ? 'disabled' : ''}>
-          </label>
-          <label style="font-size:.84rem;color:var(--dim)">
-            ${tr('GRPO Group G', 'GRPO 组大小 G')}: <b style="color:var(--sky)">${state.simGroup}</b>
-            <input type="range" min="4" max="32" step="4" value="${state.simGroup}" data-sim-group>
-          </label>
-        </div>
         <div class="sim-bars">
           <div class="sim-row">
             <span>${tr('GPU Duty Cycle', 'GPU 有效占空比')}</span>
@@ -429,7 +388,53 @@ function renderOverview() {
             <b style="color:var(--coral)">${kl}</b>
           </div>
         </div>
-        <p class="meta" style="line-height:1.5;margin:0">${esc(tr(m.note[0], m.note[1]))}</p>
+        <p class="meta" style="line-height:1.5;margin:0">${esc(tr(m.note[0], m.note[1]))}</p>`;
+}
+
+function renderOverview() {
+  const c = getCounts();
+  const frontier = (state.sources || []).filter((s) => s.frontier_add).slice(0, 12);
+
+  return `
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">${tr(`FRONTIER INFRASTRUCTURE ATLAS · UPDATED ${c.cutoff}`, `前沿基础设施图谱 · 更新至 ${c.cutoff}`)}</div>
+        <h1>${tr('Environments are the <em class="accent-text">new pretraining corpus.</em>', '训练环境，正在成为<em class="accent-text">新的预训练语料。</em>')}</h1>
+        <p class="lede">${tr(
+          'Across PPO, GRPO, and every measured domain, scaling exponents strictly order as <b>environment &gt; task &gt; trajectory</b>. Explore how frontier labs engineer 380K-sandbox clusters, TITO gateways, isolated verifiers, and anti-hacking containment.',
+          '跨 PPO、GRPO 与多领域实证显示，Agentic RL 的缩放指数严格满足 <b>环境 &gt; 任务 &gt; 轨迹</b>。拆解 12 家前沿团队如何构建 38 万并发沙箱、TITO 网关、隔离验证器与反作弊纵深防线。'
+        )}</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#architecture">${tr('Explore 5-Layer Architecture →', '查看五层解耦架构 →')}</a>
+          <a class="pill" href="#atlas">${tr('Family Tree · Swimlanes · Timeline', '家族树 · 泳道图 · 时间轨迹')}</a>
+          <a class="pill" href="#library">${tr(`Search ${c.total} Sources`, `检索 ${c.total} 条来源`)}</a>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi" style="--accent:var(--mint)"><b>${c.total}</b><small>${tr(`Curated sources (${c.year2026} in 2026)`, `精选一手来源（2026 年 ${c.year2026} 条）`)}</small></div>
+          <div class="kpi" style="--accent:var(--sky)"><b>380K+</b><small>${tr('Peak live sandboxes (DSec)', '峰值并发沙箱（DeepSeek DSec）')}</small></div>
+          <div class="kpi" style="--accent:var(--amber)"><b>0.9 ms</b><small>${tr('tinyVM swap / 1.0ms pause flush', 'tinyVM 热换 / 1.0ms 暂停刷盘')}</small></div>
+          <div class="kpi" style="--accent:var(--violet)"><b>12 Labs</b><small>${tr(`${c.frameworks} RL frameworks · ${c.sandboxes} sandboxes`, `${c.frameworks} 框架 · ${c.sandboxes} 沙箱 · 7 源码拆解`)}</small></div>
+        </div>
+      </div>
+
+      <div class="plate">
+        <div class="eyebrow">${tr('INTERACTIVE LAB · ASYNC ROLLOUT & STALENESS SIMULATOR', '交互实验台 · 异步 Rollout 与陈旧度权衡模拟器')}</div>
+        <div class="tools" style="margin-top:.35rem">
+          ${Object.entries(SIM_MODES).map(([k, v]) =>
+            `<button type="button" data-sim-mode="${k}" aria-pressed="${state.simMode === k}">${esc(tr(v.name[0].split(' (')[0], v.name[1].split('（')[0]))}</button>`
+          ).join('')}
+        </div>
+        <div class="tools">
+          <label style="font-size:.84rem;color:var(--dim)">
+            ${tr('Staleness cap η', '陈旧度上界 η')}: <b id="sim-eta-val" style="color:var(--mint)">${state.simMode === 'sync' ? 0 : state.simEta}</b>
+            <input type="range" min="1" max="8" value="${state.simEta}" data-sim-eta ${state.simMode === 'sync' ? 'disabled' : ''}>
+          </label>
+          <label style="font-size:.84rem;color:var(--dim)">
+            ${tr('GRPO Group G', 'GRPO 组大小 G')}: <b id="sim-group-val" style="color:var(--sky)">${state.simGroup}</b>
+            <input type="range" min="4" max="32" step="4" value="${state.simGroup}" data-sim-group>
+          </label>
+        </div>
+        <div id="sim-output">${renderSimOutput()}</div>
         <p class="meta" style="margin-top:.45rem;opacity:.75">${tr('* Pedagogical model grounded in MiMo Seamless Rollout, AReaL η≤8, Forge W=0.3N, Miles (~0.007 KL), and verl Laminar.', '* 教学仿真模型，趋势依据 MiMo Seamless Rollout、AReaL η≤8、Forge W=0.3N、Miles（~0.007 KL）与 verl Laminar。')}</p>
       </div>
     </div>
@@ -581,7 +586,7 @@ function renderAtlas() {
       </div>
       <div class="inspector" style="--accent:var(--mint)">
         <div class="eyebrow">${esc(tr(era[0], era[1]))} · ${esc(tr(era[2], era[3]))}</div>
-        <p style="margin:0">${esc(era[4])}</p>
+        <p style="margin:0">${esc(tr(era[4], era[5] || era[4]))}</p>
       </div>
     `;
   }
@@ -1035,8 +1040,16 @@ main.addEventListener('compositionend', (e) => {
 
 main.addEventListener('input', (e) => {
   const el = e.target;
-  if (el.dataset.simEta !== undefined) { state.simEta = Number(el.value); render(); }
-  else if (el.dataset.simGroup !== undefined) { state.simGroup = Number(el.value); render(); }
+  if (el.dataset.simEta !== undefined || el.dataset.simGroup !== undefined) {
+    if (el.dataset.simEta !== undefined) state.simEta = Number(el.value);
+    if (el.dataset.simGroup !== undefined) state.simGroup = Number(el.value);
+    const etaLbl = document.getElementById('sim-eta-val');
+    const grpLbl = document.getElementById('sim-group-val');
+    const simBox = document.getElementById('sim-output');
+    if (etaLbl) etaLbl.textContent = String(state.simMode === 'sync' ? 0 : state.simEta);
+    if (grpLbl) grpLbl.textContent = String(state.simGroup);
+    if (simBox) simBox.innerHTML = renderSimOutput();
+  }
   else if (el.id === 'cmp-search' && !state.isComposing) {
     state.compareQuery = el.value;
     const box = document.getElementById('cmp-results');
@@ -1070,11 +1083,19 @@ if (plateModal && plateModalClose) {
 }
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName || '')) {
+  const active = document.activeElement;
+  if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(active?.tagName || '')) {
     const target = document.getElementById('lib-search') || document.getElementById('cmp-search');
     if (target) {
       e.preventDefault();
       target.focus();
+    }
+  } else if (e.key === 'Escape' && (active?.id === 'lib-search' || active?.id === 'cmp-search')) {
+    if (active.value) {
+      active.value = '';
+      active.dispatchEvent(new Event('input', { bubbles: true }));
+    } else {
+      active.blur();
     }
   }
 });

@@ -144,7 +144,7 @@ if (!citationText.includes(`date-released: "${meta.cutoff_date}"`)) {
   fail(`CITATION.cff date-released does not match atlas-meta.json (${meta.cutoff_date})`);
 }
 
-for (const docRel of ['README.md', 'README.zh-CN.md', 'EVIDENCE.md']) {
+for (const docRel of ['README.md', 'README.zh-CN.md', 'EVIDENCE.md', 'index.html', 'survey/Agentic_RL_Gym_Implementation_Guide.md']) {
   const txt = fs.readFileSync(path.join(root, docRel), 'utf8');
   if (!txt.includes(String(sources.length))) {
     fail(`${docRel} does not mention current source count (${sources.length})`);
@@ -153,7 +153,7 @@ for (const docRel of ['README.md', 'README.zh-CN.md', 'EVIDENCE.md']) {
     fail(`${docRel} does not mention current cutoff date (${meta.cutoff_date})`);
   }
 }
-ok(`Verified SSOT consistency across JSON, CSV, CITATION.cff, README*, and EVIDENCE.md (${sources.length} sources, cutoff ${meta.cutoff_date})`);
+ok(`Verified SSOT consistency across JSON, CSV, CITATION.cff, index.html, README*, EVIDENCE.md & Guide (${sources.length} sources, cutoff ${meta.cutoff_date})`);
 
 // 4. Portability check: zero hardcoded machine-local paths
 const localPathRe = /(?:\/Users\/[A-Za-z0-9._-]+\/|\/home\/[A-Za-z0-9._-]+\/|[A-Z]:\\Users\\[A-Za-z0-9._-]+\\)/;
