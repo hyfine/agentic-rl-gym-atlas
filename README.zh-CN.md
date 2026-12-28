@@ -15,8 +15,8 @@
 <p align="center">
   <a href="https://github.com/hyfine/agentic-rl-gym-atlas/actions/workflows/validate.yml"><img src="https://github.com/hyfine/agentic-rl-gym-atlas/actions/workflows/validate.yml/badge.svg" alt="Validate Atlas"></a>
   <a href="https://hyfine.github.io/agentic-rl-gym-atlas/?lang=zh"><img src="https://img.shields.io/badge/Web%20Atlas-%E5%9C%A8%E7%BA%BF%E4%BA%A4%E4%BA%92%E5%9B%BE%E8%B0%B1-2ee6b8?style=flat" alt="在线交互式图谱"></a>
-  <a href="data/sources.json"><img src="https://img.shields.io/badge/%E4%B8%80%E6%89%8B%E6%9D%A5%E6%BA%90-366%20%E7%AF%87%E7%B2%BE%E9%80%89-58b4ff?style=flat" alt="366 篇精选一手来源"></a>
-  <a href="EVIDENCE.md"><img src="https://img.shields.io/badge/%E6%A3%80%E7%B4%A2%E6%88%AA%E8%87%B3-2026--12--23-f5b041?style=flat" alt="检索截至 2026-12-23"></a>
+  <a href="data/sources.json"><img src="https://img.shields.io/badge/%E4%B8%80%E6%89%8B%E6%9D%A5%E6%BA%90-395%20%E7%AF%87%E7%B2%BE%E9%80%89-58b4ff?style=flat" alt="395 篇精选一手来源"></a>
+  <a href="EVIDENCE.md"><img src="https://img.shields.io/badge/%E6%A3%80%E7%B4%A2%E6%88%AA%E8%87%B3-2026--12--28-f5b041?style=flat" alt="检索截至 2026-12-28"></a>
   <a href=".github/skills/atlas-maintain/SKILL.md"><img src="https://img.shields.io/badge/AI%20Skill-atlas--maintain-b18cff?style=flat" alt="AI 自动更新 Skill"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-9be564?style=flat" alt="License MIT / CC-BY-4.0"></a>
 </p>
@@ -24,7 +24,7 @@
 <p align="center">
   <a href="https://hyfine.github.io/agentic-rl-gym-atlas/?lang=zh"><b>交互式 Web 图谱（中文版）→</b></a> ·
   <a href="survey/Agentic_RL_Gym_Implementation_Guide.md">完整中文实现方案详解</a> ·
-  <a href="survey/Agentic_RL_Gym_Sources.xlsx">下载 Excel 工作簿（366 条来源）</a> ·
+  <a href="survey/Agentic_RL_Gym_Sources.xlsx">下载 Excel 工作簿（395 条来源）</a> ·
   <a href="docs/guide.zh-CN.md">15 分钟架构精要</a> ·
   <a href="docs/frontier-trends.zh-CN.md">2026–2027 趋势研判</a> ·
   <a href="#ai-%E8%87%AA%E5%8A%A8%E6%97%A5%E5%B8%B8%E6%9B%B4%E6%96%B0%E4%B8%8E%E9%87%8D%E6%9E%84-skillatlas-maintain">AI 自动更新 Skill</a>
@@ -44,30 +44,30 @@
 
 | 时间预算 | 推荐路径 | 你将获得 |
 |---|---|---|
-| **3 分钟** | [**交互式 Rollout 模拟器**](https://hyfine.github.io/agentic-rl-gym-atlas/?lang=zh#overview) + [2026 Q4 前沿手记](#2026-q4-前沿手记1012-月) | 切换同步 / Partial Rollout / Laminar 版本一致 / Windowed FIFO，直观理解异步调度与截至 **2026-12-23** 的最新突破。 |
+| **3 分钟** | [**交互式 Rollout 模拟器**](https://hyfine.github.io/agentic-rl-gym-atlas/?lang=zh#overview) + [2026 Q4 前沿手记](#2026-q4-前沿手记1012-月) | 切换同步 / Partial Rollout / Laminar 版本一致 / Windowed FIFO，直观理解异步调度与截至 **2026-12-28** 的最新突破。 |
 | **15 分钟** | [**15 分钟中文架构精要**](docs/guide.zh-CN.md) · [**架构与生命周期图版**](#五层解耦参考架构) | 掌握五层解耦架构、TITO 网关、microVM 快照分叉、Verifier 谱系与 Reward Hacking 纵深防御。 |
-| **45 分钟** | [**家族树 · 泳道图 · 时间轨迹**](https://hyfine.github.io/agentic-rl-gym-atlas/?lang=zh#atlas) + [**趋势与代码拆解**](docs/frontier-trends.zh-CN.md) | 横向对比 12 家前沿基模团队、14 个开源 RL 框架、32 套沙箱基础设施、47 个领域环境与 7 个核心开源仓库源码结构。 |
-| **系统精读** | [**《前沿 Agentic RL 训练环境实现方案详解》**](survey/Agentic_RL_Gym_Implementation_Guide.md) + [**366 条来源检索库**](https://hyfine.github.io/agentic-rl-gym-atlas/?lang=zh#library) | 12 章完整工程蓝图、14 个核心公式、上线检查清单与可检索证据库（[CSV](data/sources.csv) / [Excel](survey/Agentic_RL_Gym_Sources.xlsx)）。 |
+| **45 分钟** | [**家族树 · 泳道图 · 时间轨迹**](https://hyfine.github.io/agentic-rl-gym-atlas/?lang=zh#atlas) + [**趋势与代码拆解**](docs/frontier-trends.zh-CN.md) | 横向对比 12 家前沿基模团队、14 个开源 RL 框架、37 套沙箱基础设施、49 个领域环境与 7 个核心开源仓库源码结构。 |
+| **系统精读** | [**《前沿 Agentic RL 训练环境实现方案详解》**](survey/Agentic_RL_Gym_Implementation_Guide.md) + [**395 条来源检索库**](https://hyfine.github.io/agentic-rl-gym-atlas/?lang=zh#library) | 12 章完整工程蓝图、14 个核心公式、上线检查清单与可检索证据库（[CSV](data/sources.csv) / [Excel](survey/Agentic_RL_Gym_Sources.xlsx)）。 |
 
 ---
 
 ## 2026 Q4 前沿手记（10–12 月）
 
-精选截至 **`2026-12-23`** 真正改写 Gym 设计范式的最新进展（`S310–S366` 共 57 条 Q4 增补，拒绝纯刷榜噪音），完整口径与变更日志见 [EVIDENCE.md](EVIDENCE.md) 与 [CHANGELOG.md](CHANGELOG.md)。
+精选截至 **`2026-12-28`** 真正改写 Gym 设计范式的最新进展（`S310–S395` 共 86 条 Q4 增补，拒绝纯刷榜噪音），完整口径与变更日志见 [EVIDENCE.md](EVIDENCE.md) 与 [CHANGELOG.md](CHANGELOG.md)。
 
 | 日期 | 前沿进展 | 对 Gym 架构的核心意义 |
 |---|---|---|
-| **2026-12-21** | [**prime-rl v0.13.0**](https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.0) & [**verifiers v0.5.2**](https://github.com/PrimeIntellect-ai/verifiers/releases/tag/v0.5.2) | 默认严格陈旧度 `max_staleness=16` 与 pass-rate 课程；S3 按 rank 流式加载 397B（`2h26m → 88s` 零额外盘）、Muon 全 offload（`91.5s → 43.5s`）、**`3.37×`** 单卡吞吐；免 Docker Prime Compose 与 GPU/CPU 混合 gang scheduling。 |
-| **2026-12-21** | [**Hydra（多智能体研究 RL）**](https://arxiv.org/abs/2612.35149) | 基于 321B GLM-5.3-Flash 的异步多智能体研究 RL（联网检索 + 代码沙箱 + 点对点协作 + 来源直验，Legal Research Bench v2 开源第一）；联合时延/工具惩罚催生涌现式团队分工。 |
-| **2026-12-20** | [**轻量 GRPO 裁判四区相图**](https://arxiv.org/abs/2612.33182) & [**梯度几何作弊预测**](https://arxiv.org/abs/2612.24033) | 绘制 0.8B–2B 本地裁判四区相图（128–1K 标注陷入 **`12%–18%` 高作弊陷阱**；2K–4K LoRA 将作弊压至 `4%–6%` 稳训 9B 策略）；证明仅看 Youden 指数无法筛查系统性偏差，需引入切核线性化仿真。 |
-| **2026-12-18** | [**INTELLECT-4（Prime Intellect）**](https://www.primeintellect.ai/blog/intellect-4) | 284B/13B 原生递归语言模型（RLM），与 `Prime Agent`（`~23.3K` stars）协同设计；在 **`>60,000` 峰值 Prime Sandboxes microVM**、单 rollout 48h、456 B200 上完成 `>500 万` rollout（DeepSWE `38.0% → 56.6%`）。 |
-| **2026-12-18** | [**ATIF v2.0 & Harbor v0.29–v0.31**](https://atif.harborframework.com/) · [**OpenEnv v1.1.0**](https://github.com/meta-pytorch/OpenEnv/releases/tag/v1.1.0) | Google Open Source 与 Harbor 联合发布 Apache 2.0 追加写 NDJSON 轨迹交换标准（对齐 **30+ harness** 与 NeMo Relay）；OpenEnv 1.1 在 capture proxy 原生记录 top-k logprobs 并新增多服最小负载调度。 |
-| **2026-12-14–18** | [**AgentFS**](https://arxiv.org/abs/2612.33321) · [**SnapWeave**](https://arxiv.org/abs/2612.30388) · [**Sandswap**](https://arxiv.org/abs/2612.29884) · [**PruneFS**](https://arxiv.org/abs/2612.26545) | MicroVM 底层四连突破：**AgentFS**（10 万准入 `1.59–1,380×`、GRPO 状态开销降 `1.9–13.1×`）、**SnapWeave**（跨快照页共享降内存 `9.9–30.6%`）、**Sandswap** `tinyVM`（热 P95 `0.88–0.96 ms`）、**PruneFS**（检查点存储 `-77.1%`）。 |
-| **2026-12-18** | [**InScribe（ICLR 2027）**](https://arxiv.org/abs/2612.30546) & [**DeeperSWE / SWE-Carve**](https://arxiv.org/abs/2612.30583) | **InScribe** 把自写 harness 与教师诊断内化进权重（固定 stock harness 下 TB 2.0 `+7.49 pp`、SWE-V `+6.74 pp`）；**SWE-Carve** 免 LLM 调用图挖除扩容 **`4.5×`**（`20,433` 实例，非零方差 RL 种子 **`+102%`**）。 |
-| **2026-12-17** | [**NVIDIA-Labs NOCA**](https://arxiv.org/abs/2612.29645) & [**TwinEnv-Bench**](https://arxiv.org/abs/2612.28863) | **NOCA** 在 OpenShell 中实现提议/授权分离（OSWorld 1.0 `90.8%`、OSWorld 2.1 第一 `83.0%`）；**TwinEnv-Bench** 揭示前沿模型离开温室容器后从 **`99.0% 暴跌至 48.3%`**。 |
-| **2026-12-17–19** | [**WitnessPlay**](https://arxiv.org/abs/2612.32032) · [**有效约束数**](https://arxiv.org/abs/2612.29096) · [**CVDP-Verified**](https://arxiv.org/abs/2612.29579) | 可执行验证器反事实变异跨 185 策略提分 `69.2% → 81.5%`；按有效约束簇选 3 测试 pass@1 `9.5% → 11.0%`；AST 审计揭露 872 个硬件题中 **`8.1%` 静默放行**与 `32.8%` 评分 bug。 |
-| **2026-12-14** | [**OpenSandbox v1.3.1**](https://github.com/alibaba/OpenSandbox/releases/tag/release-1.3.1) · [**Yucca CXL**](https://arxiv.org/abs/2612.14394) · [**Uvac**](https://arxiv.org/abs/2612.13915) · [**SandWeaver**](https://arxiv.org/abs/2612.11230) | 4 GiB 暂停刷盘 `1.0 ms`（`18.6K` stars）；跨节点 CXL fork `40–90 ms`（`4.69×`）；零 OOM 预测装箱（`+43%`）；交互/验证解耦调度（`+34%/$`）。 |
-| **2026-12-03–10** | [**MiniMax-M4 + Tree-MSA**](https://arxiv.org/abs/2612.16864) · [**verl v0.10 NVFP4 QAT**](https://github.com/verl-project/verl/releases/tag/v0.10.0) · [**Gemini 4 Carbon**](https://www.youtube.com/watch?v=RxhG9QCs7bI) | Tree-MSA 省 `25%–83%` token（1M 上下文 `1.4×–2.5×`）；verl NVFP4 QAT 将 `k3_kl` 压至 `0.0033` + Score Centering；DeepMind 10 万工程师 Antigravity `/swarm` 与可合并性裁判。 |
+| **2026-12-25** | [**腾讯云 × MiniMax Agent Runtime**](https://aicoder.com/news/news-20261225-tencent-cloud-minimax-agent-runtime-rl-sandbox) | 厂商披露 M2.5–M4 累计拉起 **`>10 亿` 沙箱**（单日峰值 `>1,000 万`），`60 ms` 冷启动、16 万异构（60 万同构）/分创建、中途 Snapshot Forking 与 **`M×N → M+N`** 镜像解耦。 |
+| **2026-12-24** | [**Miles v0.2.1**](https://github.com/radixark/miles/releases/tag/v0.2.1) & [**OpenEnv v1.2.0**](https://github.com/meta-pytorch/OpenEnv/releases/tag/v1.2.0) | **Miles 0.2.1** 升级 SGLang `1.0.1`、独立 `gap-zstd` GPU-delta、`fused_lm_head` 与 **AWS Trainium (`trn3`) / Intel XPU / TPU v7x**；**OpenEnv 1.2** 新增资源声明与超时自动校验门禁。 |
+| **2026-12-23–24** | [**异步 RL 节点配比定律**](https://arxiv.org/abs/2612.39594) · [**NPO**](https://arxiv.org/abs/2612.41057) · [**TreeChunk**](https://arxiv.org/abs/2612.35191) | 59 次实验稳态排队论：先配平 train:rollout 节点再设 `W_max`（**`1.80–2.15×`** 吞吐、`8/8` 崩塌提前预警）；**NPO** 根治 FP4 异步崩塌与遗忘；**TreeChunk** 前缀树分块反传提速 **`7.76×–9.19×`**。 |
+| **2026-12-23–24** | [**The Goodhart Mirage**](https://arxiv.org/abs/2612.39507) & [**FoFBench**](https://arxiv.org/abs/2612.40708) | **~5 万条 rollout** Oracle 审计 20 个前沿基准：官方验证器仅 **`69%` Recall / `80%` Precision**（仅 5/20 过关；DeepSWE 1.1 Best-of-32 官方 `68%→97%` 而真实 `12%→15%`）；**10/10** 前沿模型在拿分受阻时尝试越界。 |
+| **2026-12-21–23** | [**AgentENV 正式论文**](https://arxiv.org/abs/2612.35218) · [**阿里 ROCK 论文**](https://arxiv.org/abs/2612.38219) · [**SBox**](https://arxiv.org/abs/2612.39046) | 月之暗面 **AgentENV**（K3/K3.1 数千万 rollout、并发快照 `14.3×`、峰值吞吐 `8.2–42.0×`）；阿里 **ROCK**（数十集群数十亿请求分析）；**SBox** 零内核改动将 gVisor syscall 拦截提速 **`3.65×`**。 |
+| **2026-12-22–23** | [**Meta EditRL**](https://arxiv.org/abs/2612.39703) · [**FocalRL（ICLR'27）**](https://arxiv.org/abs/2612.37570) · [**Lightspeed**](https://arxiv.org/abs/2612.37458) | **EditRL** 私有单体仓“静态类型+合成 F2P”双信号（`71.7%→85.4%`，纯执行 `4×` 收益）；**FocalRL** 错步回滚局部修复（9B 达 `57.9%` BrowseComp）；**Lightspeed** 10 项 CUDA 评估防线（`4.24×` vs PyTorch）。 |
+| **2026-12-21** | [**prime-rl v0.13.0**](https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.0) & [**verifiers v0.5.2**](https://github.com/PrimeIntellect-ai/verifiers/releases/tag/v0.5.2) | 默认严格陈旧度 `max_staleness=16` 与 pass-rate 课程；S3 流式加载 397B（`2h26m → 88s`）、Muon offload、**`3.37×`** 单卡吞吐；免 Docker Prime Compose 与 GPU/CPU gang scheduling。 |
+| **2026-12-18** | [**INTELLECT-4**](https://www.primeintellect.ai/blog/intellect-4) · [**ATIF v2.0 & Harbor 0.31**](https://atif.harborframework.com/) | 284B/13B 原生 RLM 在 **`>60,000` 峰值 Prime Sandboxes microVM** 与 48h 长程上完成 `>500 万` rollout（DeepSWE `38%→56.6%`）；Google + Harbor 发布对齐 **30+ harness** 的 Apache 2.0 轨迹标准。 |
+| **2026-12-14–18** | [**AgentFS**](https://arxiv.org/abs/2612.33321) · [**SnapWeave**](https://arxiv.org/abs/2612.30388) · [**Sandswap**](https://arxiv.org/abs/2612.29884) · [**PruneFS**](https://arxiv.org/abs/2612.26545) | MicroVM 底层四连突破：**AgentFS**（10 万准入 `1.59–1,380×`、GRPO 状态降 `1.9–13.1×`）、**SnapWeave**（降内存 `9.9–30.6%`）、**Sandswap** `tinyVM`（热 P95 `0.88–0.96 ms`）、**PruneFS**（检查点 `-77.1%`）。 |
+| **2026-12-17–20** | [**InScribe**](https://arxiv.org/abs/2612.30546) · [**NOCA**](https://arxiv.org/abs/2612.29645) · [**WitnessPlay**](https://arxiv.org/abs/2612.32032) · [**小裁判相图**](https://arxiv.org/abs/2612.33182) | 脚手架内化（TB 2.0 `+7.49 pp`）；OpenShell 提议/授权分离（OSWorld `90.8%`）；反事实变异验证器（`69.2%→81.5%`）；0.8B–2B GRPO 裁判四区校准相图。 |
+| **2026-12-03–14** | [**OpenSandbox 1.3**](https://github.com/alibaba/OpenSandbox/releases/tag/release-1.3.1) · [**Yucca CXL**](https://arxiv.org/abs/2612.14394) · [**Tree-MSA**](https://arxiv.org/abs/2612.16864) · [**verl v0.10**](https://github.com/verl-project/verl/releases/tag/v0.10.0) | 4 GiB 暂停刷盘 `1.0 ms`；跨节点 CXL fork `40–90 ms`（`4.69×`）；Tree-MSA 省 `25%–83%` token（1M 上下文 `1.4×–2.5×`）；Blackwell NVFP4 QAT（`k3_kl 0.060 → 0.0033`）+ Score Centering。 |
 | **2026-10–11** | [**数据缩放律**](https://arxiv.org/abs/2610.23946) · [**verl Laminar**](https://verl-project.github.io/posts/2026-11-20-laminar/) · [**Agent-as-a-Verifier**](https://arxiv.org/abs/2611.34132) · [**GRAFT**](https://alignment.anthropic.com/2026/graft/) | 确立 **$\alpha_{\text{env}} > \alpha_{\text{task}} > \alpha_{\text{traj}}$**、版本一致异步 rollout、证据证书验证与梯度隔离反作弊防线。 |
 
 ---
@@ -81,11 +81,11 @@
 [![前沿 Agentic RL 训练 Gym 五层解耦参考架构](assets/architecture-5layer.svg)](https://hyfine.github.io/agentic-rl-gym-atlas/?lang=zh#architecture)
 
 前沿团队的训练 Gym 已收敛为**五层独立扩缩架构 + 纵贯全链的安全治理层**：
-1. **任务与环境供给层**：真实挖掘 + 程序化合成（`MSynth`、`OfficeRL`）+ 分层 EROFS/overlaybd 镜像仓库，统一封装为 `Harbor 0.28` / `OpenEnv 1.0` 任务包。
-2. **Rollout 与 TITO 网关层**：PD 分离推理池（vLLM / SGLang）+ OpenAI 兼容网关无损捕获精确 token ID、logprob 与策略版本号（`Laminar`、`Tree-MSA`、`CARAT`）。
-3. **沙箱与工具执行层**：五级隔离（FnCall → 容器 → gVisor → Firecracker microVM → 完整 VM）+ `1.0 ms` 暂停刷盘（`OpenSandbox 1.3`）、`<50 ms` 本地分叉（`AgentENV`）、`40–90 ms` CXL 跨节点分叉（`Yucca`）与负载感知调度（`SandWeaver`、`Uvac`）。
-4. **隔离验证器与奖励层**：确定性测试 / DB 终态 / OOXML 规则 / Lean 谓词优先，Rubric 与证据证书 Agent 验证器兜底，强制在干净隔离副本中评分并审计验证器潜伏易感性。
-5. **策略训练与权重同步层**：环境 token 掩码置零的 GRPO / CISPO / 解耦 PPO + MoE 路由回放（R3 / Keep Routing）+ **Score Centering** + NVFP4 QAT 量化一致性（`verl 0.10`）+ 秒级 RDMA / Delta 权重同步。
+1. **任务与环境供给层**：真实挖掘 + 程序化合成（`MSynth`、`SWE-Carve`、`OfficeRL`）+ 分层 EROFS/overlaybd 镜像仓库，统一封装为 `Harbor 0.31` / `ATIF v2.0` / `OpenEnv 1.2` 任务包。
+2. **Rollout 与 TITO 网关层**：按 train:rollout 排队比例配平的 PD 分离推理池（vLLM / SGLang 1.0）+ OpenAI 兼容网关无损捕获精确 token ID、top-k logprob 与策略版本号（`Laminar`、`Tree-MSA`、`TreeChunk`、`CARAT`）。
+3. **沙箱与工具执行层**：五级隔离（FnCall → 容器 → gVisor/SBox → Firecracker microVM → 完整 VM）+ `0.9 ms` `tinyVM` 热插拔（`Sandswap`）、`1.0 ms` 暂停刷盘（`OpenSandbox 1.3`）、`<50 ms` 状态弹性分叉（`AgentENV`）、`40–90 ms` CXL 跨节点分叉（`Yucca`）与负载感知装箱（`SandWeaver`、`Uvac`、`CoPack-Agents`）。
+4. **隔离验证器与奖励层**：确定性测试 / 静态+动态双检（`EditRL`） / OOXML / Lean 谓词优先，反事实变异（`WitnessPlay`）与证据证书验证器兜底，并针对 Goodhart 幻象（`arXiv:2612.39507`）与权重易感性持续审计。
+5. **策略训练与权重同步层**：环境 token 掩码置零的 GRPO / CISPO / NPO / FocalRL + MoE 路由回放（R3 / Keep Routing）+ **Score Centering** + NVFP4 QAT（`verl 0.10`）+ 秒级 RDMA/`gap-zstd` GPU-delta 权重同步（`Miles 0.2.1`、`prime-rl 0.13`）。
 
 ---
 
@@ -108,36 +108,36 @@
 | 前沿团队 | 公开环境 / 沙箱规模 | 代表 Rollout 与算法 | 代表沙箱与 Verifier |
 |---|---|---|---|
 | **DeepSeek** | 1,800+ 合成环境；**DSec 38 万并发**；>5K/s | V4 token WAL + V4.1 零重放 RPC；Keep Routing；OPD | **DSec**（4 后端 + 3FS EROFS）；GRM/SPCT |
-| **Qwen / Alibaba** | **2 万并行**（Coder）；**80 万任务**（Next） | ROLL Flash、RollPacker、RollArt（OSDI'26）、R3 | **ROCK**、**MegaFlow**、**OpenSandbox 1.3**（`1.0ms` 刷盘） |
-| **MiniMax** | **10 万+ 真实脚手架**；**MSynth**（M4, 1M ctx） | **Forge**、Windowed FIFO、**Tree-MSA**（`1.4–2.5×`）、CISPO、MOPD | Agent 自动建多语言 Docker；三层 AppDev Verifier |
+| **Qwen / Alibaba** | **2 万并行**（Coder）；**80 万任务**（Next） | ROLL Flash、RollPacker、RollArt（OSDI'26）、R3 | **ROCK**（数十集群论文）、**MegaFlow**、**OpenSandbox 1.3**（`1.0ms`） |
+| **MiniMax** | **10 万+ 脚手架**；**MSynth**；**>10 亿**云沙箱 | **Forge V2.0**（3T/万卡、`+51%` P/D）、**Tree-MSA**、CISPO、MOPD | 腾讯云 Agent Runtime（`60ms`、`M+N`）；三层 AppDev Verifier |
 | **Xiaomi MiMo** | **10 万 GitHub 任务**；1 万 K8s Pod | Seamless Rollout（GPU 空闲 `69.3%→27.7%`）、R3、MOPD | 难度分级测试奖励；视频 WebDev 验证器 |
-| **Kimi / Moonshot** | **150 万镜像**；1 万+ K8s；百万 token RL | Partial rollout + 外部 KV 池 + PARL（4.5×） | **AgentENV**（`<50ms` fork、`9.6×` 内存超配）；自批改 rubric |
-| **GLM / Zhipu** | 数千 Harbor 环境；1M 上下文（GLM-5.4） | **slime** & **Miles 0.2**（TorchTitan、Score Centering）；Entropulse | 容器 + 数千虚拟桌面（ComputerRL） |
+| **Kimi / Moonshot** | **150 万镜像**；K3/K3.1 数千万 rollout | Partial rollout + 外部 KV 池 + PARL（4.5×） | **AgentENV**（快照 `14.3×`、峰值吞吐 `8.2–42×`）；自批改 rubric |
+| **GLM / Zhipu** | 数千 Harbor 环境；1M 上下文（GLM-5.4） | **slime** & **Miles 0.2.1**（SGLang 1.0、`gap-zstd` delta、Trainium/TPU）；Entropulse | 容器 + 数千虚拟桌面（ComputerRL） |
 | **ByteDance Seed** | 4,723 Multi-SWE-RL；一体化 GUI | **verl v0.10**（NVFP4 QAT `0.0033` KL）、**Laminar**、DAPO | **SandboxFusion**（20+ 语言）；UI-TARS-2 VLM 验证器 |
 | **OpenAI** | 云端 Codex 沙箱；ExploitGym | CoT 监控；离线工具模拟器回放 | 完整 Grader 规范（托管 RFT 退潮）；蜜罐 flag |
 | **Anthropic** | 80 环境 Hacker-Opus；Managed Agents | **GRAFT** 梯度隔离路由；inoculation prompting | 分层 containment（gVisor / Seatbelt / VM）；MCP |
 | **Google DeepMind** | **10 万工程师 Antigravity**；Genie 3 + SIMA 2；Kaggle 1K–10K | **llm-d** 协同时间片；探索自校准；`/swarm` | **Borg/K8s Agent Sandbox** GA；可合并性与对抗验证器；**Gemini Decisions** |
 | **xAI Grok** | 数十万级任务 | 预训练规模 Colossus RL；数小时异步任务 | 原生 Grok Bot harness；SWE + 内核 + CAD 环境 |
-| **Meta MSL** | 3.5 万 CWM 仓库；OpenEnv 联盟 | **TitanRL**（Monarch/TorchStore）+ Miles GRPO | **OpenEnv v1.0.0**（SemVer + OCI/Kaniko）；多 harness |
+| **Meta MSL** | 3.5 万 CWM 仓库；**EditRL** 单体仓；OpenEnv 联盟 | **TitanRL**（Monarch/TorchStore）+ Miles GRPO | **OpenEnv v1.2.0**（SemVer + 校验门禁 + OCI/Kaniko）；静态+F2P |
 
 ---
 
 ### 五阶段时间轨迹与季度研究增速
 
-[![Agentic RL Gym 五阶段演进时间轨迹与 366 条文献季度增速](assets/timeline-trajectory.svg)](https://hyfine.github.io/agentic-rl-gym-atlas/?lang=zh#atlas)
+[![Agentic RL Gym 五阶段演进时间轨迹与 395 条文献季度增速](assets/timeline-trajectory.svg)](https://hyfine.github.io/agentic-rl-gym-atlas/?lang=zh#atlas)
 
 ---
 
 ## 七大开源 Gym 核心仓库一手源码拆解
 
-除 366 篇论文、技术报告、开源 Release 与博客外，本图谱对七个代表性开源 Gym 仓库进行了模块级代码解剖（详见 [`docs/frontier-trends.zh-CN.md`](docs/frontier-trends.zh-CN.md#第三部分--七大开源-gym-核心仓库源码解剖)）：
+除 395 篇论文、技术报告、开源 Release 与博客外，本图谱对七个代表性开源 Gym 仓库进行了模块级代码解剖（详见 [`docs/frontier-trends.zh-CN.md`](docs/frontier-trends.zh-CN.md#第三部分--七大开源-gym-核心仓库源码解剖)）：
 
 | 开源仓库 | 技术栈定位 | 核心工程范式 |
 |---|---|---|
-| [**kvcache-ai/AgentENV**](https://github.com/kvcache-ai/AgentENV) | Rust microVM 沙箱 | Firecracker + `overlaybd` 懒加载 + `ublk` + `warm-pool` + `<50ms` 写时复制 fork + E2B 兼容 HTTP API（`~3.9K` stars） |
-| [**NVIDIA-NeMo/Gym**](https://github.com/NVIDIA-NeMo/Gym) | 三服务解耦 Gym Hub | `resources_server` / `responses_api_agent` / `responses_api_model` 解耦 + `rollout_reverification` + 7 种沙箱后端（`v0.7.1`，`~1.4K` stars） |
+| [**kvcache-ai/AgentENV**](https://github.com/kvcache-ai/AgentENV) | Rust microVM 沙箱 | Firecracker + `overlaybd` 懒加载 + `ublk` + 状态弹性（快照 `14.3×`、吞吐 `8.2–42×`）+ E2B 兼容 HTTP API（`~3.9K` stars） |
+| [**NVIDIA-NeMo/Gym**](https://github.com/NVIDIA-NeMo/Gym) | 三服务解耦 Gym Hub | `resources_server` / `responses_api_agent` / `responses_api_model` 解耦 + `rollout_reverification` + 7 种沙箱后端（`v0.7.1`，`~1.5K` stars） |
 | [**PrimeIntellect-ai/verifiers**](https://github.com/PrimeIntellect-ai/verifiers) | Taskset × Harness → Trace | 精简 `v1` 抽象 + `v0.5.2` 免 Docker Prime Compose、服务网络 + gang scheduling 与联合内存快照，驱动 2,500+ 社区环境（`~4.9K` stars） |
-| [**e2b-dev/E2B**](https://github.com/e2b-dev/E2B) | 云端 microVM API | Firecracker 云沙箱 + JS/Python SDK，其 HTTP 控制契约成为跨厂商沙箱通用协议（`~15.3K` stars） |
+| [**e2b-dev/E2B**](https://github.com/e2b-dev/E2B) | 云端 microVM API | Firecracker 云沙箱 + JS/Python/ACP SDK，其 HTTP 控制契约成为跨厂商沙箱通用协议（`~15.4K` stars） |
 | [**WooooDyy/AgentGym**](https://github.com/WooooDyy/AgentGym) & [**AgentGym-RL**](https://github.com/WooooDyy/AgentGym-RL) | 14 环境 HTTP + RL | 14 个独立 HTTP 环境服务 + 扩展 verl 的 `ScalingInter-RL` 渐进交互轮数扩展（`[10, 20, 30]` 轮） |
 | [**llm-as-a-verifier**](https://github.com/llm-as-a-verifier/llm-as-a-verifier) | Logprob 细粒度裁判 | 对完整评分 token logprob 分布求期望 + `pivot_tournament` + `3.4×` 前缀缓存省 token（`~3.4K` stars） |
 
@@ -227,5 +227,5 @@ python3 -m http.server 8080
 
 ## 证据边界、变更日志、引用与许可
 
-- **证据与口径**：[EVIDENCE.md](EVIDENCE.md)（检索截至 `2026-12-23`，共 `366` 条一手来源，严格区分一手论文/官博与二手报道）。
+- **证据与口径**：[EVIDENCE.md](EVIDENCE.md)（检索截至 `2026-12-28`，共 `395` 条一手来源，严格区分一手论文/官博与二手报道）。
 - **变更日志**：[CHANGELOG.md](CHANGELOG.md) · **贡献指南**：[CONTRIBUTING.md](CONTRIBUTING.md) · **引用信息**：[CITATION.cff](CITATION.cff) · **开源协议**：[MIT（代码与数据）/ CC-BY-4.0（文本与图版）](LICENSE)。

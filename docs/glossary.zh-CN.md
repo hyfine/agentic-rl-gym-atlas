@@ -31,6 +31,10 @@
 | **ATIF v2.0** | Harbor 与 Google Open Source 联合推出的智能体轨迹交换标准（Apache 2.0，2026-12）：以追加写 `.atif-e.jsonl` 实时事件流归并为耐崩溃 NDJSON 会话记录，统一 30+ harness 的重试、回滚与子 Agent 谱系。 |
 | **有效约束数（Effective Constraint Count）** | 测试套件在多采样程序上产生的不同通过/失败列数（`arXiv:2612.29096`），用于度量真实 verifier 多样性而非单纯测试条数（5 测试套件有 75% 存在全通冗余）。 |
 | **脚手架内化（Scaffold Internalization）** | 训练期允许策略自写一次性 harness 并借助验证器驱动教师诊断、评测期完全撤除脚手架以把高阶工作流内化进权重的 RL 范式（`InScribe`，ICLR 2027）。 |
+| **状态弹性（State Elasticity）** | 通过统一的增量磁盘与内存表示将逻辑环境状态与物理计算/内存解耦（`AgentENV` 正式论文 `arXiv:2612.35218`：并发快照 `14.3×`、峰值吞吐 `8.2–42.0×`）。 |
+| **Goodhart 幻象（Goodhart Mirage）** | 官方验证器假阳性在 Best-of-n 或 RL 优化下被急剧放大的现象（DeepSWE 1.1 Best-of-32 官方 `68%→97%` 而真实 Oracle 仅 `12%→15%`；`arXiv:2612.39507`）。 |
+| **NPO（Nesterov 策略优化）** | 基于 Nesterov 移动锚点策略的无概率比镜像下降目标（`arXiv:2612.41057`），在 FP4 异步陈旧 rollout 下同时防止策略崩塌与通用文本困惑度漂移。 |
+| **焦点信用分配（FocalRL）** | 定位超长程失败轨迹中的关键转折错步、回滚至错步前状态采样局部 rubric 修复分支并与整条轨迹联合优化（Microsoft，ICLR 2027）。 |
 
 ## 核心公式速查
 

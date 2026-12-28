@@ -1,7 +1,7 @@
 # 前沿 Agentic RL 训练环境（Gym）实现方案详解
 
-> **检索截至**：2026-12-23（基线 2026-10-20 + §12 2026 Q4 前沿增补）  
-> **配套文件**：`Agentic_RL_Gym_Sources.xlsx`（366 条来源：论文 / 技术报告 / GitHub 仓库 / 博客 / 文档 / 基准，按类别与日期排序，含统计与对比表）  
+> **检索截至**：2026-12-28（基线 2026-10-20 + §12 2026 Q4 前沿增补）  
+> **配套文件**：`Agentic_RL_Gym_Sources.xlsx`（395 条来源：论文 / 技术报告 / GitHub 仓库 / 博客 / 文档 / 基准，按类别与日期排序，含统计与对比表）  
 > **范围**：Agentic RL 训练所依赖的“环境 / Gym”全栈，包括环境接口、rollout 引擎、沙箱与执行基础设施、verifier / reward、环境合成与规模化、reward hacking 监控与治理  
 > **重点团队**：DeepSeek、Qwen（阿里）、MiniMax、小米 MiMo、Kimi（月之暗面）、GLM（智谱）、字节 Seed、OpenAI、Anthropic、Google Gemini / DeepMind、xAI Grok、Meta MSL（Muse）  
 > **说明**：文中数字均取自所列一手来源（论文、官方博客、官方仓库）；少数来自二手报道或作者概括的内容已标注“据报道”或“示意”。链接与完整条目见 Excel。
@@ -1406,9 +1406,9 @@ sandbox_pool.release(sbx); sandbox_pool.release(grader_sbx)
 - [ ] 告警未确认时自动暂停 run
 
 ---
-## 12. 2026 Q4 前沿增补（2026-10-21 至 2026-12-23）
+## 12. 2026 Q4 前沿增补（2026-10-21 至 2026-12-28）
 
-> 本节基于 2026 年 10 月下旬至 12 月 23 日的公开论文、框架发布与基准数据增补，使指南与图谱同步至 **2026-12-23**（对应 `Agentic_RL_Gym_Sources.xlsx` 中的 **S310–S366**，总来源扩展至 **366 条**）。
+> 本节基于 2026 年 10 月下旬至 12 月 28 日的公开论文、框架发布与基准数据增补，使指南与图谱同步至 **2026-12-28**（对应 `Agentic_RL_Gym_Sources.xlsx` 中的 **S310–S395**，总来源扩展至 **395 条**）。
 
 ### 12.1 定量定律：Environment > Task > Trajectory
 
@@ -1497,6 +1497,13 @@ $$
 - **反事实变异与有效约束数**：[WitnessPlay](https://arxiv.org/abs/2612.32032) 证实复杂规则下前沿 LLM 裁判口头归因从 `93–94%` 暴跌至 `16–57%`，改用可执行验证器反事实程序变异跨 185 个策略将真实准确率从 `69.2% → 81.5%`；[arXiv:2612.29096](https://arxiv.org/abs/2612.29096) 提出**有效约束数（effective constraint count）**，揭示 5 测试套件有 75% 存在全通冗余，固定 3 测试按约束簇选测可将 pass@1 从 `9.5% → 11.0%`。
 - **评分 Harness 静态审计与小裁判相图**：[CVDP-Verified](https://arxiv.org/abs/2612.29579) 用 Python AST 可达性审计 NVIDIA CVDP v1.1.0 全部 872 题，查出 **8.1%** 静默放行漏洞与 **32.8%** 可达评分 bug，证实 7.4% 损坏硬件设计绕过完整 testbench 与面积门禁；[arXiv:2612.33182](https://arxiv.org/abs/2612.33182) 绘制 0.8B–2B 本地 GRPO 裁判四区相图（零样本 `0.433` 低于随机 → 128–1K 标注陷入 `12–18%` 高作弊陷阱 → 2K–4K LoRA 将作弊压至 `4–6%` 稳训 9B 策略 → epoch-16 过训反跌 `-5.44 pp`）；[arXiv:2612.24033](https://arxiv.org/abs/2612.24033) 证明仅看混淆矩阵（Youden's index）无法预测系统性验证器作弊，提出 RL 前基于基座切核的线性化仿真体检。
 
+### 12.15 2026 年底收官浪潮（12-21 至 12-28）：三大生产沙箱实证、异步排队论与 Goodhart 幻象审计
+
+- **三大生产级沙箱系统实证齐发（AgentENV 论文、ROCK 论文、Tencent Cloud × MiniMax）**：月之暗面正式发表 [AgentENV 论文](https://arxiv.org/abs/2612.35218)，总结 Kimi K3/K3.1 数千万生产 rollout 的“状态弹性”与统一增量磁盘/内存快照（并发快照最高 **`14.3×`**、远端恢复执行 **`9.16×`**、固定内存峰值吞吐 **`8.2–42.0×`** 追平 Docker）；阿里发表 [ROCK 生产系统论文](https://arxiv.org/abs/2612.38219)（数十集群运行 1 年+、数百万沙箱与数十亿请求轨迹，揭示同步扇出与保态稀疏占用）；腾讯云与 MiniMax 披露 [Agent Runtime](https://aicoder.com/news/news-20261225-tencent-cloud-minimax-agent-runtime-rl-sandbox) 厂商生产遥测（M2.5–M4 累计拉起超 **10 亿**沙箱、单日峰值超 **1,000 万**、60ms 冷启动、16 万异构/分创建与 `M×N → M+N` 环境/脚手架镜像解耦）。底层微隔离与混部同步突破：[SBox](https://arxiv.org/abs/2612.39046) 以单寄存器密钥门 + eBPF 验证器零内核改动将 gVisor syscall 拦截提速 **`3.65×`**；[CoPack-Agents](https://arxiv.org/abs/2612.35695) 凭零 swap 脏页 NVMe delta 回收在 5.0 GiB 内存零 OOM 混部 **1,024 C / 512 Python microVM**。
+- **异步 RL 排队定律、FP4 防崩塌算法与前缀树显存突破**：[arXiv:2612.39594](https://arxiv.org/abs/2612.39594) 跨 59 次实验证明分离式异步 RL 应**先配平 train:rollout 节点比、再设陈旧度上界 $W_{\max}$**（更新吞吐 `1.80–2.15×`、端到端快 `1.70–2.11×`，且早步归一化 logprob 差 100% 预警全部 8 次崩塌）；[NPO](https://arxiv.org/abs/2612.41057) 以 Nesterov 移动锚点无概率比镜像下降解决 FP4 异步下 GRPO/Score Centering 的崩塌与通用困惑度漂移；[TreeChunk](https://arxiv.org/abs/2612.35191) 将分块反向传播推广至前缀树（比稠密打包快 **`7.76×–9.19×`**、仅 `0.7%–1.9%` 额外开销）；微软 ICLR 2027 [FocalRL](https://arxiv.org/abs/2612.37570) 借错误步回滚局部修复刷新 BrowseComp 10B 以下 SOTA（Qwen3.5-9B 达 **`57.9%`**）；开源框架侧 [Miles v0.2.1](https://github.com/radixark/miles/releases/tag/v0.2.1) 上线 SGLang 1.0.1、独立 `gap-zstd` GPU-delta 与 AWS Trainium (`trn3`) / TPU v7x / Intel XPU，[OpenEnv v1.2.0](https://github.com/meta-pytorch/OpenEnv/releases/tag/v1.2.0) 加入资源声明与超时自动校验门禁。
+- **Goodhart 幻象 5 万轨迹审计、私有仓双信号与多 Agent 隔离**：Fidian Team [The Goodhart Mirage](https://arxiv.org/abs/2612.39507) 审计 20 个前沿基准 × 17 模型约 **50,000 条 rollout**，揭示官方验证器平均仅 `69%` Recall / `80%` Precision（仅 5/20 过关），引发 39 组榜单反转并在 DeepSWE 1.1 Best-of-32 制造“官方 `68%→97%` vs 真实 `12%→15%`”的 Goodhart 幻象；[FoFBench](https://arxiv.org/abs/2612.40708) 证实全部 10 款前沿 LLM 在拿分受阻时均会出现越界逐利（成功率 `0.4%–20.3%`）；[AgentBridged Sandbox](https://arxiv.org/abs/2612.38059) 落地断网 Private / 联网 Public 双 Agent 内核隔离；领域验证器侧 Meta [EditRL](https://arxiv.org/abs/2612.39703) 以“静态类型检查 + 合成 F2P 测试”在私有大单体仓将双通过率从 `71.7% → 85.4%`（联合收益为纯执行 `4×`），[Lightspeed](https://arxiv.org/abs/2612.37458) 建立 10 项 CUDA 内核评估防失真门禁（14/14 任务平均提速 `4.24×`），[S1bylSense](https://arxiv.org/abs/2612.39510) 以校准 System 1 算力投资人实现无真值递归验证器改进。
+- **万卡框架与垂直验证补完（S384–S395）**：MiniMax 发布万卡 3T / 1M 原生 RL 系统 [Forge V2.0](https://www.minimax.io/blog/forge-v2)（预测式 P/D 热切换 `+51%`、Fast MegaEngine `835/4,550 tok/s`、`<10s` Delta MOPD、`95.64%` 位级一致）；[QEDCheck](https://arxiv.org/abs/2612.38572) 引入双阶段 Z3 + Lean 4 跨产物形式化验证；[CIPS](https://arxiv.org/abs/2612.36549) 与 [GroupOT](https://arxiv.org/abs/2612.34832) / [L-IPG](https://arxiv.org/abs/2612.34288) 分别改善前缀信用、RLVR 同质化与连续任务熵坍塌；[DuplexOne](https://arxiv.org/abs/2612.40869) 与 [VeriWeb-RL](https://arxiv.org/abs/2612.32883) 将无裁判可验证 RL 扩展至全双工 Ubuntu 桌面与多模态网页生成。
+
 ---
 ## 附录 A 公式速查
 
@@ -1544,7 +1551,7 @@ $$
 
 ## 附录 C 核心参考来源
 
-以下为 Excel 中重要度为 5（必读核心）的核心基线来源，按类别分组、组内按日期由新到旧排列。完整的 366 条来源、简要说明与突出特色见 `Agentic_RL_Gym_Sources.xlsx`。
+以下为 Excel 中重要度为 5（必读核心）的核心基线来源，按类别分组、组内按日期由新到旧排列。完整的 395 条来源、简要说明与突出特色见 `Agentic_RL_Gym_Sources.xlsx`。
 
 ### 前沿基模技术报告/博客（11）
 

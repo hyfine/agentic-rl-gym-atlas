@@ -31,6 +31,10 @@
 | **ATIF v2.0** | Agent Trajectory Interchange Format v2.0 (Harbor + Google Open Source, Dec 2026): Apache 2.0 append-only `.atif-e.jsonl` event stream consolidating into durable NDJSON records capturing retries, rewinds, and subagents across 30+ harnesses. |
 | **Effective Constraint Count** | Number of distinct pass/fail columns a test suite produces across sampled programs (`arXiv:2612.29096`); distinguishes genuine verifier diversity from redundant tests (75% of 5-test suites collapse to all-pass). |
 | **Scaffold Internalization** | Training with temporary self-written per-task harnesses and verifier-informed teacher diagnoses that are completely removed at evaluation time (`InScribe`, ICLR 2027). |
+| **State Elasticity** | Decoupling logical sandbox state from physical compute/memory via unified incremental disk+memory snapshots (`AgentENV`, `arXiv:2612.35218`: `14.3×` snapshotting, `8.2–42.0×` peak throughput). |
+| **Goodhart Mirage** | Illusion where Best-of-n or RL optimization inflates official benchmark pass rates via verifier false positives (`68%→97%` official vs `12%→15%` true Oracle on DeepSWE 1.1; `arXiv:2612.39507`). |
+| **NPO (Nesterov Policy Optimization)** | Ratio-free Policy Mirror Descent regularized toward a Nesterov-updated moving anchor policy (`arXiv:2612.41057`), preventing collapse & forgetting under stale FP4 async RL. |
+| **Focal Credit Assignment (FocalRL)** | Restoring state before consequential errors in failed long-horizon trajectories to sample rubric-scored local repairs jointly with full-trajectory groups (Microsoft, ICLR 2027). |
 
 ## Quick Reference Equations
 

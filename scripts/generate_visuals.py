@@ -214,31 +214,31 @@ def gen_architecture_5layer_svg():
             ("Real-World Mining", "GitHub PRs, StackOverflow, Web", "SWE-rebench V2 (32K) · Multi-SWE-RL"),
             ("Procedural Synthesis", "Code + DB + Auto-Verifier", "DeepSeek-V3.2 (1.8K) · AgentScaler"),
             ("Layered Image Registry", "Base / Workspace / Toolkit EROFS", "DSec 3FS lazy load · AgentENV 1.5M imgs"),
-            ("Standard Task Packs", "instruction + Dockerfile + test.sh", "Harbor 0.31 · ATIF v2 · OpenEnv 1.1"),
+            ("Standard Task Packs", "instruction + Dockerfile + test.sh", "Harbor 0.31 · ATIF v2 · OpenEnv 1.2"),
         ]),
         ("L2 · ROLLOUT & GATEWAY", SKY, 232, [
-            ("Rollout Scheduler", "Staleness η · Windowed FIFO · Pass-Rate", "AReaL · Forge · prime-rl 0.13 · CARAT"),
+            ("Rollout Scheduler", "Node Balance · Staleness · Pass-Rate", "AReaL · Forge · prime-rl 0.13 · CARAT"),
             ("Agent Harness Loop", "White-box Loop OR Real CLI Harness", "Prime Agent · Codex · InScribe · ModHarness"),
-            ("TITO LLM Gateway", "OpenAI-Compat API + Exact Token/Logp", "rLLM · Agent Lightning · ART · OpenEnv 1.1"),
-            ("Disaggregated Inference", "Prefill / Decode Split + Tree Prefix", "vLLM 0.35 · SGLang · Laminar · Tree-MSA"),
+            ("TITO LLM Gateway", "OpenAI-Compat API + Exact Token/Logp", "rLLM · Agent Lightning · ART · OpenEnv 1.2"),
+            ("Disaggregated Inference", "Prefill / Decode Split + Tree Prefix", "vLLM · SGLang 1.0 · Laminar · TreeChunk"),
         ]),
         ("L3 · SANDBOX RUNTIME", AMBER, 356, [
-            ("Isolation Tiers", "FnCall · Container · tinyVM · microVM · VM", "DSec · OpenSandbox 1.3 · Sandswap · NOCA"),
-            ("WarmPool & Cross-Node Fork", "0.9ms Swap · 1ms Pause · 40ms CXL Fork", "AgentENV · AgentFS · SnapWeave · Yucca"),
-            ("Workload-Aware Packing", "Split Exec vs Verify · Memory Curves", "SandWeaver (+34%) · Uvac (+43%) · PruneFS"),
-            ("Preemption Resilience", "Ordered Trace Log / Zero-Replay RPC", "DSec V4.1 RPC · Prime 60K+ · Sandman"),
+            ("Isolation Tiers", "FnCall · SBox/gVisor · tinyVM · microVM", "DSec · ROCK · OpenSandbox 1.3 · Sandswap"),
+            ("WarmPool & Cross-Node Fork", "0.9ms Swap · 1ms Pause · 40ms CXL Fork", "AgentENV (14.3×) · AgentFS · Yucca"),
+            ("Workload-Aware Packing", "Split Exec/Verify · Zero-Swap · Curves", "SandWeaver · Uvac · CoPack · PruneFS"),
+            ("Preemption Resilience", "Zero-Replay RPC · 1B+ Cloud Burst", "DSec V4.1 · Prime 60K+ · Tencent/MiniMax"),
         ]),
         ("L4 · VERIFIER & REWARD", VIOLET, 480, [
-            ("Deterministic Verifiers", "F2P/P2P Tests · OOXML · Lean Predicates", "RLVR · OfficeRL (675) · DeeperSWE"),
-            ("Isolated Grading", "Clean Sandbox Copy + AST Audit", "IsolatedVerifierEnv · CVDP-Verified"),
-            ("Model & Rubric Judges", "Evidence Certs · Counterfactual · 2K Calib", "Agent-as-a-Verifier · WitnessPlay · GRM"),
-            ("Dense & Distillation", "Step Credit · Multi-Teacher OPD", "OPD/MOPD (M4) · FOLIA · VeilGRPO"),
+            ("Deterministic Verifiers", "F2P + Static Type · OOXML · CUDA", "EditRL · OfficeRL · Lightspeed · Lean4"),
+            ("Isolated Grading", "Clean Sandbox Copy + Oracle/AST Audit", "Goodhart Audit · CVDP-Verified"),
+            ("Model & Rubric Judges", "Certs · Counterfactual · S1 Investor", "Agent-as-a-Verifier · WitnessPlay · S1byl"),
+            ("Dense & Distillation", "Focal Repair · Step Credit · MOPD", "FocalRL · FOLIA · OPD/MOPD · VeilGRPO"),
         ]),
         ("L5 · TRAINER & WEIGHT SYNC", CORAL, 604, [
-            ("Experience Buffer", "Env Token Mask=0 · Dynamic Sampling", "DAPO · Tree-MSA (25-83% tok saved)"),
-            ("Off-Policy & QAT Guard", "CISPO · Score Centering · NVFP4 QAT", "verl 0.10 (KL 0.0033) · Miles 0.2 · R3"),
-            ("Training Backends", "FSDP2 · Megatron-Core · TorchTitan", "verl · slime · Miles · prime-rl · TitanRL"),
-            ("Fast Weight Refit", "NCCL Broadcast · P2P RDMA · Delta", "checkpoint-engine (~20s/1T) · Magistral <5s"),
+            ("Experience Buffer", "Env Token Mask=0 · Chunked Trees", "DAPO · Tree-MSA · TreeChunk (9.2×)"),
+            ("Off-Policy & QAT Guard", "NPO · CISPO · Score Center · NVFP4", "verl 0.10 (0.0033 KL) · Miles 0.2.1 · NPO"),
+            ("Training Backends", "FSDP2 · Megatron · TorchTitan · TPU/Trn3", "verl · slime · Miles 0.2.1 · prime-rl"),
+            ("Fast Weight Refit", "NCCL · P2P RDMA · gap-zstd GPU-Delta", "miles-gpu-delta · checkpoint-engine (~20s)"),
         ]),
     ]
 
@@ -388,38 +388,38 @@ def gen_family_tree_svg():
     pillars = [
         ("I. Env APIs & Harnesses", MINT, [
             ("2026.12", "ATIF v2.0 / Harbor 0.31", "Open NDJSON · 30+ harnesses"),
-            ("2026.12", "OpenEnv 1.1 / verifiers 0.5", "Top-k proxy · Prime Compose"),
+            ("2026.12", "OpenEnv 1.2 / verifiers 0.5", "Validation · Prime Compose"),
             ("2026.12", "InScribe / ModHarness", "Scaffold internalize · Evolve"),
             ("2026.07", "Environments Hub", "2,500+ envs · 400+ contribs"),
             ("2025.10", "Tinker Env / GEM", "Token-level step API"),
             ("2024.11", "MCP Protocol", "Universal tool plane"),
         ]),
         ("II. Async Rollout Engines", SKY, [
-            ("2026.12", "prime-rl 0.13 / INTELLECT-4", "60K microVM · S3 stream"),
-            ("2026.12", "Tree-MSA / verl 0.10 / ART", "Prefix tree · NVFP4 QAT"),
-            ("2026.11", "verl Laminar / Miles 0.2", "Version-consistent · Score Ctr"),
-            ("2026.08", "Agent Lightning v1", "Harnessed RL + R3"),
+            ("2026.12", "Miles 0.2.1 / NPO / Queue", "gap-zstd · FP4 · node ratio"),
+            ("2026.12", "TreeChunk / Tree-MSA", "9.2× chunk backprop · 1M ctx"),
+            ("2026.12", "prime-rl 0.13 / FocalRL", "60K microVM · local repair"),
+            ("2026.11", "verl 0.10 / Laminar", "Version-consistent · NVFP4"),
             ("2026.02", "MiniMax Forge (→M4)", "Windowed FIFO · CISPO · MOPD"),
             ("2025.02", "AReaL / verl / slime", "Staleness η · Decoupled"),
         ]),
         ("III. Sandbox Runtimes", AMBER, [
-            ("2026.12", "AgentFS / Sandswap", "0.9ms tinyVM · 13× less GRPO"),
-            ("2026.12", "SnapWeave / PruneFS", "-30% RAM · -77% ckpt disk"),
+            ("2026.12", "AgentENV / ROCK / 1B+", "14.3× snap · 60ms · 160K/m"),
+            ("2026.12", "AgentFS / Sandswap / SBox", "0.9ms tinyVM · 3.65× gVisor"),
+            ("2026.12", "SnapWeave / CoPack / Prune", "-30% RAM · 1K VM/5GiB"),
             ("2026.12", "OpenSandbox 1.3 / Yucca", "1ms pause · 40ms CXL fork"),
-            ("2026.12", "SandWeaver / Uvac", "+34%/$ · +43% 0-OOM pack"),
-            ("2026.09", "DeepSeek DSec / AgentENV", "380K live · <50ms fork"),
+            ("2026.09", "DeepSeek DSec / SandWeaver", "380K live · +34%/$"),
             ("2023.03", "E2B / Firecracker", "HTTP microVM API"),
         ]),
         ("IV. Verifiers & Rewards", VIOLET, [
-            ("2026.12", "WitnessPlay / Constraints", "Counterfactual · 3-cluster"),
-            ("2026.12", "GRPO Judge Phase / FOLIA", "2K LoRA · early-turn credit"),
+            ("2026.12", "Goodhart Audit / S1byl", "50K Oracle · S1 investor"),
+            ("2026.12", "WitnessPlay / EditRL", "Counterfactual · static+F2P"),
+            ("2026.12", "Lightspeed / Judge Phase", "CUDA 3-sigma · 2K LoRA"),
             ("2026.11", "Agent-as-a-Verifier", "Claim-Obligation Cert"),
-            ("2026.10", "Lean4AgenticRL", "Lean process rewards"),
-            ("2026.04", "OPD / MOPD", "Multi-teacher distill"),
+            ("2026.10", "Lean4AgenticRL / OPD", "Lean predicates · MOPD"),
             ("2024.11", "Tülu 3 / R1 RLVR", "Rule & test rewards"),
         ]),
         ("V. Env Synthesis & Scale", LIME, [
-            ("2026.12", "Hydra / TraceGym / Carve", "Multi-agent · 4.5× SWE carve"),
+            ("2026.12", "Hydra / EditRL / Carve", "Multi-agent · 4.5× SWE carve"),
             ("2026.12", "OfficeRL / MSynth (M4)", "675 OOXML · 1M ctx synth"),
             ("2026.11", "SiliconGym / Feynman-0", "Hardware EDA · Science RL"),
             ("2026.10", "Scaling Law 2610.23946", "env > task > traj"),
@@ -427,10 +427,10 @@ def gen_family_tree_svg():
             ("2025.12", "DeepSeek-V3.2 Synth", "1,800+ envs · 85K"),
         ]),
         ("VI. Containment & Safety", CORAL, [
+            ("2026.12", "FoFBench / AgentBridged", "10/10 unsafe · Priv/Pub split"),
             ("2026.12", "NOCA / CVDP-Verified", "OpenShell auth · AST audit"),
             ("2026.12", "SnapClaw / TMin / GradGeom", "Least-priv · pre-RL screen"),
             ("2026.10", "Anthropic GRAFT", "Gradient-routed forget"),
-            ("2026.09", "OpenAI Safety Cases", "Write-once · auto-pause"),
             ("2026.08", "Hacker-Opus & HF", "Containment & honeypot"),
             ("2025.03", "CoT Monitoring / METR", "Monitorability tax"),
         ]),
@@ -499,17 +499,17 @@ def gen_swimlanes_labs_svg():
     # (lab, color, [(q_pos_0_to_8, label)])
     lanes = [
         ("DeepSeek", MINT, [(0.15, "R1 RLVR"), (1.1, "GRM/SPCT"), (3.7, "V3.2 · 1.8K envs"), (5.3, "V4 WAL+OPD"), (6.8, "DSec 380K"), (7.3, "V4.1 RPC 90.6%")]),
-        ("Qwen / Alibaba", SKY, [(1.35, "Qwen3 RL"), (2.2, "Coder 20K"), (2.8, "AgentScaler"), (4.45, "Coder-Next 800K"), (5.6, "CUA-Gym/RollArt"), (7.75, "OpenSandbox 1.3")]),
-        ("MiniMax", AMBER, [(1.8, "M1 CISPO"), (3.1, "M2 Perturb"), (4.4, "Forge 100K+"), (5.95, "M3 User-Sim"), (7.6, "M4 MSynth+Tree-MSA")]),
+        ("Qwen / Alibaba", SKY, [(1.35, "Qwen3 RL"), (2.2, "Coder 20K"), (2.8, "AgentScaler"), (4.45, "Coder-Next 800K"), (5.6, "CUA-Gym/RollArt"), (7.75, "OpenSandbox+ROCK")]),
+        ("MiniMax", AMBER, [(1.8, "M1 CISPO"), (3.1, "M2 Perturb"), (4.4, "Forge 100K+"), (5.95, "M3 User-Sim"), (7.35, "M4+Tree-MSA"), (7.85, "1B+ Cloud Sbx")]),
         ("Xiaomi MiMo", LIME, [(1.4, "MiMo-7B Rollout"), (3.85, "V2-Flash 100K/R3"), (5.2, "V2.5 1M · 1.8K calls")]),
-        ("Kimi / Moonshot", VIOLET, [(0.2, "k1.5 Partial"), (1.9, "Researcher"), (2.3, "K2 20K tools"), (4.4, "K2.5 PARL"), (6.3, "K3 + AgentENV <50ms")]),
-        ("GLM / Zhipu", SKY, [(1.85, "slime Async"), (2.5, "GLM-4.5/CompRL"), (3.2, "AgentRL"), (4.5, "GLM-5 Harbor"), (6.5, "Miles 0.2"), (7.55, "GLM-5.4 Loop")]),
+        ("Kimi / Moonshot", VIOLET, [(0.2, "k1.5 Partial"), (1.9, "Researcher"), (2.3, "K2 20K tools"), (4.4, "K2.5 PARL"), (6.3, "K3 + AgentENV"), (7.75, "K3.1+AENV Paper")]),
+        ("GLM / Zhipu", SKY, [(1.85, "slime Async"), (2.5, "GLM-4.5/CompRL"), (3.2, "AgentRL"), (4.5, "GLM-5 Harbor"), (6.5, "Miles 0.2"), (7.75, "5.4+Miles 0.2.1")]),
         ("ByteDance Seed", MINT, [(0.8, "DAPO"), (2.2, "verl AgentLoop"), (2.7, "UI-TARS-2"), (4.8, "Multi-SWE-RL"), (7.3, "Laminar Async"), (7.7, "verl 0.10 NVFP4")]),
         ("OpenAI", CORAL, [(0.75, "CoT Monitor"), (1.5, "Codex + Graders"), (5.5, "Harness Eng."), (6.6, "HF Incident"), (6.95, "GPT-6 Honeypot"), (7.35, "RFT Sunset")]),
         ("Anthropic", CORAL, [(0.5, "3.7 Test-Hack"), (3.6, "Emergent Misal."), (4.1, "Demystify Evals"), (5.65, "Containment"), (6.55, "Hacker-Opus"), (7.15, "GRAFT")]),
         ("Google DeepMind", AMBER, [(1.1, "AlphaEvolve"), (2.7, "Genie3+SIMA2"), (5.6, "Agent Sbx GA"), (6.8, "Gemini RL/llm-d"), (7.45, "Carbon /swarm"), (7.75, "Antigravity+Decisions")]),
         ("xAI Grok", VIOLET, [(0.45, "Grok 3 RL"), (2.15, "Grok 4 200K GPU"), (2.8, "Grok 4 Fast"), (6.2, "Grok 4.5 Async"), (6.8, "Grok 4.7 Hours")]),
-        ("Meta MSL", LIME, [(2.9, "CWM 35K repos"), (3.3, "OpenEnv Launch"), (5.2, "Muse Spark"), (6.1, "Spark 1.1 Multi"), (7.15, "TitanRL Open"), (7.7, "OpenEnv v1.0")]),
+        ("Meta MSL", LIME, [(2.9, "CWM 35K repos"), (3.3, "OpenEnv Launch"), (5.2, "Muse Spark"), (6.1, "Spark 1.1 Multi"), (7.15, "TitanRL Open"), (7.75, "EditRL + OE 1.2")]),
     ]
 
     for idx, (lab, col, events) in enumerate(lanes):
@@ -561,7 +561,7 @@ def gen_timeline_trajectory_svg():
         ("ERA 4 · 2025 H2–26 H1", "Multi-Turn Async & Synth", AMBER,
          "Harbor · OpenEnv · NeMo Gym\nForge · DSec · AgentENV\nDS-V3.2 1.8K · Qwen 800K tasks"),
         ("ERA 5 · 2026 H2–Q4", "Living Worlds & Security", CORAL,
-         "ATIF v2 · OpenEnv 1.1 · INTELLECT-4\nAgentFS · Sandswap · Tree-MSA · QAT\nInScribe · WitnessPlay · NOCA · GRAFT"),
+         "ATIF v2 · OpenEnv 1.2 · INTELLECT-4\nAgentENV · ROCK · 1B+ · NPO · TreeChunk\nGoodhart 50K · FocalRL · EditRL · GRAFT"),
     ]
 
     # Horizontal trajectory line
@@ -632,7 +632,7 @@ def gen_timeline_trajectory_svg():
     lx, ly, lc = pts[-1]
     parts.append(f'<text x="{lx - 8:.1f}" y="{ly - 10:.1f}" text-anchor="end" class="mono" fill="{VIOLET}" font-size="11" font-weight="700">Cumulative: {lc} sources</text>')
 
-    parts.append(f'<text x="56" y="633" class="mono" fill="{DIM}" font-size="10.5">Note: 2026-Q4 covers Oct 1 – {escape(stats["cutoff_date"])} ({q4_count} frontier breakthroughs incl. INTELLECT-4, ATIF v2, AgentFS, Sandswap, Hydra &amp; WitnessPlay).</text>')
+    parts.append(f'<text x="56" y="633" class="mono" fill="{DIM}" font-size="10.5">Note: 2026-Q4 covers Oct 1 – {escape(stats["cutoff_date"])} ({q4_count} frontier breakthroughs incl. AgentENV/ROCK papers, 1B+ Runtime, Goodhart 50K, NPO, Miles 0.2.1 &amp; INTELLECT-4).</text>')
     write_svg("timeline-trajectory.svg", w, h, "\n  ".join(parts), "Five-era evolution trajectory and quarterly research velocity of Agentic RL gyms")
 
 

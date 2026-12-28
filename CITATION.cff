@@ -7,8 +7,8 @@ authors:
     website: "https://github.com/hyfine"
 repository-code: "https://github.com/hyfine/agentic-rl-gym-atlas"
 url: "https://hyfine.github.io/agentic-rl-gym-atlas/"
-date-released: "2026-12-23"
-version: "2026.12.23"
+date-released: "2026-12-28"
+version: "2026.12.28"
 license: MIT
 keywords:
   - agentic-rl

@@ -85,12 +85,12 @@
   <text x="770.2" y="205" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Coder-Next 800K</text>
   <rect x="868.0" y="173" width="112.0" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
   <text x="924.0" y="187" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">CUA-Gym/RollArt</text>
-  <rect x="1129.0" y="191" width="112.0" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
-  <text x="1185.0" y="205" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">OpenSandbox 1.3</text>
+  <rect x="1122.6" y="191" width="118.4" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
+  <text x="1181.8" y="205" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">OpenSandbox+ROCK</text>
   <rect x="36" y="220" width="1209" height="54" fill="#0e1923" stroke="#243b4e" stroke-width="0.6"/>
   <rect x="36" y="220" width="4" height="54" fill="#f5b041"/>
   <text x="48" y="252" class="title" font-size="13">MiniMax</text>
-  <line x1="415.75" y1="247" x2="1191.5" y2="247" stroke="#f5b041" stroke-width="1.8" stroke-opacity="0.5"/>
+  <line x1="415.75" y1="247" x2="1224.9375" y2="247" stroke="#f5b041" stroke-width="1.8" stroke-opacity="0.5"/>
   <rect x="373.8" y="227" width="84.0" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
   <text x="415.8" y="241" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">M1 CISPO</text>
   <rect x="547.6" y="245" width="84.0" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
@@ -99,8 +99,10 @@
   <text x="763.5" y="241" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Forge 100K+</text>
   <rect x="927.6" y="245" width="86.4" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
   <text x="970.8" y="259" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">M3 User-Sim</text>
-  <rect x="1109.8" y="227" width="131.2" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
-  <text x="1175.4" y="241" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">M4 MSynth+Tree-MSA</text>
+  <rect x="1114.9" y="227" width="86.4" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
+  <text x="1158.1" y="241" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">M4+Tree-MSA</text>
+  <rect x="1141.8" y="245" width="99.2" height="21" rx="6" fill="#132330" stroke="#f5b041" stroke-width="1.1"/>
+  <text x="1191.4" y="259" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">1B+ Cloud Sbx</text>
   <rect x="36" y="274" width="1209" height="54" fill="#0b141c" stroke="#243b4e" stroke-width="0.6"/>
   <rect x="36" y="274" width="4" height="54" fill="#9be564"/>
   <text x="48" y="306" class="title" font-size="13">Xiaomi MiMo</text>
@@ -114,7 +116,7 @@
   <rect x="36" y="328" width="1209" height="54" fill="#0e1923" stroke="#243b4e" stroke-width="0.6"/>
   <rect x="36" y="328" width="4" height="54" fill="#b18cff"/>
   <text x="48" y="360" class="title" font-size="13">Kimi / Moonshot</text>
-  <line x1="201.75" y1="355" x2="1017.625" y2="355" stroke="#b18cff" stroke-width="1.8" stroke-opacity="0.5"/>
+  <line x1="201.75" y1="355" x2="1211.5625" y2="355" stroke="#b18cff" stroke-width="1.8" stroke-opacity="0.5"/>
   <rect x="179.0" y="335" width="92.8" height="21" rx="6" fill="#132330" stroke="#b18cff" stroke-width="1.1"/>
   <text x="225.4" y="349" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">k1.5 Partial</text>
   <rect x="387.1" y="353" width="84.0" height="21" rx="6" fill="#132330" stroke="#b18cff" stroke-width="1.1"/>
@@ -123,12 +125,14 @@
   <text x="482.6" y="349" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">K2 20K tools</text>
   <rect x="721.5" y="353" width="84.0" height="21" rx="6" fill="#132330" stroke="#b18cff" stroke-width="1.1"/>
   <text x="763.5" y="367" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">K2.5 PARL</text>
-  <rect x="948.8" y="335" width="137.6" height="21" rx="6" fill="#132330" stroke="#b18cff" stroke-width="1.1"/>
-  <text x="1017.6" y="349" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">K3 + AgentENV &lt;50ms</text>
+  <rect x="968.0" y="335" width="99.2" height="21" rx="6" fill="#132330" stroke="#b18cff" stroke-width="1.1"/>
+  <text x="1017.6" y="349" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">K3 + AgentENV</text>
+  <rect x="1129.0" y="353" width="112.0" height="21" rx="6" fill="#132330" stroke="#b18cff" stroke-width="1.1"/>
+  <text x="1185.0" y="367" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">K3.1+AENV Paper</text>
   <rect x="36" y="382" width="1209" height="54" fill="#0b141c" stroke="#243b4e" stroke-width="0.6"/>
   <rect x="36" y="382" width="4" height="54" fill="#58b4ff"/>
   <text x="48" y="414" class="title" font-size="13">GLM / Zhipu</text>
-  <line x1="422.4375" y1="409" x2="1184.8125" y2="409" stroke="#58b4ff" stroke-width="1.8" stroke-opacity="0.5"/>
+  <line x1="422.4375" y1="409" x2="1211.5625" y2="409" stroke="#58b4ff" stroke-width="1.8" stroke-opacity="0.5"/>
   <rect x="379.2" y="389" width="86.4" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
   <text x="422.4" y="403" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">slime Async</text>
   <rect x="456.6" y="407" width="105.6" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
@@ -139,8 +143,8 @@
   <text x="776.9" y="421" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">GLM-5 Harbor</text>
   <rect x="1002.4" y="389" width="84.0" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
   <text x="1044.4" y="403" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Miles 0.2</text>
-  <rect x="1138.4" y="407" width="92.8" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
-  <text x="1184.8" y="421" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">GLM-5.4 Loop</text>
+  <rect x="1129.0" y="407" width="112.0" height="21" rx="6" fill="#132330" stroke="#58b4ff" stroke-width="1.1"/>
+  <text x="1185.0" y="421" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">5.4+Miles 0.2.1</text>
   <rect x="36" y="436" width="1209" height="54" fill="#0e1923" stroke="#243b4e" stroke-width="0.6"/>
   <rect x="36" y="436" width="4" height="54" fill="#2ee6b8"/>
   <text x="48" y="468" class="title" font-size="13">ByteDance Seed</text>
@@ -222,7 +226,7 @@
   <rect x="36" y="706" width="1209" height="54" fill="#0b141c" stroke="#243b4e" stroke-width="0.6"/>
   <rect x="36" y="706" width="4" height="54" fill="#9be564"/>
   <text x="48" y="738" class="title" font-size="13">Meta MSL</text>
-  <line x1="562.875" y1="733" x2="1204.875" y2="733" stroke="#9be564" stroke-width="1.8" stroke-opacity="0.5"/>
+  <line x1="562.875" y1="733" x2="1211.5625" y2="733" stroke="#9be564" stroke-width="1.8" stroke-opacity="0.5"/>
   <rect x="513.3" y="713" width="99.2" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
   <text x="562.9" y="727" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">CWM 35K repos</text>
   <rect x="563.6" y="731" width="105.6" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
@@ -233,7 +237,7 @@
   <text x="990.9" y="745" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">Spark 1.1 Multi</text>
   <rect x="1084.9" y="713" width="92.8" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
   <text x="1131.3" y="727" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">TitanRL Open</text>
-  <rect x="1148.2" y="731" width="92.8" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
-  <text x="1194.6" y="745" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">OpenEnv v1.0</text>
-  <text x="36" y="794" class="mono" fill="#8ca5b5" font-size="11">Data grounded in 366 curated primary sources (2026-12-23). Closed-lab entries reflect official disclosures only.</text>
+  <rect x="1129.0" y="731" width="112.0" height="21" rx="6" fill="#132330" stroke="#9be564" stroke-width="1.1"/>
+  <text x="1185.0" y="745" text-anchor="middle" class="mono" fill="#ecf4f8" font-size="9.8">EditRL + OE 1.2</text>
+  <text x="36" y="794" class="mono" fill="#8ca5b5" font-size="11">Data grounded in 395 curated primary sources (2026-12-28). Closed-lab entries reflect official disclosures only.</text>
 </svg>

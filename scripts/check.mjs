@@ -144,9 +144,10 @@ if (!citationText.includes(`date-released: "${meta.cutoff_date}"`)) {
   fail(`CITATION.cff date-released does not match atlas-meta.json (${meta.cutoff_date})`);
 }
 
+const countRe = new RegExp(`(?<![\\d.])${sources.length}(?![\\d.])`);
 for (const docRel of ['README.md', 'README.zh-CN.md', 'EVIDENCE.md', 'index.html', 'survey/Agentic_RL_Gym_Implementation_Guide.md']) {
   const txt = fs.readFileSync(path.join(root, docRel), 'utf8');
-  if (!txt.includes(String(sources.length))) {
+  if (!countRe.test(txt)) {
     fail(`${docRel} does not mention current source count (${sources.length})`);
   }
   if (!txt.includes(meta.cutoff_date)) {

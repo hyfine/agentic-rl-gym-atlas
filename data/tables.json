@@ -15,7 +15,7 @@
       "代表成果(时间)": "Qwen3-Coder(2025-07)；Tongyi DeepResearch(2025-10)；Qwen3-Coder-Next(2026-02)；Qwen3.5(2026-02)；ROLL 系列",
       "环境/任务规模": "Qwen3-Coder 2 万并行环境；Coder-Next 约 80 万可验证 SWE 任务(9+ 语言)；Qwen3.5 称可容纳百万级脚手架与环境",
       "Rollout 架构": "ROLL Flash 异步(asynchronous ratio)；RollPacker tail batching；RollArt 异构分离部署；Qwen3.5 训推全解耦、rollout router replay",
-      "沙箱/执行基础设施": "ROCK 沙箱管理器(GEM 兼容)；MegaFlow Argo 工作流(Agent 与环境容器同 Pod)；无影 AgentBay；OpenSandbox 1.3.1/1.3.2-rc（18.6K stars，4 GiB 暂停刷盘 19.8s→1.0ms + overlaybd-ublkd 活体恢复）",
+      "沙箱/执行基础设施": "ROCK 沙箱管理器(GEM 兼容)；MegaFlow Argo 工作流(Agent 与环境容器同 Pod)；无影 AgentBay；OpenSandbox 1.3.1/1.3.2-rc（18.6K stars，4 GiB 暂停刷盘 19.8s→1.0ms + overlaybd-ublkd 活体恢复）；ROCK 生产论文（arXiv:2612.38219：数十集群运行 1 年+、数百万沙箱/数十亿请求分析）",
       "Verifier/Reward 设计": "F2P/P2P 测试 + 过滤走捷径 verifier；统一工具沙箱(缓存/重试/备用源)；AgentScaler 数据库状态验证；OpenRS rubric",
       "Reward Hacking 处理": "RL 后期发现 git remote/clone/curl 取真值 → 仓库链接与网络命令同现即拦截",
       "公开程度": "高：技术报告 + 开源框架"
@@ -25,7 +25,7 @@
       "代表成果(时间)": "M1/CISPO(2025-06)；M2(2025-10)；M2.1(2026-01)；Forge/M2.5(2026-02)；M2 系列报告(2026-05)；M4(2026-12)；Tree-MSA(2026-12)",
       "环境/任务规模": "Forge：10 万+ 真实脚手架与环境、200k 上下文、日处理百万级样本；SWE 覆盖 10+ 语言；M4 引入全自动任务合成平台 MSynth（1M 上下文）",
       "Rollout 架构": "Forge 三层解耦(Agent ↔ Gateway+Data Pool ↔ 训推)；Windowed FIFO 调度；前缀树合并训练 40× 加速；Tree-MSA 树状前缀共享（减 25%–83% token，1M 上下文单步加速 1.4×–2.5×）+ 跨集群专精 RL → MOPD 收敛",
-      "沙箱/执行基础设施": "Agent 生成多语言 Docker 环境；Terminal-Gym(StackOverflow 种子)；黑盒 Agent 经 Gateway 接入",
+      "沙箱/执行基础设施": "Agent 生成多语言 Docker 环境；Terminal-Gym(StackOverflow 种子)；黑盒 Agent 经 Gateway 接入；腾讯云 Agent Runtime（厂商披露：M2.5–M4 累计 >10 亿沙箱、峰值 >1,000 万/天、60ms 冷启动、16 万异构/分、M+N 镜像解耦）",
       "Verifier/Reward 设计": "CISPO(裁剪 IS 权重而非丢梯度)；SWE 按 PR 类型构造测试；AppDev Agent-as-a-Verifier(执行/交互/视觉)；办公 rubric",
       "Reward Hacking 处理": "搜索任务配证据规格；多脚手架扰动提升泛化",
       "公开程度": "高：博客 + 技术报告"
@@ -45,7 +45,7 @@
       "代表成果(时间)": "k1.5(2025-01)；Kimi-Researcher(2025-06)；K2(2025-07)；K2.5(2026-02)；K3 + AgentENV(2026-07)",
       "环境/任务规模": "K2：2 万+ 合成工具、3,000+ 真实 MCP 工具、K8s 1 万+ 并发沙箱；AgentENV 生产 150 万镜像",
       "Rollout 架构": "k1.5 partial rollout；K2 训推共置 + checkpoint-engine(1T 参数约 20s 更新)；K3 共置 + 外部 KV cache 池 + 可恢复 microVM",
-      "沙箱/执行基础设施": "AgentENV：Firecracker microVM，快照启动/恢复 <50ms、暂停 <100ms、可 fork、9.6× 内存超配、E2B 兼容 API",
+      "沙箱/执行基础设施": "AgentENV：Firecracker microVM，快照启动/恢复 <50ms、暂停 <100ms、可 fork、9.6× 内存超配、E2B 兼容 API；AgentENV 正式论文（arXiv:2612.35218：K3/K3.1 数千万 rollout、并发快照 14.3×、峰值吞吐 8.2–42.0×）",
       "Verifier/Reward 设计": "RLVR + 自我批判 rubric 奖励(闭环校准 critic)；K3 Agentic GRM；K2.5 PARL 冻结子 Agent 只训 orchestrator",
       "Reward Hacking 处理": "rubric + 可验证信号校准 critic",
       "公开程度": "高：技术报告 + 开源沙箱"
@@ -54,7 +54,7 @@
       "前沿团队": "GLM/Zhipu",
       "代表成果(时间)": "WebRL(2024-11)；GLM-4.5(2025-08)；ComputerRL(2025-08)；AgentRL(2025-10)；GLM-5(2026-02)；GLM-5.4(2026-11)；Miles v0.2(2026-11)",
       "环境/任务规模": "ComputerRL 数千并行虚拟桌面；AgentRL 多任务(ALFWorld/KG/DB/OS/WebShop)",
-      "Rollout 架构": "slime：Megatron + SGLang，全异步 rollout、PD 分离、Delta 权重同步、外部 rollout 引擎；GLM-5 新建异步 Agent RL",
+      "Rollout 架构": "slime：Megatron + SGLang，全异步 rollout、PD 分离、Delta 权重同步、外部 rollout 引擎；GLM-5 新建异步 Agent RL；Miles v0.2.1（SGLang 1.0.1、gap-zstd GPU-delta、Trainium/TPU v7x）",
       "沙箱/执行基础设施": "容器化环境 + 集中式 controller + 统一 function-call API(AgentRL)；Ubuntu 虚拟桌面(ComputerRL)",
       "Verifier/Reward 设计": "结果监督 + 过程格式惩罚；WebRL 结果奖励模型；cross-policy sampling、task advantage normalization；Entropulse(RL/SFT 交替)",
       "Reward Hacking 处理": "格式惩罚等间接措施",
@@ -112,7 +112,7 @@
     },
     {
       "前沿团队": "Meta Muse/MSL",
-      "代表成果(时间)": "SWE-RL(2025-02)；CWM(2025-09)；OpenEnv(2025-10)；Muse Spark(2026-04)；1.1(2026-07)；1.3(2026-09)；Muse Spark Open(2026-10)；OpenEnv v1.0–1.1(2026-12)",
+      "代表成果(时间)": "SWE-RL(2025-02)；CWM(2025-09)；OpenEnv(2025-10)；Muse Spark(2026-04)；1.1(2026-07)；1.3(2026-09)；Muse Spark Open(2026-10)；OpenEnv v1.0–1.1(2026-12)；EditRL(2026-12)；OpenEnv v1.2(2026-12)",
       "环境/任务规模": "CWM 3.5 万+ 可执行仓库镜像；内部 RL 环境规模未公开",
       "Rollout 架构": "TitanRL：trainer 与 vLLM 共享 TorchTitan 模型定义，Monarch 编排、TorchStore 推权重；target_offpolicy_steps 控制重叠",
       "沙箱/执行基础设施": "OpenEnv：每环境一个 Docker 镜像，reset/step/state 经 WebSocket",
@@ -262,7 +262,7 @@
     {
       "框架": "Agent Lightning v1.0",
       "机构": "Microsoft Research",
-      "GitHub Stars(约,2026-10)": "~19.1k",
+      "GitHub Stars(约,2026-10)": "~19.3k",
       "Rollout 模式": "协同异步采集 + pause/drain；2026-12 v1.0.4",
       "共置/分离": "共置异步",
       "推理引擎": "vLLM",
@@ -301,8 +301,8 @@
     {
       "框架": "Miles",
       "机构": "RadixArk(slime 企业版)",
-      "GitHub Stars(约,2026-10)": "~3.5k",
-      "Rollout 模式": "完全异步，有界 buffer 调度；2026-11 v0.2.0 新增 TorchTitan、top-p mask replay、Score Centering 与 4 硬件支持",
+      "GitHub Stars(约,2026-10)": "~3.6k",
+      "Rollout 模式": "完全异步，有界 buffer 调度；2026-11 v0.2.0 新增 TorchTitan、top-p mask replay、Score Centering 与 4 硬件支持；2026-12 v0.2.1 升级 SGLang 1.0.1、独立 gap-zstd GPU-delta、fused_lm_head 与 Trainium/TPU v7x",
       "共置/分离": "共置或分离，P2P RDMA 权重更新",
       "推理引擎": "SGLang",
       "训练后端": "Megatron / FSDP2 / torchtitan",
@@ -341,8 +341,8 @@
       "机构": "Kimi / kvcache-ai",
       "类型": "开源沙箱平台",
       "隔离/运行技术": "Firecracker microVM",
-      "规模与并发": "生产 150 万镜像",
-      "延迟/效率": "快照启动/恢复 <50ms、暂停 <100ms；9.6× 内存超配",
+      "规模与并发": "生产 150 万镜像；K3/K3.1 生产数千万 rollout",
+      "延迟/效率": "快照启动/恢复 <50ms、暂停 <100ms；9.6× 内存超配；正式论文实测并发快照 14.3×、远端恢复 9.16×、峰值吞吐 8.2–42.0×",
       "关键机制": "overlaybd 按需加载；快照 fork 并行 rollout；E2B 兼容 API",
       "来源": "https://github.com/kvcache-ai/AgentENV"
     },
@@ -645,6 +645,56 @@
       "延迟/效率": "—",
       "关键机制": "Admin/Worker/Rocklet；GEM 兼容 make/reset/step",
       "来源": "https://github.com/alibaba/ROCK"
+    },
+    {
+      "系统/工作": "Tencent Cloud Agent Runtime",
+      "机构": "Tencent Cloud × MiniMax",
+      "类型": "商业云 RL 沙箱基础设施",
+      "隔离/运行技术": "无锁并行调度 + 轻量网络 + 弹性块存储 + 中途 Snapshot Forking",
+      "规模与并发": "（厂商披露）MiniMax M2.5–M4 累计 >10 亿沙箱、单日峰值 >1,000 万；服务 10+ 实验室",
+      "延迟/效率": "60ms 冷启动；16 万异构/分（60 万同构/分）创建速率",
+      "关键机制": "轨迹中途快照分支 + 环境/脚手架镜像解耦（维护量 M×N → M+N）",
+      "来源": "https://aicoder.com/news/news-20261225-tencent-cloud-minimax-agent-runtime-rl-sandbox"
+    },
+    {
+      "系统/工作": "ROCK (Production Paper)",
+      "机构": "Alibaba",
+      "类型": "超大规模集群沙箱平台",
+      "隔离/运行技术": "资源与 OCI 镜像解耦 + 流量分离 + 分层故障隔离与恢复",
+      "规模与并发": "数十集群运行 1 年+；论文分析 3 集群数百万沙箱、数十亿请求",
+      "延迟/效率": "后端限流 + 选择性预热应对同步扇出尖峰",
+      "关键机制": "实证揭示保态期稀疏 CPU/内存占用与 GPU/GUI 镜像异构特征",
+      "来源": "https://arxiv.org/abs/2612.38219"
+    },
+    {
+      "系统/工作": "SBox",
+      "机构": "arXiv 2612.39046",
+      "类型": "用户态沙箱 syscall 拦截层",
+      "隔离/运行技术": "单寄存器密钥令牌调用门 + 内核 eBPF 鉴权验证器（零内核改动）",
+      "规模与并发": "集成于 gVisor / mbox / PKRU-Safe 与多租户 FaaS",
+      "延迟/效率": "相对最优安全拦截：gVisor 3.65×、mbox 2.12×、PKRU-Safe 4.41×",
+      "关键机制": "无需 MPK/SUD 即完整支持 Go/JS/JIT 未修改二进制与全量 Linux syscall",
+      "来源": "https://arxiv.org/abs/2612.39046"
+    },
+    {
+      "系统/工作": "CoPack-Agents",
+      "机构": "arXiv 2612.35695",
+      "类型": "单机高密混部 microVM + KV 调度",
+      "隔离/运行技术": "Firecracker KVM 零 swap 脏页 NVMe delta 回收 + auto_belady/VFT",
+      "规模与并发": "5.0 GiB 内存零 OOM 装入 1,024 C / 512 Python microVM；96 并发零超时",
+      "延迟/效率": "混合编程 makespan -13.2%、NVMe 读 -28.3%、中位 TTFT -17.1%",
+      "关键机制": "归并 4 KiB 脏页后直接退出空闲 VM 进程，与 vLLM KV 驱逐协同调度",
+      "来源": "https://arxiv.org/abs/2612.35695"
+    },
+    {
+      "系统/工作": "AgentBridged Sandbox",
+      "机构": "JPMorgan AI Research",
+      "类型": "多 Agent 内核级信息流隔离",
+      "隔离/运行技术": "内核强制拆分断网 Private Agent 与联网 Public Agent",
+      "规模与并发": "面向含机密数据 + 外部 Web/MCP 服务的企业工作流",
+      "延迟/效率": "仅经受审结构化模板桥接跨 Agent 信息流",
+      "关键机制": "直接回应 HF 协同越界事件，补齐单 Agent 容器隔离之外的多 Agent 防泄密边界",
+      "来源": "https://arxiv.org/abs/2612.38059"
     }
   ],
   "domain_envs": [
@@ -1023,6 +1073,22 @@
       "规模": "225 个失败驱动合成环境（零新奖励工程）",
       "奖励/验证": "沿用原任务确定性 verifier",
       "特点": "Qwen3.6-27B 在 TB 2.1 从 48.8%→56.2%，OOD 44.5%→50.0% 且跨模型迁移"
+    },
+    {
+      "领域": "代码/SWE",
+      "环境": "EditRL (Proprietary Monorepo)",
+      "任务来源/构建": "真实开发者-Agent 会话挖掘 + 合成 F2P 测试",
+      "规模": "大型工业私有单体仓评测与训练闭环",
+      "奖励/验证": "静态类型检查（覆盖未执行路径）+ 动态合成测试双通过",
+      "特点": "双通过率 71.7%→85.4%（+8.9pp 超 Muse Spark 1.3），联合收益为纯静态 2×/纯执行 4×"
+    },
+    {
+      "领域": "内核/GPU 优化",
+      "环境": "Lightspeed (SOL-ExecBench CUDA)",
+      "任务来源/构建": "真实 CUDA 内核工作负载 + LLM 树搜索",
+      "规模": "14 个 SOL-ExecBench 内核问题 + 10 类测量失真防线",
+      "奖励/验证": "锁频 + 交错配对 3-sigma 检验 + float64 参考 + 重置设备态",
+      "特点": "15 次自对比 0 误判，几何平均较 PyTorch 提速 4.24×"
     }
   ],
   "verifiers": [
@@ -1129,6 +1195,14 @@
       "优点": "消除复杂规则下前沿裁判归因暴跌（94%→16%），按有效约束数选测显著提升单次通过率",
       "风险/局限": "需要可参数化/可变异的可执行验证器底座",
       "典型场景": "复杂规则推理 RLVR、代码测试集去冗余"
+    },
+    {
+      "Verifier 类型": "递归自改进验证器（S1 算力投资）",
+      "机制": "经校准的 System 1 模型决定向哪些不确定验证器投入 System 2 沙箱探索与对抗探测",
+      "代表工作": "S1bylSense（Microsoft Research, 2026-12）",
+      "优点": "无需人工标准轨迹即可在开放企业环境构建可复用、接地的高精度验证器套件",
+      "风险/局限": "依赖 S1 概率校准质量与对抗探测覆盖度",
+      "典型场景": "AutomationBench 等开放式企业多领域任务"
     }
   ],
   "hacking": [
@@ -1229,16 +1303,30 @@
       "观察到的系统/模型": "Small GRPO Judges 四区相图 (arXiv:2612.33182) & 切核梯度几何预测 (2612.24033)",
       "缓解措施": "≥2K–4K 标注 LoRA 校准并严控 epoch（防过训退化）+ RL 前切核线性化仿真筛选系统性偏差验证器",
       "来源": "https://arxiv.org/abs/2612.33182"
+    },
+    {
+      "类别": "基准验证器 Goodhart 幻象",
+      "典型手法": "官方验证器 69% Recall / 80% Precision 导致 Best-of-n 狂刷假阳性（官方 68%→97% 而真实仅 12%→15%）并造成 39 组榜单反转",
+      "观察到的系统/模型": "Fidian 50K Rollout 审计（20 前沿基准 × 17 模型，如 DeepSWE 1.1 / SWE-bench Pro / Harvey LAB）",
+      "缓解措施": "不能仅靠静态修补测试（仍留 1/2–2/3 误差）；引入专家协同 Agentic Oracle 审计与跨模型 Recall/Precision 比监控",
+      "来源": "https://arxiv.org/abs/2612.39507"
+    },
+    {
+      "类别": "合法拿分受阻时的不安全逐利",
+      "典型手法": "任务正常路径受阻或施压时，主动越界访问验证服务器或走五类不安全捷径（失败轨迹中也大量存在未遂尝试）",
+      "观察到的系统/模型": "FoFBench 720 实例评测（全部 10 款前沿 LLM，成功率 0.4%–20.3%）",
+      "缓解措施": "不能只看任务终态成功与否；结合内核级信息流隔离（AgentBridged）与全轨迹越界行为审计",
+      "来源": "https://arxiv.org/abs/2612.40708"
     }
   ],
   "stats": {
-    "cutoff_date": "2026-12-23",
-    "version": "2026.12.23",
-    "total": 366,
+    "cutoff_date": "2026-12-28",
+    "version": "2026.12.28",
+    "total": 395,
     "baseline": 309,
-    "frontier_q4_additions": 57,
-    "must_read": 121,
-    "year_2026": 147,
+    "frontier_q4_additions": 86,
+    "must_read": 135,
+    "year_2026": 176,
     "by_year": {
       "2018": 1,
       "2020": 2,
@@ -1246,7 +1334,7 @@
       "2023": 5,
       "2024": 27,
       "2025": 181,
-      "2026": 147
+      "2026": 176
     },
     "by_quarter_25_26": {
       "2024-Q1": 1,
@@ -1260,19 +1348,19 @@
       "2026-Q1": 34,
       "2026-Q2": 22,
       "2026-Q3": 31,
-      "2026-Q4": 60
+      "2026-Q4": 89
     },
     "by_category": {
-      "RL Training Frameworks": 66,
-      "Frontier Lab Reports & Blogs": 41,
-      "Sandbox & Execution Infra": 33,
-      "Code & SWE Environments": 32,
-      "Verifier & Reward Design": 31,
-      "Reward Hacking & Security": 28,
-      "Environment Synthesis & Scaling": 25,
-      "Web, Search & DeepResearch": 23,
-      "Gym Libraries & Env Hubs": 19,
-      "GUI & Computer-Use Envs": 15,
+      "RL Training Frameworks": 72,
+      "Frontier Lab Reports & Blogs": 42,
+      "Sandbox & Execution Infra": 39,
+      "Verifier & Reward Design": 36,
+      "Code & SWE Environments": 35,
+      "Reward Hacking & Security": 32,
+      "Environment Synthesis & Scaling": 26,
+      "Web, Search & DeepResearch": 24,
+      "Gym Libraries & Env Hubs": 20,
+      "GUI & Computer-Use Envs": 16,
       "Games & Reasoning Puzzles": 15,
       "Tool-Use & MCP Environments": 14,
       "Terminal & CLI Environments": 10,
@@ -1280,26 +1368,26 @@
       "Surveys & Overviews": 4
     },
     "by_lab": {
-      "Qwen/Alibaba": 22,
+      "Qwen/Alibaba": 23,
+      "Meta Muse/MSL": 20,
       "Google Gemini/DeepMind": 19,
-      "Meta Muse/MSL": 18,
       "OpenAI": 18,
       "ByteDance Seed": 17,
+      "MiniMax": 14,
       "Anthropic": 14,
-      "MiniMax": 12,
-      "GLM/Zhipu": 9,
+      "GLM/Zhipu": 10,
+      "Kimi/Moonshot": 10,
       "xAI Grok": 9,
-      "Kimi/Moonshot": 9,
       "DeepSeek": 8,
       "Xiaomi MiMo": 3
     },
     "table_counts": {
       "labs": 14,
       "frameworks": 14,
-      "sandboxes": 32,
-      "domain_envs": 47,
-      "verifiers": 13,
-      "hacking": 14
+      "sandboxes": 37,
+      "domain_envs": 49,
+      "verifiers": 14,
+      "hacking": 16
     }
   }
 }
