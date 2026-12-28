@@ -46,7 +46,7 @@
 |---|---|---|
 | **3 分钟** | [**交互式 Rollout 模拟器**](https://hyfine.github.io/agentic-rl-gym-atlas/?lang=zh#overview) + [2026 Q4 前沿手记](#2026-q4-前沿手记1012-月) | 切换同步 / Partial Rollout / Laminar 版本一致 / Windowed FIFO，直观理解异步调度与截至 **2026-12-28** 的最新突破。 |
 | **15 分钟** | [**15 分钟中文架构精要**](docs/guide.zh-CN.md) · [**架构与生命周期图版**](#五层解耦参考架构) | 掌握五层解耦架构、TITO 网关、microVM 快照分叉、Verifier 谱系与 Reward Hacking 纵深防御。 |
-| **45 分钟** | [**家族树 · 泳道图 · 时间轨迹**](https://hyfine.github.io/agentic-rl-gym-atlas/?lang=zh#atlas) + [**趋势与代码拆解**](docs/frontier-trends.zh-CN.md) | 横向对比 12 家前沿基模团队、14 个开源 RL 框架、37 套沙箱基础设施、49 个领域环境与 7 个核心开源仓库源码结构。 |
+| **45 分钟** | [**家族树 · 泳道图 · 时间轨迹**](https://hyfine.github.io/agentic-rl-gym-atlas/?lang=zh#atlas) + [**趋势与代码拆解**](docs/frontier-trends.zh-CN.md) | 横向对比 12 家前沿基模团队、14 个开源 RL 框架、36 套沙箱基础设施、51 个领域环境与 7 个核心开源仓库源码结构。 |
 | **系统精读** | [**《前沿 Agentic RL 训练环境实现方案详解》**](survey/Agentic_RL_Gym_Implementation_Guide.md) + [**395 条来源检索库**](https://hyfine.github.io/agentic-rl-gym-atlas/?lang=zh#library) | 12 章完整工程蓝图、14 个核心公式、上线检查清单与可检索证据库（[CSV](data/sources.csv) / [Excel](survey/Agentic_RL_Gym_Sources.xlsx)）。 |
 
 ---
@@ -57,7 +57,7 @@
 
 | 日期 | 前沿进展 | 对 Gym 架构的核心意义 |
 |---|---|---|
-| **2026-12-25** | [**腾讯云 × MiniMax Agent Runtime**](https://aicoder.com/news/news-20261225-tencent-cloud-minimax-agent-runtime-rl-sandbox) | 厂商披露 M2.5–M4 累计拉起 **`>10 亿` 沙箱**（单日峰值 `>1,000 万`），`60 ms` 冷启动、16 万异构（60 万同构）/分创建、中途 Snapshot Forking 与 **`M×N → M+N`** 镜像解耦。 |
+| **2026-12-25** | [**腾讯云 × MiniMax Agent Runtime**](https://aicoder.com/news/news-20261225-tencent-cloud-minimax-agent-runtime-rl-sandbox) | 据报道，厂商披露 M2.5–M4 累计拉起 **`>10 亿` 沙箱**（单日峰值 `>1,000 万`），`60 ms` 冷启动、16 万异构（60 万同构）/分创建、中途 Snapshot Forking 与 **`M×N → M+N`** 镜像解耦。 |
 | **2026-12-24** | [**Miles v0.2.1**](https://github.com/radixark/miles/releases/tag/v0.2.1) & [**OpenEnv v1.2.0**](https://github.com/meta-pytorch/OpenEnv/releases/tag/v1.2.0) | **Miles 0.2.1** 升级 SGLang `1.0.1`、独立 `gap-zstd` GPU-delta、`fused_lm_head` 与 **AWS Trainium (`trn3`) / Intel XPU / TPU v7x**；**OpenEnv 1.2** 新增资源声明与超时自动校验门禁。 |
 | **2026-12-23–24** | [**异步 RL 节点配比定律**](https://arxiv.org/abs/2612.39594) · [**NPO**](https://arxiv.org/abs/2612.41057) · [**TreeChunk**](https://arxiv.org/abs/2612.35191) | 59 次实验稳态排队论：先配平 train:rollout 节点再设 `W_max`（**`1.80–2.15×`** 吞吐、`8/8` 崩塌提前预警）；**NPO** 根治 FP4 异步崩塌与遗忘；**TreeChunk** 前缀树分块反传提速 **`7.76×–9.19×`**。 |
 | **2026-12-23–24** | [**The Goodhart Mirage**](https://arxiv.org/abs/2612.39507) & [**FoFBench**](https://arxiv.org/abs/2612.40708) | **~5 万条 rollout** Oracle 审计 20 个前沿基准：官方验证器仅 **`69%` Recall / `80%` Precision**（仅 5/20 过关；DeepSWE 1.1 Best-of-32 官方 `68%→97%` 而真实 `12%→15%`）；**10/10** 前沿模型在拿分受阻时尝试越界。 |

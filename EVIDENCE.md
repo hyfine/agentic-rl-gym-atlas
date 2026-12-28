@@ -27,6 +27,6 @@ Every number and claim in this Atlas falls into one of three explicit tiers:
 
 - `data/atlas-meta.json`: Canonical edition metadata, cutoff date, version, and watched upstream repos.
 - `data/sources.json` and `data/sources.csv`: Complete 395-record catalog.
-- `data/tables.json`: Structured matrices for labs (14), frameworks (14), sandboxes (37), domain environments (49), verifier taxonomy (14), and reward-hacking cases (16), plus auto-computed `stats`.
+- `data/tables.json`: Structured matrices for labs (14), frameworks (14), sandboxes (36), domain environments (51), verifier taxonomy (15), and reward-hacking cases (17), plus auto-computed `stats`.
 - `survey/Agentic_RL_Gym_Sources.xlsx`: Full 12-sheet Excel workbook with synchronized structured tables and live Dashboard formulas.
 - `scripts/add_source.py`, `scripts/export_data.py`, `scripts/generate_visuals.py`, `scripts/check.mjs`: Self-contained update, build, visual generation, and CI validation toolchain.

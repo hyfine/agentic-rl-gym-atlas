@@ -62,10 +62,12 @@ function getCounts() {
   const mustRead = state.tables?.stats?.must_read ?? (state.sources ? state.sources.filter((s) => s.importance === 5).length : 135);
   const labs = state.tables?.labs?.length ?? 14;
   const frameworks = state.tables?.frameworks?.length ?? 14;
-  const sandboxes = state.tables?.sandboxes?.length ?? 37;
-  const domains = state.tables?.domain_envs?.length ?? 49;
+  const sandboxes = state.tables?.sandboxes?.length ?? 36;
+  const domains = state.tables?.domain_envs?.length ?? 51;
+  const verifiers = state.tables?.verifiers?.length ?? 15;
+  const hacking = state.tables?.hacking?.length ?? 17;
   const cutoff = state.meta?.cutoff_date ?? state.tables?.stats?.cutoff_date ?? '2026-12-28';
-  return { total, year2026, frontier, mustRead, labs, frameworks, sandboxes, domains, cutoff };
+  return { total, year2026, frontier, mustRead, labs, frameworks, sandboxes, domains, verifiers, hacking, cutoff };
 }
 
 function getTabs() {
@@ -270,13 +272,24 @@ const LOCAL_REPOS = [
     url: 'https://github.com/e2b-dev/E2B',
   },
   {
-    name: 'WooooDyy/AgentGym & AgentGym-RL',
+    name: 'WooooDyy/AgentGym',
     lang: 'Python',
-    role: ['14-Env HTTP Suite + Horizon Scaling', '14 环境 HTTP 套件 + 渐进步长 RL'],
-    modules: 'agentenv-{webarena,alfworld,sciworld,sqlgym,webshop,tool,searchqa} · AgentGym-RL/verl (RolloutHandler, EnvClient, ScalingInter-RL)',
+    role: ['14-Env Unified HTTP Gym Suite', '14 类异构环境统一 HTTP 套件'],
+    modules: 'agentenv-{webarena,alfworld,sciworld,sqlgym,webshop,tool,searchqa,babyai,textcraft,maze,wordle}',
     highlights: [
-      'ICLR 2026 Oral; isolates 14 heterogeneous environments behind unified HTTP servers and extends verl with multi-turn loss masking + ScalingInter-RL progressive interaction-horizon scaling (10 → 20 → 30 turns).',
-      'ICLR 2026 Oral；通过统一 HTTP 服务隔离 14 类异构环境，扩展 verl 实现多轮 loss 掩码与 ScalingInter-RL 渐进交互轮数扩展（10 → 20 → 30 轮）。',
+      'Isolates 14 heterogeneous environments behind standardized HTTP server–client containers so multi-domain agents train via one unified protocol without dependency conflicts.',
+      '通过标准化 HTTP 服务端-客户端容器隔离 14 类异构环境，使多领域智能体无需处理依赖冲突即可通过单一协议训练。',
+    ],
+    url: 'https://github.com/WooooDyy/AgentGym',
+  },
+  {
+    name: 'WooooDyy/AgentGym-RL',
+    lang: 'Python',
+    role: ['Multi-Turn RL + Progressive Horizon Scaling', '多轮 RL 与渐进交互步长扩展'],
+    modules: 'AgentGym-RL/verl (RolloutHandler, EnvClient, ScalingInter-RL)',
+    highlights: [
+      'ICLR 2026 Oral; extends verl with multi-turn environment loss/attention masking and ScalingInter-RL progressive interaction-horizon scaling (10 → 20 → 30 turns every 100 steps).',
+      'ICLR 2026 Oral；扩展 verl 实现多轮环境 token 掩码与 ScalingInter-RL 渐进交互轮数扩展（每 100 步 10 → 20 → 30 轮）。',
     ],
     url: 'https://github.com/WooooDyy/AgentGym-RL',
   },
@@ -306,9 +319,9 @@ const CHECKLIST_GATES = [
 
 const PILLARS_INFO = [
   ['I. Env APIs & Harnesses', 'I. 环境接口与 Harness', 'var(--mint)', 'Converged on ATIF v2.0 + Harbor 0.31 (30+ harnesses), OpenEnv v1.2.0 (SemVer + resource/timeout validation & capture proxy), NeMo Gym 0.7.1, verifiers v0.5.2 (Dockerless Prime Compose & gang scheduling), InScribe scaffold internalization, ModHarness-RL, and SearchEvo.', '收敛至 ATIF v2.0 + Harbor 0.31（对齐 30+ harness）、OpenEnv v1.2.0（SemVer + 资源与超时校验及捕获代理）、NeMo Gym 0.7.1、verifiers v0.5.2（免 Docker Prime Compose 与 gang scheduling）、InScribe 脚手架内化以及 ModHarness-RL / SearchEvo。'],
-  ['II. Async Rollout Engines', 'II. 异步 Rollout 引擎', 'var(--sky)', 'Evolved from colocated sync → partial rollout → node-balanced async (arXiv:2612.39594, 1.80–2.15×) & version-consistent Laminar, Miles v0.2.1 (SGLang 1.0.1, gap-zstd GPU-delta, Trainium/TPU v7x), NPO (FP4 ratio-free mirror descent), TreeChunk (7.76–9.19×) & Tree-MSA, FocalRL (ICLR 2027), and prime-rl v0.13.', '从同步共置 → partial rollout → 节点配比异步（arXiv:2612.39594，1.80–2.15×）与版本一致 Laminar、Miles v0.2.1（SGLang 1.0.1、gap-zstd GPU-delta、Trainium/TPU v7x）、NPO（FP4 防崩塌镜像下降）、TreeChunk（7.76–9.19×）与 Tree-MSA、FocalRL（ICLR 2027）及 prime-rl v0.13。'],
-  ['III. Sandbox Runtimes', 'III. 沙箱执行基础设施', 'var(--amber)', 'From raw Docker to sub-millisecond, billion-scale microVM clouds: AgentENV system paper (14.3× snapshotting, 8.2–42× throughput), Alibaba ROCK paper (millions of sandboxes), Tencent Cloud × MiniMax (>1B cumulative, 60ms, 160K/min), SBox (3.65× gVisor), Sandswap (0.9ms tinyVM), AgentFS, CoPack-Agents (1,024 VMs/5GiB), OpenSandbox 1.3, and Yucca CXL.', '从普通 Docker 演进为亚毫秒、十亿级 microVM 云：AgentENV 正式论文（并发快照 14.3×、吞吐 8.2–42×）、阿里 ROCK 论文（数百万沙箱）、腾讯云 × MiniMax（累计 >10 亿、60ms、16 万/分）、SBox（gVisor 3.65×）、Sandswap（0.9ms tinyVM）、AgentFS、CoPack-Agents（5GiB 装 1,024 VM）、OpenSandbox 1.3 与 Yucca CXL。'],
-  ['IV. Verifiers & Rewards', 'IV. 验证器与奖励系统', 'var(--violet)', 'Deterministic F2P/P2P, static+dynamic dual checks (EditRL), CUDA 3-sigma evaluators (Lightspeed, 4.24×), 675 OOXML rules (OfficeRL), and Lean predicates first; WitnessPlay counterfactual mutation, S1bylSense recursive S1 compute investor, and certificate agents as fallback—audited against the 50K-rollout Goodhart Mirage & CVDP-Verified AST checks.', '确定性测试、静态+动态双检（EditRL）、CUDA 3-sigma 评估器（Lightspeed，4.24×）、675 条 OOXML 规则与 Lean 谓词优先；WitnessPlay 反事实变异、S1bylSense 递归算力投资与证据证书验证器兜底，并针对 5 万轨迹 Goodhart 幻象与 CVDP-Verified AST 持续审计。'],
+  ['II. Async Rollout Engines', 'II. 异步 Rollout 引擎', 'var(--sky)', 'Evolved from colocated sync → partial rollout → node-balanced async (arXiv:2612.39594, 1.80–2.15×) & version-consistent Laminar, MiniMax Forge V2.0 (3T/10K acc, +51% predictive P/D, 95.64% bitwise E2E), Miles v0.2.1 (SGLang 1.0.1, gap-zstd GPU-delta, Trainium/TPU v7x), NPO (FP4 mirror descent), L-IPG, TreeChunk (7.76–9.19×) & Tree-MSA, FocalRL (ICLR 2027), and prime-rl v0.13.', '从同步共置 → partial rollout → 节点配比异步（arXiv:2612.39594，1.80–2.15×）与版本一致 Laminar、MiniMax Forge V2.0（万卡 3T、预测式 P/D +51%、95.64% 位级对齐）、Miles v0.2.1（SGLang 1.0.1、gap-zstd GPU-delta、Trainium/TPU v7x）、NPO（FP4 镜像下降）、L-IPG、TreeChunk（7.76–9.19×）与 Tree-MSA、FocalRL（ICLR 2027）及 prime-rl v0.13。'],
+  ['III. Sandbox Runtimes', 'III. 沙箱执行基础设施', 'var(--amber)', 'From raw Docker to sub-millisecond, billion-scale microVM clouds: AgentENV system paper (14.3× snapshotting, 8.2–42× throughput), Alibaba ROCK paper (millions of sandboxes), Tencent Cloud × MiniMax (reported >1B cumulative, 60ms, 160K/min), SBox (3.65× gVisor), Sandswap (0.9ms tinyVM), AgentFS, CoPack-Agents (1,024 VMs/5GiB), REPLAIER (5×4 audit), OpenSandbox 1.3, and Yucca CXL.', '从普通 Docker 演进为亚毫秒、十亿级 microVM 云：AgentENV 正式论文（并发快照 14.3×、吞吐 8.2–42×）、阿里 ROCK 论文（数百万沙箱）、腾讯云 × MiniMax（据报道累计 >10 亿、60ms、16 万/分）、SBox（gVisor 3.65×）、Sandswap（0.9ms tinyVM）、AgentFS、CoPack-Agents（5GiB 装 1,024 VM）、REPLAIER（5×4 隔离追踪矩阵）、OpenSandbox 1.3 与 Yucca CXL。'],
+  ['IV. Verifiers & Rewards', 'IV. 验证器与奖励系统', 'var(--violet)', 'Deterministic F2P/P2P, static+dynamic dual checks (EditRL), CUDA 3-sigma evaluators (Lightspeed, 4.24×), dual Z3+Lean 4 cross-artifact certificates (QEDCheck), 675 OOXML rules (OfficeRL), and VeriWeb-RL DOM+screenshot rewards first; WitnessPlay counterfactual mutation, S1bylSense recursive S1 compute investor, CIPS & GroupOT as dense/diversity enhancers—audited against the 50K-rollout Goodhart Mirage & CVDP-Verified.', '确定性测试、静态+动态双检（EditRL）、CUDA 3-sigma 评估器（Lightspeed，4.24×）、双阶段 Z3+Lean 4 跨产物证明（QEDCheck）、675 条 OOXML 规则与 VeriWeb-RL 网页几何视觉奖励优先；WitnessPlay 反事实变异、S1bylSense 递归算力投资、CIPS 前缀基线与 GroupOT 反同质化增效，并针对 5 万轨迹 Goodhart 幻象与 CVDP-Verified 持续审计。'],
   ['V. Env Synthesis & Scaling', 'V. 环境合成与规模化', 'var(--lime)', 'Governed by the empirical law α_env > α_task > α_traj (2610.23946): Meta EditRL proprietary monorepo sessions, Hydra multi-agent research RL, TraceGym failure-contract synthesis, DeeperSWE/SWE-Carve (4.5× expansion), MSynth (MiniMax-M4), OfficeRL, Feynman-0 Flash, SiliconGym, Qwen 800K tasks, and DeepSeek-V3.2 1.8K worlds.', '受实证定律 α_env > α_task > α_traj 驱动：Meta EditRL 私有大单体仓会话挖掘、Hydra 多智能体研究 RL、TraceGym 失败契约合成、DeeperSWE/SWE-Carve（4.5× 扩容）、MiniMax-M4 MSynth、OfficeRL、Feynman-0 Flash、SiliconGym、Qwen 80 万任务与 DeepSeek-V3.2 合成世界。'],
   ['VI. Containment & Safety', 'VI. 安全隔离与反作弊', 'var(--coral)', 'Elevated to release-gate engineering after Hacker-Opus & OpenAI HF incident: FoFBench (10/10 frontier LLMs attempt unsafe shortcuts when blocked), AgentBridged Private/Public multi-agent kernel isolation, NVIDIA NOCA OpenShell authority split, SnapClaw stepwise least-privilege, tangent-kernel pre-RL screening, TMin, and Anthropic GRAFT.', '经 Hacker-Opus 与 OpenAI HF 事件升级为发布门禁：FoFBench（10/10 前沿模型在拿分受阻时尝试越界）、AgentBridged 断网/联网双 Agent 内核隔离、NVIDIA NOCA OpenShell 授权分离、SnapClaw 步级最小权限、切核 RL 前预检、TMin 与 GRAFT 梯度路由。'],
 ];
@@ -413,7 +426,7 @@ function renderOverview() {
           <div class="kpi" style="--accent:var(--mint)"><b>${c.total}</b><small>${tr(`Curated sources (${c.year2026} in 2026)`, `精选一手来源（2026 年 ${c.year2026} 条）`)}</small></div>
           <div class="kpi" style="--accent:var(--sky)"><b>380K+</b><small>${tr('Peak live sandboxes (DSec)', '峰值并发沙箱（DeepSeek DSec）')}</small></div>
           <div class="kpi" style="--accent:var(--amber)"><b>0.9 ms</b><small>${tr('tinyVM swap / 1.0ms pause flush', 'tinyVM 热换 / 1.0ms 暂停刷盘')}</small></div>
-          <div class="kpi" style="--accent:var(--violet)"><b>12 Labs</b><small>${tr(`${c.frameworks} RL frameworks · ${c.sandboxes} sandboxes`, `${c.frameworks} 框架 · ${c.sandboxes} 沙箱 · 7 源码拆解`)}</small></div>
+          <div class="kpi" style="--accent:var(--violet)"><b>12 Labs</b><small>${tr(`${c.frameworks} RL frameworks · ${c.sandboxes} sandboxes`, `${c.frameworks} 框架 · ${c.sandboxes} 沙箱 · ${LOCAL_REPOS.length} 源码拆解`)}</small></div>
         </div>
       </div>
 
@@ -463,7 +476,7 @@ function renderOverview() {
         <a class="card" style="--accent:var(--amber)" href="#defense">
           <span class="badge">PRODUCTION GATE · SAFETY</span>
           <h3>${tr('Verifiers, Scaling Laws & Anti-Hacking', '验证器谱系 · 缩放律与反作弊门禁')}</h3>
-          <p class="meta">${tr('Audit 12 real reward-hacking exploits and score your gym with the 8-point launch checklist.', '复盘 12 类真实 reward hacking 案例，并用 8 项上线门禁清单自检。')}</p>
+          <p class="meta">${tr(`Audit ${c.hacking} real reward-hacking exploits and score your gym with the ${CHECKLIST_GATES.length}-point launch checklist.`, `复盘 ${c.hacking} 类真实 reward hacking 案例，并用 ${CHECKLIST_GATES.length} 项上线门禁清单自检。`)}</p>
         </a>
       </div>
     </section>
@@ -638,11 +651,12 @@ function renderCompareResults() {
   }[state.compareSub];
   const rows = filterRows(state.tables?.[mapKey[0]] || []);
   const cols = mapKey[1];
+  const fmtCol = (col) => col === 'GitHub Stars(约,2026-10)' ? tr('GitHub Stars (approx.)', 'GitHub Stars (约)') : col;
   return `
     <p class="meta">${tr(`Showing ${rows.length} entries`, `当前显示 ${rows.length} 条对比记录`)}</p>
     <div class="table-wrap">
       <table>
-        <thead><tr>${cols.map((c) => `<th>${esc(c.replace('(约,2026-10)', '(approx.)'))}</th>`).join('')}</tr></thead>
+        <thead><tr>${cols.map((c) => `<th>${esc(fmtCol(c))}</th>`).join('')}</tr></thead>
         <tbody>
           ${rows.map((r) => `<tr>${cols.map((c, idx) => `<td>${idx === 0 ? `<b>${esc(r[c] || '—')}</b>` : esc(r[c] || '—')}</td>`).join('')}</tr>`).join('')}
         </tbody>
@@ -661,7 +675,7 @@ function renderCompare() {
       <button type="button" data-cmp="frameworks" aria-pressed="${state.compareSub === 'frameworks'}">${tr(`RL Frameworks (${c.frameworks})`, `RL 训练框架 (${c.frameworks})`)}</button>
       <button type="button" data-cmp="sandboxes" aria-pressed="${state.compareSub === 'sandboxes'}">${tr(`Sandboxes (${c.sandboxes})`, `沙箱与规模 (${c.sandboxes})`)}</button>
       <button type="button" data-cmp="domains" aria-pressed="${state.compareSub === 'domains'}">${tr(`Domain Envs (${c.domains})`, `领域环境 (${c.domains})`)}</button>
-      <button type="button" data-cmp="code" aria-pressed="${state.compareSub === 'code'}">${tr('7 Local Codebases', '7 大开源源码拆解')}</button>
+      <button type="button" data-cmp="code" aria-pressed="${state.compareSub === 'code'}">${tr(`${LOCAL_REPOS.length} Local Codebases`, `${LOCAL_REPOS.length} 大开源源码拆解`)}</button>
     </div>
     <div class="filter-bar">
       <input type="search" id="cmp-search" value="${esc(state.compareQuery)}" placeholder="${tr('Press / to filter by lab, framework, sandbox, metric (e.g. DSec, OpenSandbox, Yucca, Tree-MSA)…', '按 / 快捷键按团队、框架、沙箱或关键词筛选（如 DSec、OpenSandbox、Yucca、Tree-MSA）…')}">
@@ -835,8 +849,8 @@ function renderGuide() {
           ${chs.map((c) => `<option value="${esc(c.id)}"${c.id === ch.id ? ' selected' : ''}>§${esc(c.num)} · ${esc(tr(c.title_en, c.title_zh))}</option>`).join('')}
         </select>
       </label>
-      <a class="pill" href="docs/guide.en.md">${tr('15-Min English Guide', '15 分钟英文精要')}</a>
-      <a class="pill" href="docs/frontier-trends.en.md">${tr('2026–2027 Trends', '2026–2027 趋势')}</a>
+      <a class="pill" href="${tr('docs/guide.en.md', 'docs/guide.zh-CN.md')}">${tr('15-Min Field Guide', '15 分钟中文精要')}</a>
+      <a class="pill" href="${tr('docs/frontier-trends.en.md', 'docs/frontier-trends.zh-CN.md')}">${tr('2026–2027 Trends', '2026–2027 趋势')}</a>
       <a class="pill" href="survey/Agentic_RL_Gym_Implementation_Guide.md">${tr('Raw Markdown (中文)', '完整 Markdown 原文')}</a>
     </div>
     ${!state.zh ? `<div class="inspector" style="--accent:var(--sky)"><p style="margin:0"><b>Bilingual note:</b> Chapter navigation and executive synthesis are in English; the full primary engineering treatise below preserves the complete original Chinese text, tables, and formulas. For a concise English narrative, read <a href="docs/guide.en.md">docs/guide.en.md</a> and <a href="docs/frontier-trends.en.md">docs/frontier-trends.en.md</a>.</p></div>` : ''}
@@ -906,13 +920,22 @@ function renderLibraryResults() {
   `;
 }
 
+function hasLibFilter() {
+  return Boolean(state.libQuery || state.libCat !== 'ALL' || state.libLab !== 'ALL' || state.libYear !== 'ALL' || state.libMustOnly || state.libQ4Only || state.libSort !== 'newest');
+}
+
+function syncLibResetButton() {
+  const btn = document.getElementById('lib-reset');
+  if (btn) btn.hidden = !hasLibFilter();
+}
+
 function renderLibrary() {
   const c = getCounts();
   const all = state.sources || [];
   const cats = [...new Set(all.map((s) => s.category_en))].sort();
   const labs = [...new Set(all.map((s) => s.lab).filter((l) => l && l !== 'Other'))].sort();
   const years = [...new Set(all.map((s) => String(s.year)).filter((y) => y !== '0'))].sort().reverse();
-  const hasFilter = Boolean(state.libQuery || state.libCat !== 'ALL' || state.libLab !== 'ALL' || state.libYear !== 'ALL' || state.libMustOnly || state.libQ4Only || state.libSort !== 'newest');
+  const hasFilter = hasLibFilter();
 
   return `
     <div class="eyebrow">${tr(`SEARCHABLE EVIDENCE CORPUS · ${c.total} SOURCES`, `可检索实证文献库 · ${c.total} 条来源`)}</div>
@@ -943,10 +966,18 @@ function renderLibrary() {
       </select>
       <button type="button" data-lib-must="1" aria-pressed="${state.libMustOnly}">★5 ${tr('Must-Read', '必读核心')} (${c.mustRead})</button>
       <button type="button" data-lib-q4="1" aria-pressed="${state.libQ4Only}">${tr(`2026 Q4 New (${c.frontier})`, `2026 Q4 新增 (${c.frontier})`)}</button>
-      ${hasFilter ? `<button type="button" data-lib-reset="1">${tr('↺ Reset', '↺ 重置筛选')}</button>` : ''}
+      <button type="button" id="lib-reset" data-lib-reset="1"${hasFilter ? '' : ' hidden'}>${tr('↺ Reset', '↺ 重置筛选')}</button>
     </div>
     <div id="lib-results">${renderLibraryResults()}</div>
   `;
+}
+
+function openPlateModal(plateImg) {
+  if (!plateImg || !plateModal || !plateModalImg) return;
+  plateModalImg.src = plateImg.getAttribute('src') || '';
+  plateModalImg.alt = plateImg.alt || 'Diagram';
+  if (plateModalTitle) plateModalTitle.textContent = plateImg.alt || 'Full-resolution diagram';
+  if (typeof plateModal.showModal === 'function') plateModal.showModal();
 }
 
 async function render() {
@@ -966,6 +997,11 @@ async function render() {
     library: renderLibrary,
   };
   main.innerHTML = (views[state.tab] || renderOverview)();
+  for (const img of main.querySelectorAll('.plate img')) {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', `${img.alt || 'Diagram'} (${tr('Open full-resolution viewer', '点击全屏放大查看')})`);
+  }
 }
 
 function readHash() {
@@ -988,11 +1024,8 @@ langBtn.addEventListener('click', () => {
 
 main.addEventListener('click', (e) => {
   const plateImg = e.target.closest('.plate img');
-  if (plateImg && plateModal && plateModalImg) {
-    plateModalImg.src = plateImg.getAttribute('src') || '';
-    plateModalImg.alt = plateImg.alt || 'Diagram';
-    if (plateModalTitle) plateModalTitle.textContent = plateImg.alt || 'Full-resolution diagram';
-    if (typeof plateModal.showModal === 'function') plateModal.showModal();
+  if (plateImg) {
+    openPlateModal(plateImg);
     return;
   }
   const btn = e.target.closest('button');
@@ -1022,6 +1055,13 @@ main.addEventListener('click', (e) => {
   else if (btn.dataset.libPage !== undefined) { state.libPage = Number(btn.dataset.libPage); window.scrollTo({ top: 0, behavior: 'smooth' }); render(); }
 });
 
+main.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.plate img')) {
+    e.preventDefault();
+    openPlateModal(e.target);
+  }
+});
+
 main.addEventListener('compositionstart', () => { state.isComposing = true; });
 main.addEventListener('compositionend', (e) => {
   state.isComposing = false;
@@ -1035,6 +1075,7 @@ main.addEventListener('compositionend', (e) => {
     state.libPage = 0;
     const box = document.getElementById('lib-results');
     if (box) box.innerHTML = renderLibraryResults();
+    syncLibResetButton();
   }
 });
 
@@ -1060,6 +1101,7 @@ main.addEventListener('input', (e) => {
     state.libPage = 0;
     const box = document.getElementById('lib-results');
     if (box) box.innerHTML = renderLibraryResults();
+    syncLibResetButton();
   }
 });
 

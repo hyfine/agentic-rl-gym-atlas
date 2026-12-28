@@ -180,6 +180,7 @@ section + section { margin-top: 2.6rem; }
 }
 .plate img { width: 100%; height: auto; display: block; border-radius: .65rem; cursor: zoom-in; transition: opacity .15s; }
 .plate img:hover { opacity: .94; }
+.plate img:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
 
 .plate-modal {
   width: min(96vw, 1520px);
@@ -487,6 +488,7 @@ tbody tr:hover { background: rgba(46, 230, 184, 0.05); }
   .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stepper-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plate-modal-body img { min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }

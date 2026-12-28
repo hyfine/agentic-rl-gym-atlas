@@ -97,10 +97,28 @@ for (const s of sources) {
 }
 ok(`Validated ${sources.length} unique sources (${sources.filter((s) => s.frontier_add).length} Q4 frontier additions)`);
 
-for (const key of ['labs', 'frameworks', 'sandboxes', 'domain_envs', 'verifiers', 'hacking']) {
-  if (!Array.isArray(tables[key]) || tables[key].length === 0) fail(`Empty table: ${key}`);
+const tablePrimaryKey = {
+  labs: '前沿团队',
+  frameworks: '框架',
+  sandboxes: '系统/工作',
+  domain_envs: '环境',
+  verifiers: 'Verifier 类型',
+  hacking: '类别',
+};
+for (const [key, pk] of Object.entries(tablePrimaryKey)) {
+  if (!Array.isArray(tables[key]) || tables[key].length === 0) {
+    fail(`Empty table: ${key}`);
+    continue;
+  }
+  const seenKeys = new Set();
+  for (const row of tables[key]) {
+    const val = String(row[pk] || '').trim().toLowerCase();
+    if (!val) fail(`Missing primary key "${pk}" in tables.${key}`);
+    else if (seenKeys.has(val)) fail(`Duplicate row "${row[pk]}" in tables.${key}`);
+    seenKeys.add(val);
+  }
 }
-ok(`Validated 6 comparison tables (labs=${tables.labs.length}, frameworks=${tables.frameworks.length}, sandboxes=${tables.sandboxes.length}, domains=${tables.domain_envs.length})`);
+ok(`Validated 6 comparison tables (labs=${tables.labs.length}, frameworks=${tables.frameworks.length}, sandboxes=${tables.sandboxes.length}, domains=${tables.domain_envs.length}, verifiers=${tables.verifiers.length}, hacking=${tables.hacking.length})`);
 
 if (!Array.isArray(guide.chapters) || guide.chapters.length < 13) fail(`Expected >=13 guide chapters, got ${guide.chapters?.length}`);
 ok(`Validated ${guide.chapters.length} guide chapters`);
@@ -152,6 +170,21 @@ for (const docRel of ['README.md', 'README.zh-CN.md', 'EVIDENCE.md', 'index.html
   }
   if (!txt.includes(meta.cutoff_date)) {
     fail(`${docRel} does not mention current cutoff date (${meta.cutoff_date})`);
+  }
+}
+const indexHtmlTxt = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+if (!new RegExp(`\\b${tables.sandboxes.length}\\s+SANDBOXES`, 'i').test(indexHtmlTxt)) {
+  fail(`index.html sandbox count does not match data/tables.json (${tables.sandboxes.length})`);
+}
+const evidenceTxt = fs.readFileSync(path.join(root, 'EVIDENCE.md'), 'utf8');
+for (const [label, n] of [
+  ['sandboxes', tables.sandboxes.length],
+  ['domain environments', tables.domain_envs.length],
+  ['verifier taxonomy', tables.verifiers.length],
+  ['reward-hacking cases', tables.hacking.length],
+]) {
+  if (!evidenceTxt.includes(`${label} (${n})`)) {
+    fail(`EVIDENCE.md ${label} count does not match data/tables.json (${n})`);
   }
 }
 ok(`Verified SSOT consistency across JSON, CSV, CITATION.cff, index.html, README*, EVIDENCE.md & Guide (${sources.length} sources, cutoff ${meta.cutoff_date})`);
